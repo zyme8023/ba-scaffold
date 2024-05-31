@@ -33,8 +33,8 @@ public class LogAspect {
 
     @Resource
     private SysOperationLogService sysOperationLogService;
-    private BlockingQueue<SysOperationLogEntity> logQueue = new LinkedBlockingQueue<>();
-    private  SysOperationLogEntity logEntity = new SysOperationLogEntity();
+    private final BlockingQueue<SysOperationLogEntity> logQueue = new LinkedBlockingQueue<>();
+    private final SysOperationLogEntity logEntity = new SysOperationLogEntity();
 
 
     @PostConstruct
