@@ -2,6 +2,8 @@ package com.wt.scaffold.service.socket.impl;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.aizuda.easy.security.server.EasySecurityServer;
+import com.alicp.jetcache.Cache;
+import com.wt.scaffold.config.socket.SocketSessionManager;
 import com.wt.scaffold.domain.dto.socket.SocketMessageDTO;
 import com.wt.scaffold.domain.vo.UserVO;
 import com.wt.scaffold.service.socket.SocketEventService;
@@ -22,7 +24,7 @@ public class SocketEventStrategy implements SocketEventService {
 
     Map<String, SocketEventService> eventServiceMap = new ConcurrentHashMap<>();
     @Resource
-    EasySecurityServer easySecurityServer;
+    Cache<String,UserVO> userCache;
 
     @Autowired
     public SocketEventStrategy(Map<String, SocketEventService> eventServiceMap) {
@@ -33,22 +35,10 @@ public class SocketEventStrategy implements SocketEventService {
     public void onConnect(String token, WebSocketSession session) throws IOException {
         // 解析token
         try {
-            UserVO uservo = (UserVO) easySecurityServer.getAuthUser(token);
+            UserVO uservo = userCache.get(token);
             SocketSessionManager.add(uservo, session);
-            return;
         }catch (Exception e) {
             log.warn("token 进入重新编排 {}", token);
-        }
-        // 重新编译token
-        try {
-            // UserID:TenantId:业务:时间戳
-            String prefix = token.substring(0, token.indexOf(":"));
-            UserVO uservo = (UserVO) easySecurityServer.getAuthUser(prefix);
-            token = uservo.getId()+":"+uservo.getTenantId()+token.substring(token.indexOf(":"));
-            log.debug("token 重新编排后的 {}",token);
-            SocketSessionManager.add(token, session);
-        }catch (Exception e){
-            log.warn("token 重新编排失败 {}", token);
         }
     }
 

@@ -1,4 +1,4 @@
-package com.wt.scaffold.service.socket.impl;
+package com.wt.scaffold.config.socket;
 
 
 import com.wt.scaffold.domain.vo.UserVO;
