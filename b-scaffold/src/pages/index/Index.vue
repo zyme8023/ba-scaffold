@@ -3,14 +3,14 @@ import Header from "@/pages/index/header/Header.vue";
 import Aside from "@/pages/index/aside/Aside.vue";
 import {baseStore} from "@/store/baseStore.js";
 // 全局socket
-import socket from "@/util/WebSocket.js";
 import {onMounted} from "vue";
 
 let bs = baseStore()
 let {menuTab,token} = storeToRefs(bs)
+const socket = inject('socket')
 
 onMounted(() => {
-    socket.init(token)
+    socket.init(token.value)
 })
 
 </script>
