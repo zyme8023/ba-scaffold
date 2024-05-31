@@ -1,76 +1,76 @@
 -- 系统管理
 -- sys_menu: table
 create table if not exists `sys_menu` (
-                            `id` int NOT NULL AUTO_INCREMENT,
-                            `parent` int DEFAULT NULL COMMENT '父id',
-                            `menu_name` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '菜单名称',
-                            `path` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '菜单路径',
-                            `order_num` int DEFAULT '0' COMMENT '顺序序号，递增，越大约在后',
-                            `enable_tag` tinyint NOT NULL DEFAULT '1' COMMENT '启用标志',
-                            PRIMARY KEY (`id`)
+                                          `id` int NOT NULL AUTO_INCREMENT,
+                                          `parent` int DEFAULT NULL COMMENT '父id',
+                                          `menu_name` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '菜单名称',
+                                          `path` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '菜单路径',
+                                          `order_num` int DEFAULT '0' COMMENT '顺序序号，递增，越大约在后',
+                                          `enable_tag` tinyint NOT NULL DEFAULT '1' COMMENT '启用标志',
+                                          PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜单';
 
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (1, 0, '系统管理', '/sysManager', 1000, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (2, 1, '用户管理', '/user', 1100, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (3, 1, '角色管理', '/role', 1200, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (4, 1, '菜单管理', '/menu', 1300, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (5, 1, '操作日志', '/operationLog', 1400, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (6, 2, '列表查询', '/user/find', 1101, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (7, 2, '添加用户', '/user/edit', 1102, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (8, 3, '列表查询', '/role/find', 1201, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (9, 3, '添加角色', '/role/edit', 1202, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (10, 3, '删除角色', '/role/del', 1203, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (11, 4, '列表查询', '/menu/find', 1301, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (12, 4, '添加菜单', '/menu/edit', 1302, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (13, 4, '删除菜单', '/menu/del', 1303, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (14, 2, '删除用户', '/user/del', 1103, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (15, 2, '修改密码', '/user/updatePassword', 1104, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (16, 2, '用户信息', '/user/info', 1105, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (17, 2, '个人信息修改', '/user/updateInfo', 1106, 1);
-INSERT INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (18, 5, '列表查询', '/operationLog/find', 1401, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (1, 0, '系统管理', '/sysManager', 1000, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (2, 1, '用户管理', '/user', 1100, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (3, 1, '角色管理', '/role', 1200, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (4, 1, '菜单管理', '/menu', 1300, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (5, 1, '操作日志', '/operationLog', 1400, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (6, 2, '列表查询', '/user/find', 1101, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (7, 2, '添加用户', '/user/edit', 1102, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (8, 3, '列表查询', '/role/find', 1201, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (9, 3, '添加角色', '/role/edit', 1202, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (10, 3, '删除角色', '/role/del', 1203, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (11, 4, '列表查询', '/menu/find', 1301, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (12, 4, '添加菜单', '/menu/edit', 1302, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (13, 4, '删除菜单', '/menu/del', 1303, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (14, 2, '删除用户', '/user/del', 1103, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (15, 2, '修改密码', '/user/updatePassword', 1104, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (16, 2, '用户信息', '/user/info', 1105, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (17, 2, '个人信息修改', '/user/updateInfo', 1106, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (18, 5, '列表查询', '/operationLog/find', 1401, 1);
 
 -- sys_operation_log: table
 create table if not exists `sys_operation_log` (
-                                     `id` bigint NOT NULL AUTO_INCREMENT,
-                                     `user_id` int DEFAULT NULL COMMENT '用户',
-                                     `log_name` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '操作人',
-                                     `log_method` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '方法名',
-                                     `log_path` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '路径',
-                                     `log_param` json DEFAULT NULL COMMENT '参数',
-                                     `log_result_code` int DEFAULT NULL COMMENT '响应结果码',
-                                     `log_time` int DEFAULT NULL COMMENT '单位 ms',
-                                     `create_time` datetime NOT NULL DEFAULT (now()),
-                                     `update_time` datetime DEFAULT NULL,
-                                     PRIMARY KEY (`id`)
+                                                   `id` bigint NOT NULL AUTO_INCREMENT,
+                                                   `user_id` int DEFAULT NULL COMMENT '用户',
+                                                   `log_name` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '操作人',
+                                                   `log_method` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '方法名',
+                                                   `log_path` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '路径',
+                                                   `log_param` json DEFAULT NULL COMMENT '参数',
+                                                   `log_result_code` int DEFAULT NULL COMMENT '响应结果码',
+                                                   `log_time` int DEFAULT NULL COMMENT '单位 ms',
+                                                   `create_time` datetime NOT NULL DEFAULT (now()),
+                                                   `update_time` datetime DEFAULT NULL,
+                                                   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作日志';
 
 -- sys_role: table
 create table if not exists `sys_role` (
-                            `id` int NOT NULL AUTO_INCREMENT,
-                            `role_name` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色名称',
-                            `menu_ids` json DEFAULT NULL COMMENT '菜单id',
-                            `enable_tag` tinyint NOT NULL DEFAULT '1' COMMENT '启用标志（0不 1启）',
-                            `create_time` datetime DEFAULT (now()),
-                            `update_time` datetime DEFAULT (now()),
-                            PRIMARY KEY (`id`)
+                                          `id` int NOT NULL AUTO_INCREMENT,
+                                          `role_name` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色名称',
+                                          `menu_ids` json DEFAULT NULL COMMENT '菜单id',
+                                          `enable_tag` tinyint NOT NULL DEFAULT '1' COMMENT '启用标志（0不 1启）',
+                                          `create_time` datetime DEFAULT (now()),
+                                          `update_time` datetime DEFAULT (now()),
+                                          PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色';
 
-INSERT INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
+INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
 
 -- sys_user: table
 create table if not exists `sys_user` (
-                            `id` int NOT NULL AUTO_INCREMENT,
-                            `nick_name` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '名称',
-                            `account` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '账号',
-                            `password` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '密码',
-                            `email` varchar(160) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '邮件',
-                            `enable_tag` tinyint NOT NULL DEFAULT '1' COMMENT '启用标志（0不启用 1启用0）',
-                            `create_time` datetime DEFAULT (now()),
-                            `update_time` datetime DEFAULT (now()),
-                            `role_id` int NOT NULL COMMENT '角色',
-                            PRIMARY KEY (`id`),
-                            KEY `sys_user__role_fk` (`role_id`),
-                            CONSTRAINT `sys_user__role_fk` FOREIGN KEY (`role_id`) REFERENCES `sys_role` (`id`)
+                                          `id` int NOT NULL AUTO_INCREMENT,
+                                          `nick_name` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '名称',
+                                          `account` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '账号',
+                                          `password` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '密码',
+                                          `email` varchar(160) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '邮件',
+                                          `enable_tag` tinyint NOT NULL DEFAULT '1' COMMENT '启用标志（0不启用 1启用0）',
+                                          `create_time` datetime DEFAULT (now()),
+                                          `update_time` datetime DEFAULT (now()),
+                                          `role_id` int NOT NULL COMMENT '角色',
+                                          PRIMARY KEY (`id`),
+                                          KEY `sys_user__role_fk` (`role_id`),
+                                          CONSTRAINT `sys_user__role_fk` FOREIGN KEY (`role_id`) REFERENCES `sys_role` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统用户表';
 
-INSERT INTO sys_user (id, nick_name, account, password, email, enable_tag, create_time, update_time, role_id) VALUES (1, '超级管理员', 'feeb3106e7031b0900487950484b2c3d', '49e364b4be3e3d314b85a953119317f5', '3f4345479bf9616d3bb743c4ad9ad955e7adf2da5ca5d811d4f23d34208d9f9d', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00', 1);
+INSERT ignore INTO sys_user (id, nick_name, account, password, email, enable_tag, create_time, update_time, role_id) VALUES (1, '超级管理员', 'feeb3106e7031b0900487950484b2c3d', '49e364b4be3e3d314b85a953119317f5', '3f4345479bf9616d3bb743c4ad9ad955e7adf2da5ca5d811d4f23d34208d9f9d', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00', 1);
