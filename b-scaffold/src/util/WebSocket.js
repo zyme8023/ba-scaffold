@@ -1,12 +1,15 @@
 import bus from "@/util/Bus.js"
 import {log} from "@/util/Log.js"
 
-let debug = false
+const debug = true
 let connection = null
-let open =  false
-let timeout = null
+let heartbeatTimer = null
+const reconnect = true
+let address = null
+let token = null
 
-function init(token,fun){
+function init(key,fun){
+    token = key
     let protocol = 'ws://';
     if (window.location.protocol === 'https:') {
         protocol = 'wss://';
@@ -18,15 +21,14 @@ function init(token,fun){
     }
     try {
         let host = window.location.hostname+':8080';
-        let endpoint = protocol + host + '/webSocket?token=' + token;
-        connection = new WebSocket(endpoint);
+        address = protocol + host + '/webSocket?token=' + token;
+        connection = new WebSocket(address);
     }catch (e){
         console.error(e)
     }
     // 打开连接
     connection.onopen = () => {
-        open = true;
-        consol("连接打开成功")
+        consol("连接建立成功")
         // 自己维护心跳
         heartbeat()
         if(fun){
@@ -36,7 +38,7 @@ function init(token,fun){
 
     // 接收消息
     connection.onmessage = (message) => {
-        consol(message)
+        consol("收到消息",message)
         let json = JSON.parse(message.data);
         if(json.type === 'ping'){
             heartbeat();
@@ -45,23 +47,33 @@ function init(token,fun){
         bus.emit(json.type,json);
     };
 
+    // 连接错误,会调用关闭连接
+    connection.onerror = (evt) => {
+        consol("连接建立出错",evt)
+        clearInterval(heartbeatTimer)
+    };
+
     // 关闭连接
     connection.onclose = (evt) => {
-        close(evt)
+        consol("关闭连接",evt)
+        clearInterval(heartbeatTimer)
+        reConnect();
     };
 
-    // 连接错误
-    connection.onerror = (evt) => {
-        consol(evt)
-    };
+}
 
+function reConnect(){
+    connection = null
+    if(reconnect && !connection){
+        init(token)
+    }
 }
 
 function heartbeat(){
     let msg = {
         type: "ping",
     }
-    timeout = setTimeout(() =>{
+    heartbeatTimer = setInterval(() =>{
         connection.send(JSON.stringify(msg));
     },10000)
 }
@@ -71,13 +83,13 @@ function send(msg){
 }
 
 function close(){
-    clearInterval(timeout)
+    clearInterval(heartbeatTimer)
     connection.close()
 }
 
-function consol(msg){
+function consol(...args){
     if(debug){
-        log.info(msg)
+        log.info(...args)
     }
 }
 

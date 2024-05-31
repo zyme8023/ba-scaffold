@@ -53,7 +53,6 @@ export const baseStore = defineStore('baseStore', {
                     this.menuState.button.push(rear.path)
                     return null;
                 }).filter(item => item != null)
-                console.log(list)
                 this.menuState.menu = await interaction.flatToTree(list, 'id', 'parent', 'children')
             }catch(e ){
                 console.log(e)
