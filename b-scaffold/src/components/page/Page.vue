@@ -154,7 +154,7 @@ const onRefresh = () => {
                 <el-pagination
                     v-model:currentPage="data.current"
                     v-model:page-size="data.size"
-                    :page-sizes="[15, 30, 50]"
+                    :page-sizes="[30, 50, 100, 200]"
                     :small="false"
                     :disabled="false"
                     :background="true"

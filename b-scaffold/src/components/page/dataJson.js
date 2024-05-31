@@ -2,7 +2,7 @@ export default () => {
     let json = ref({
         list: [],
         current: 1,
-        size: 15,
+        size: 30,
         total: 0,
         load: false,
         data: {},
