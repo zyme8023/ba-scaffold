@@ -55,7 +55,6 @@ public class GlobalExceptionConfig {
                         (StrUtil.isEmpty(msg) ? "" : msg.substring(msg.indexOf("'") - 1, msg.lastIndexOf("'") + 1));
                 return Rep.error(BasicCode.BASIC_CODE_99997.getCode(), msg);
             }
-            e.printStackTrace();
             return Rep.error(BasicCode.BASIC_CODE_500.getCode(), msg);
         }catch (Exception e1){
             return Rep.error(BasicCode.BASIC_CODE_500.getCode(), msg);
