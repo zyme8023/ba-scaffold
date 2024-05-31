@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8"/>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>vue3-framework</title>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="/src/main.js"></script>
+<script>
+    // 禁用Promise reject输出控制台
+    window.addEventListener('unhandledrejection', function browserRejectionHandler(event) {
+        event && event.preventDefault()
+    })
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+import axios from 'axios'
+import {t, message, bs} from "@/service/index.js"
+
+
+const service = axios.create({
+    baseURL: import.meta.env.ENV_BASE_URL,
+    timeout: import.meta.env.ENV_TIMEOUT,
+})
+
+// 添加请求拦截器
+service.interceptors.request.use(function (config) {
+    // 在发送请求之前做些什么
+    let token = bs().token
+    config.headers["token"] = token ? token : null
+    config.headers["Accept-Language"] = bs().localState.name
+    config.data = {
+        data: config.data
+    }
+    return config;
+}, function (error) {
+    // 对请求错误做些什么
+    message.error(error.message)
+    return Promise.reject({
+        msg: error.message,
+        code: error.response.status,
+        data: null
+    });
+});
+
+// 添加响应拦截器
+service.interceptors.response.use(function (response) {
+    const data = response.data
+    // 未登录
+    if (data.code === 401) {
+        message.error(data.msg)
+        bs().token = null
+        location.reload()
+        return Promise.reject(data);
+    }
+    // 请求错误
+    if (data.code !== 200) {
+        message.warning(data.msg)
+        return Promise.reject(data);
+    }
+    return data;
+}, function (error) {
+    message.error(error.message)
+    return Promise.reject({
+        msg: error.message,
+        code: error.response.status,
+        data: null
+    });
+});
+
+
+export default service
