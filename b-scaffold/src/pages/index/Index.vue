@@ -7,10 +7,10 @@ import socket from "@/util/WebSocket.js";
 import {onMounted} from "vue";
 
 let bs = baseStore()
-let {menuTab} = storeToRefs(bs)
+let {menuTab,token} = storeToRefs(bs)
 
 onMounted(() => {
-    socket.init()
+    socket.init(token)
 })
 
 </script>
