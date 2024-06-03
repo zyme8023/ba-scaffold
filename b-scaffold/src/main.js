@@ -16,7 +16,7 @@ import socket from "@/util/WebSocket.js";
 const errorHandler = (err, vm, info) => {
     // 在这里可以添加额外的日志记录、通知或错误报告
     // console.error('全局异常：', err, vm, info);
-    // log.error(err, vm, info);
+    log.error(err, vm, info);
 };
 
 const app = createApp(App)

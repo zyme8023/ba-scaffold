@@ -46,11 +46,13 @@ const editOpen = (data, index, type) => {
     let fun = {
         0: () => {
             menu.value = new MenuModel()
-            let items = selectedNode.value?.children;
-            let orderNum = items?.length > 0 ? items[items.length-1].orderNum: selectedNode.value.orderNum
-            menu.value.orderNum = orderNum + 1
-            menu.value.path = selectedNode.value?.path+'/'
-            menu.value.parent = selectedNode.value?.id
+            if(selectedNode.value){
+                let items = selectedNode.value.children;
+                let orderNum = items?.length > 0 ? items[items.length-1].orderNum: selectedNode.value.orderNum
+                menu.value.orderNum = orderNum + 1
+                menu.value.path = selectedNode?.value.path + '/'
+                menu.value.parent = selectedNode.value.id
+            }
         },
         1: () => Object.assign(menu.value, data)
     }
@@ -62,9 +64,12 @@ const editConfirm = (type) => {
     menuService.edit(menu.value).then(res => {
         let fun = {
             0: () => {
-                if(!menu.value.id && menu.value.parent){
-                    data.value.list.push(res.data)
+                // 解决父类添加子类的时候，列表显示父类，添加子类后在同一个list
+                let item = data.value?.list[0]
+                if ( item.id === selectedNode.value.id) {
+                    data.value.list = []
                 }
+                data.value.list.push(res.data)
             },
             1: () => {
                 let item = data.value.list.find(item => item.id === res.data.id)
@@ -81,14 +86,12 @@ const del = (d, index) => {
     menuService.del(d).then(res => {
         init()
         data.value.list.splice(index,1)
+        selectedNode.value = null
         message.success(t('btn.success'))
     })
 }
 
 const handleCheck = (node, checked, indeterminate) => {
-    if(!node){
-        return
-    }
     let obj = Object.assign({},node)
     if(obj.children.length>0){
         let nodes = obj.children.map(item => {
@@ -98,6 +101,7 @@ const handleCheck = (node, checked, indeterminate) => {
             delete i.children
             return i
         })
+        console.log(nodes)
         data.value.list = nodes
     }else{
         delete obj.children
