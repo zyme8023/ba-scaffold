@@ -1,7 +1,6 @@
 package com.wt.scaffold.code;
 
 import com.aizuda.easy.security.exp.IErrorCode;
-import org.aspectj.apache.bcel.classfile.Code;
 
 public enum SysUserCode implements IErrorCode {
     USER_CODE_1000(1000, "账号或密码不能为空"),
@@ -27,11 +26,11 @@ public enum SysUserCode implements IErrorCode {
 
     @Override
     public Integer getCode() {
-        return 0;
+        return code;
     }
 
     @Override
     public String getMsg() {
-        return "";
+        return msg;
     }
 }

@@ -20,11 +20,11 @@ public enum SysMenuCode implements IErrorCode {
 
     @Override
     public Integer getCode() {
-        return 0;
+        return code;
     }
 
     @Override
     public String getMsg() {
-        return "";
+        return msg;
     }
 }
