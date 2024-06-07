@@ -1,6 +1,7 @@
 package com.wt.scaffold.config.socket;
 
 
+import cn.hutool.core.util.ObjectUtil;
 import com.wt.scaffold.domain.vo.UserVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.socket.TextMessage;
@@ -51,26 +52,27 @@ public class SocketSessionManager {
 
 
     public static void sendToUser(WebSocketSession session,String json) throws IOException {
-        if(!session.isOpen()){
-            return;
+        try {
+            sendMessage(session,json);
+        }catch (Exception e){
+            if(session != null){
+                try {
+                    session.close();
+                }catch (Exception ex){
+
+                }
+            }
         }
-        sendMessage(session,json);
     }
 
     public static void sendToUser(Object token,String json) throws IOException {
         WebSocketSession webSocketSession = get(token);
-        if(!webSocketSession.isOpen()){
-            return;
-        }
-        sendMessage(webSocketSession,json);
+        sendToUser(webSocketSession, json);
     }
 
     public static void sendToUser(String token,String json) throws IOException {
         WebSocketSession webSocketSession = get(token);
-        if(!webSocketSession.isOpen()){
-            return;
-        }
-        sendMessage(webSocketSession,json);
+        sendToUser(webSocketSession, json);
     }
 
     public static void sendToTenant(String token,String json) throws IOException {
@@ -85,13 +87,13 @@ public class SocketSessionManager {
             if(key instanceof UserVO){
                 Integer tenantId = ((UserVO) key).getTenantId();
                 if(tenantId.toString().equals(token)){
-                    sendMessage(webSocketSession,json);
+                    sendToUser(webSocketSession,json);
                 }
             }
             // User:tenantId:业务:时间戳
             if(key instanceof String){
                 if(key.toString().contains(token)){
-                    sendMessage(webSocketSession,json);
+                    sendToUser(webSocketSession,json);
                 }
             }
         }
@@ -102,15 +104,14 @@ public class SocketSessionManager {
         Iterator<Object> iterator = set.iterator();
         while (iterator.hasNext()){
             Object key = iterator.next();
-            WebSocketSession webSocketSession = get(key);
-            if(!webSocketSession.isOpen()){
-                continue;
-            }
-            sendMessage(webSocketSession,json);
+            sendToUser(key,json);
         }
     }
 
     private static void sendMessage(WebSocketSession webSocketSession, String json) throws IOException {
+        if(ObjectUtil.isEmpty(webSocketSession)){
+            return;
+        }
         synchronized (webSocketSession) {
             webSocketSession.sendMessage(new TextMessage(json));
         }
