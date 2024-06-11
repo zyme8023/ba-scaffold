@@ -14,7 +14,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
-public class SocketSessionManager {
+public class WebSocketSessionManager {
 
 
     /**
@@ -51,7 +51,7 @@ public class SocketSessionManager {
     }
 
 
-    public static void sendToUser(WebSocketSession session,String json) throws IOException {
+    public static void sendToUser(WebSocketSession session,String json) {
         try {
             sendMessage(session,json);
         }catch (Exception e){
@@ -65,17 +65,17 @@ public class SocketSessionManager {
         }
     }
 
-    public static void sendToUser(Object token,String json) throws IOException {
+    public static void sendToUser(Object token,String json) {
         WebSocketSession webSocketSession = get(token);
         sendToUser(webSocketSession, json);
     }
 
-    public static void sendToUser(String token,String json) throws IOException {
+    public static void sendToUser(String token,String json) {
         WebSocketSession webSocketSession = get(token);
         sendToUser(webSocketSession, json);
     }
 
-    public static void sendToTenant(String token,String json) throws IOException {
+    public static void sendToTenant(String token,String json) {
         Set<Object> set = SESSION_POOL.keySet();
         Iterator<Object> iterator = set.iterator();
         while (iterator.hasNext()){
@@ -99,7 +99,7 @@ public class SocketSessionManager {
         }
     }
 
-    public static void sendToAll(String json) throws IOException {
+    public static void sendToAll(String json) {
         Set<Object> set =  SESSION_POOL.keySet();
         Iterator<Object> iterator = set.iterator();
         while (iterator.hasNext()){

@@ -2,7 +2,7 @@ package com.wt.scaffold.config.socket;
 
 import cn.hutool.json.JSONUtil;
 import com.wt.scaffold.domain.dto.socket.SocketMessageDTO;
-import com.wt.scaffold.service.socket.impl.SocketEventStrategy;
+import com.wt.scaffold.service.socket.impl.WebSocketEventStrategy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
@@ -14,10 +14,10 @@ import javax.annotation.Resource;
 
 @Component
 @Slf4j
-public class WebSSHSocketHandler extends TextWebSocketHandler {
+public class WebSocketHandler extends TextWebSocketHandler {
 
     @Resource
-    SocketEventStrategy socketEventStrategy;
+    WebSocketEventStrategy socketEventStrategy;
     /**
      * socket 建立成功事件
      * @param webSocketSession

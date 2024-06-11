@@ -1,12 +1,11 @@
 package com.wt.scaffold.service.socket.impl;
 
 import cn.hutool.core.util.ObjectUtil;
-import com.aizuda.easy.security.server.EasySecurityServer;
 import com.alicp.jetcache.Cache;
-import com.wt.scaffold.config.socket.SocketSessionManager;
+import com.wt.scaffold.config.socket.WebSocketSessionManager;
 import com.wt.scaffold.domain.dto.socket.SocketMessageDTO;
 import com.wt.scaffold.domain.vo.UserVO;
-import com.wt.scaffold.service.socket.SocketEventService;
+import com.wt.scaffold.service.socket.WebSocketEventService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -20,14 +19,14 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Component
 @Slf4j
-public class SocketEventStrategy implements SocketEventService {
+public class WebSocketEventStrategy implements WebSocketEventService {
 
-    Map<String, SocketEventService> eventServiceMap = new ConcurrentHashMap<>();
+    Map<String, WebSocketEventService> eventServiceMap = new ConcurrentHashMap<>();
     @Resource
     Cache<String,UserVO> userCache;
 
     @Autowired
-    public SocketEventStrategy(Map<String, SocketEventService> eventServiceMap) {
+    public WebSocketEventStrategy(Map<String, WebSocketEventService> eventServiceMap) {
         this.eventServiceMap = eventServiceMap;
     }
 
@@ -36,7 +35,7 @@ public class SocketEventStrategy implements SocketEventService {
         // 解析token
         try {
             UserVO uservo = userCache.get(token);
-            SocketSessionManager.add(uservo, session);
+            WebSocketSessionManager.add(uservo, session);
         }catch (Exception e) {
             log.warn("token 进入重新编排 {}", token);
         }
@@ -44,11 +43,11 @@ public class SocketEventStrategy implements SocketEventService {
 
     @Override
     public void onMessage(String token, WebSocketSession session, SocketMessageDTO socketMessageDTO) throws IOException {
-        SocketEventService socketEventService = eventServiceMap.get(socketMessageDTO.getType());
-        if(ObjectUtil.isEmpty(socketEventService)){
+        WebSocketEventService webSocketEventService = eventServiceMap.get(socketMessageDTO.getType());
+        if(ObjectUtil.isEmpty(webSocketEventService)){
             return;
         }
-        socketEventService.onMessage(token, session, socketMessageDTO);
+        webSocketEventService.onMessage(token, session, socketMessageDTO);
     }
 
     @Override
@@ -61,7 +60,7 @@ public class SocketEventStrategy implements SocketEventService {
                         throw new RuntimeException(e);
                     }
                 });
-        SocketSessionManager.remove(token);
+        WebSocketSessionManager.remove(token);
     }
 
 }

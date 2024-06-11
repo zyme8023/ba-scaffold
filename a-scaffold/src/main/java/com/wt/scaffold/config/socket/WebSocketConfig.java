@@ -9,10 +9,10 @@ import javax.annotation.Resource;
 
 @Configuration
 @EnableWebSocket
-public class SSHSocketConfig implements WebSocketConfigurer {
+public class WebSocketConfig implements WebSocketConfigurer {
 
     @Resource
-    WebSSHSocketHandler webSSHSocketHandler;
+    WebSocketHandler webSocketHandler;
     @Resource
     WebSocketInterceptor webSocketInterceptor;
 
@@ -20,7 +20,7 @@ public class SSHSocketConfig implements WebSocketConfigurer {
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry webSocketHandlerRegistry) {
-        webSocketHandlerRegistry.addHandler(webSSHSocketHandler, "/webSocket")
+        webSocketHandlerRegistry.addHandler(webSocketHandler, "/webSocket")
                 .addInterceptors(webSocketInterceptor)
                 .setAllowedOrigins("*");
     }

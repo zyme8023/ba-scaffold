@@ -6,7 +6,7 @@ import org.springframework.web.socket.WebSocketSession;
 
 import java.io.IOException;
 
-public interface SocketEventService {
+public interface WebSocketEventService {
 
     /**
      * 连接成功
