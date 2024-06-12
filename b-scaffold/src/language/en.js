@@ -3,6 +3,7 @@ export default {
     aside: {},
     header: {
         language: {
+            title: 'Select a language',
             en: 'English',
             zh: 'Chinese',
             ru: 'Russian'

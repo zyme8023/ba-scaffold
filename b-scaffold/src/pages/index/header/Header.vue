@@ -69,7 +69,7 @@ const out = () => {
             </el-icon>
         </el-row>
 
-        <MenuTab />
+        <MenuTab/>
 
         <div class="flex-grow"/>
 
@@ -79,19 +79,6 @@ const out = () => {
             </el-icon>
         </el-row>
 
-        <el-dropdown :trigger="'click'" class="header-row is-active">
-            <svg-icon iconName="language" class="icon-class" />
-            <el-icon class="header-icon">
-                <Switch/>
-            </el-icon>
-            <template #dropdown>
-                <el-dropdown-menu>
-                    <el-dropdown-item @click="localState = zhCn">{{ $t('header.language.zh') }}</el-dropdown-item>
-                    <el-dropdown-item @click="localState = en">{{ $t('header.language.en') }}</el-dropdown-item>
-                    <el-dropdown-item @click="localState = ru">{{ $t('header.language.ru') }}</el-dropdown-item>
-                </el-dropdown-menu>
-            </template>
-        </el-dropdown>
 
         <el-row class="header-row is-active">
             <el-switch
@@ -105,24 +92,32 @@ const out = () => {
             />
         </el-row>
 
-        <el-dropdown :trigger="'click'" class="header-row is-active">
-      <span class="header-row-span">
-        <el-icon class="header-icon"><UserFilled/></el-icon>
-        <el-icon class="el-icon--right">
-          <arrow-down/>
-        </el-icon>
-      </span>
-            <template #dropdown>
-                <el-dropdown-menu>
-                    <el-dropdown-item @click="userInfo.show()">{{ $t('header.user.info') }}</el-dropdown-item>
-                    <el-dropdown-item @click="out" divided>{{ $t('header.user.out') }}</el-dropdown-item>
-                </el-dropdown-menu>
-            </template>
-        </el-dropdown>
+        <el-menu
+            :ellipsis="false"
+            mode="horizontal"
+            :popper-offset="5"
+            class="header-row"
+        >
+            <el-sub-menu index="1">
+                <template #title>
+                    <span class="header-row-span">
+                        <el-icon class="header-icon"><UserFilled/></el-icon>
+                    </span>
+                </template>
+                <el-sub-menu index="1-1">
+                    <template #title>{{ $t('header.language.title') }}</template>
+                    <el-menu-item index="1-1-1" @click="localState = zhCn">{{ $t('header.language.zh') }}</el-menu-item>
+                    <el-menu-item index="1-1-2" @click="localState = en">{{ $t('header.language.en') }}</el-menu-item>
+                    <el-menu-item index="1-1-3" @click="localState = ru">{{ $t('header.language.ru') }}</el-menu-item>
+                </el-sub-menu>
+                <el-menu-item index="1-2" @click="userInfo.show()">{{ $t('header.user.info') }}</el-menu-item>
+                <el-menu-item class="el-menu-divided" index="1-3" @click="out">{{ $t('header.user.out') }}</el-menu-item>
+            </el-sub-menu>
+        </el-menu>
 
     </el-menu>
 
-    <UserInfo ref="userInfo" />
+    <UserInfo ref="userInfo"/>
 
 </template>
 
@@ -133,8 +128,19 @@ const out = () => {
 
 .header-el-menu {
     height: 59px;
-    padding-right: 2%;
     user-select: none;
+    :deep(.el-menu){
+        border: none !important;
+    }
+}
+
+.el-menu--horizontal .el-menu .el-menu-item.is-active{
+    color: var(--el-menu-text-color) !important;
+}
+
+.el-menu-divided{
+    margin-top: 3px;
+    border-top: 1px solid var(--el-border-color-light);
 }
 
 .header-row {
@@ -145,7 +151,14 @@ const out = () => {
     align-items: center;
     white-space: nowrap;
     user-select: none;
+    :deep(.el-sub-menu__title){
+        /* 重置你不想应用的样式，例如颜色、背景等 */
+        color: var(--el-menu-text-color) !important;
+        border: none !important; /* 或透明或其他背景色 */
+    }
 }
+
+
 
 .header-icon {
     font-size: 20px;
