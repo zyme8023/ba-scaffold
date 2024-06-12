@@ -134,10 +134,15 @@ const out = () => {
     }
 }
 
-.el-menu--horizontal .el-menu .el-menu-item.is-active{
+.el-menu--horizontal .el-menu .el-menu-item.is-active,
+.el-menu--horizontal .el-menu .el-sub-menu.is-active>.el-sub-menu__title{
     color: var(--el-menu-text-color) !important;
 }
-
+:deep(.el-sub-menu__title){
+    /* 重置你不想应用的样式，例如颜色、背景等 */
+    color: var(--el-menu-text-color) !important;
+    border: none !important; /* 或透明或其他背景色 */
+}
 .el-menu-divided{
     margin-top: 3px;
     border-top: 1px solid var(--el-border-color-light);
@@ -151,14 +156,7 @@ const out = () => {
     align-items: center;
     white-space: nowrap;
     user-select: none;
-    :deep(.el-sub-menu__title){
-        /* 重置你不想应用的样式，例如颜色、背景等 */
-        color: var(--el-menu-text-color) !important;
-        border: none !important; /* 或透明或其他背景色 */
-    }
 }
-
-
 
 .header-icon {
     font-size: 20px;
