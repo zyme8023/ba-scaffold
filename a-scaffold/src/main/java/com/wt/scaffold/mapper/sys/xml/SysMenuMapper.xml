@@ -10,5 +10,6 @@
         <foreach collection="ids" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
+        order by order_num
     </select>
 </mapper>
