@@ -96,7 +96,7 @@ const out = () => {
             :ellipsis="false"
             mode="horizontal"
             :popper-offset="5"
-            class="header-row"
+            class="header-row header-row-menu"
         >
             <el-sub-menu index="1">
                 <template #title>
@@ -156,6 +156,10 @@ const out = () => {
     align-items: center;
     white-space: nowrap;
     user-select: none;
+}
+
+.header-row-menu{
+    padding-left: 0 !important;
 }
 
 .header-icon {
