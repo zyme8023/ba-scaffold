@@ -2,18 +2,13 @@ $bg-color-mode1: #4C4D4F !default;
 $bg-color-mode2: #dcdfe6 !default;
 
 // 除去按钮 图片点击后刷新时会出现得黑边
-.el-row {
+.el-row,.el-main,.el-aside,.el-container,svg,.el-menu {
     outline: none !important;
 }
 
 .icon-class {
     width: 1.6em;
     height: 1.6em;
-}
-
-// 去除svg黑边
-svg {
-    outline: none;
 }
 
 :deep(.el-select) {
