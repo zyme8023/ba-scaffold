@@ -13,7 +13,15 @@ const message = inject('message')
 const data = dataJson()
 const module = moduleJson()
 const menu = ref(new MenuModel())
-const menuTree = ref([])
+const menuTree = ref([
+    {
+        id: 0,
+        menuName: t('header.title'),
+        path: '',
+        orderNum: 0,
+        children: []
+    }
+])
 const selectedNode = ref(null)
 const treeRef = ref(null)
 
@@ -32,7 +40,7 @@ onMounted(() => {
 const init = () => {
     data.value.load = true
     menuService.find({}).then(res => {
-        menuTree.value = res.data
+        menuTree.value[0].children = res.data
         data.value.load = false
         setTimeout(() => {
             treeRef.value?.setCheckedNodes([selectedNode.value], false)

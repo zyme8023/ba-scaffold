@@ -2,6 +2,7 @@ export default {
     init: "你好，世界！",
     aside: {},
     header: {
+        title: '管理系统',
         language: {
             title: '选择语言',
             en: '英文',

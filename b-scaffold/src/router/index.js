@@ -11,7 +11,9 @@ import Dashboard from "@/pages/main/Dashboard.vue"
 import NotFound from "@/pages/404.vue"
 import {baseStore} from '@/store/baseStore.js'
 import sysManager from './sysManager.js'
+import i18n from '@/language/index'
 
+const t = i18n.global.t
 const routes = [
     {
         path: "/",
@@ -110,7 +112,7 @@ router.beforeEach((to, from, next) => {
         next({path: "/"})
         return
     }
-    window.document.title = import.meta.env.ENV_PROJECT_NAME
+    window.document.title = t('header.title')
     // 如果用户未能验证身份，则 `next` 会被调用两次
     next()
 })

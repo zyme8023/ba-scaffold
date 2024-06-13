@@ -57,7 +57,7 @@ const out = () => {
     >
 
         <el-row class="header-row is-active">
-            {{ name }}
+            {{ $t('header.title') }}
         </el-row>
 
         <el-row @click="menuFoldState = !menuFoldState" addable class="header-row is-active">

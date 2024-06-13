@@ -2,6 +2,7 @@ export default {
     init: "Hello World",
     aside: {},
     header: {
+        title: 'Admin System',
         language: {
             title: 'Select a language',
             en: 'English',
