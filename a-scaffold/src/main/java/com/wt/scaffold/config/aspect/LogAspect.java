@@ -55,19 +55,14 @@ public class LogAspect {
         String requestUrl = request.getRequestURL().toString();
         long startTime = System.currentTimeMillis();
         Object result;
-        try {
-            // 执行方法
-            MethodSignature method = (MethodSignature) point.getSignature();
-            LogAno logAno = method.getMethod().getDeclaredAnnotation(LogAno.class);
-            result = point.proceed();
-            if(ObjectUtil.isEmpty(logAno)){
-                return result;
-            }
-            produce(startTime,logAno.name(),method.getMethod().getName(),requestUrl,point.getArgs(),result);
-        }catch (Exception e){
-            log.error("Request url: {} failed...", requestUrl, e);
-            throw e;
+        // 执行方法
+        MethodSignature method = (MethodSignature) point.getSignature();
+        LogAno logAno = method.getMethod().getDeclaredAnnotation(LogAno.class);
+        result = point.proceed();
+        if(ObjectUtil.isEmpty(logAno)){
+            return result;
         }
+        produce(startTime,logAno.name(),method.getMethod().getName(),requestUrl,point.getArgs(),result);
         return result;
     }
 

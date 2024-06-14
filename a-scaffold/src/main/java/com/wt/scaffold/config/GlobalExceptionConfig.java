@@ -12,13 +12,31 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.NoHandlerFoundException;
 
-import java.lang.reflect.UndeclaredThrowableException;
+import java.util.Map;
+import java.util.function.Function;
 
 @ControllerAdvice
 @Slf4j
 @RestControllerAdvice
 @RestController
 public class GlobalExceptionConfig {
+
+    Map<Class, Function<Exception,Rep>> expMap = Map.of(
+            NoHandlerFoundException.class,e -> Rep.error(BasicCode.BASIC_CODE_404.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_404.getCode())),
+            IllegalArgumentException.class,e -> Rep.error(BasicCode.BASIC_CODE_99999.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99999.getCode())),
+            MissingServletRequestParameterException.class,e -> Rep.error(BasicCode.BASIC_CODE_99998.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99998.getCode())),
+            HttpRequestMethodNotSupportedException.class,e -> {
+                String msg = e.getMessage();
+                Integer code = BasicCode.BASIC_CODE_99997.getCode();
+                msg = MessageHelperConfig.getMessage(code) +
+                        (StrUtil.isEmpty(msg) ? "" : msg.substring(msg.indexOf("'") - 1, msg.lastIndexOf("'") + 1));
+                return Rep.error(BasicCode.BASIC_CODE_99997.getCode(), msg);
+            },
+            BasicException.class,e -> {
+                BasicException cause = (BasicException) e;
+                return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
+            }
+    );
 
     /**
      * 处理Exception异常
@@ -27,38 +45,19 @@ public class GlobalExceptionConfig {
     @ResponseBody
     public Rep handleAllExceptions(Exception e, WebRequest request) {
         String msg = MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_500.getCode());
-        try {
-            if (e instanceof NoHandlerFoundException) {
-                Integer code = BasicCode.BASIC_CODE_404.getCode();
-                return Rep.error(code, MessageHelperConfig.getMessage(code));
-            }
-            if (e instanceof BasicException) {
-                BasicException cause = (BasicException) e;
-                return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
-            }
+        for (Class next : expMap.keySet()) {
             if (e.getCause() instanceof BasicException) {
                 BasicException cause = (BasicException) e.getCause();
+                e.getCause().printStackTrace();
                 return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
             }
-            if (e instanceof IllegalArgumentException) {
-                Integer code = BasicCode.BASIC_CODE_99999.getCode();
-                return Rep.error(code, MessageHelperConfig.getMessage(code));
+            if (!next.isAssignableFrom(e.getClass())) {
+                continue;
             }
-            if (e instanceof MissingServletRequestParameterException) {
-                Integer code = BasicCode.BASIC_CODE_99998.getCode();
-                return Rep.error(code, MessageHelperConfig.getMessage(code));
-            }
-            if (e instanceof HttpRequestMethodNotSupportedException) {
-                msg = e.getMessage();
-                Integer code = BasicCode.BASIC_CODE_99997.getCode();
-                msg = MessageHelperConfig.getMessage(code) +
-                        (StrUtil.isEmpty(msg) ? "" : msg.substring(msg.indexOf("'") - 1, msg.lastIndexOf("'") + 1));
-                return Rep.error(BasicCode.BASIC_CODE_99997.getCode(), msg);
-            }
-            return Rep.error(BasicCode.BASIC_CODE_500.getCode(), msg);
-        }catch (Exception e1){
-            return Rep.error(BasicCode.BASIC_CODE_500.getCode(), msg);
+            e.printStackTrace();
+            return expMap.get(next).apply(e);
         }
+        return Rep.error(BasicCode.BASIC_CODE_500.getCode(), msg);
     }
 
     @RequestMapping("/failure/authenticationFilter")
