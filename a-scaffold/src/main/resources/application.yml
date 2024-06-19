@@ -24,25 +24,11 @@ spring:
       max-lifetime: 1800000
       connection-test-query: select 1
 
-# 缓存
-jetcache:
-  statIntervalMinutes: 15
-  areaInCacheName: false
-  local:
-    default:
-      # type 决定是否使用本地缓存
-      type: caffeine
-      # key转换器的全局配置，仅当使用@CreateCache且缓存类型为LOCAL时可以指定为none，此时通过equals方法来识别key。方法缓存必须指定keyConvertor
-      keyConvertor: fastjson
-      # 全局每个实例缓存个数
-      limit: 2000
-      # 全局默认的超时时间，单位ms
-      # expireAfterWriteInMillis: -1
-
-
   # 404等异常让抛出的形式 mvc resources 搭配使用
   mvc:
     throw-exception-if-no-handler-found: true
+    # 前端访问前缀
+    static-path-pattern: /admin/**
   aop:
     proxy-target-class: true
 
@@ -58,6 +44,21 @@ jetcache:
           max-age: 0
           no-cache: true
           no-store: true
+
+# 缓存
+jetcache:
+  statIntervalMinutes: 15
+  areaInCacheName: false
+  local:
+    default:
+      # type 决定是否使用本地缓存
+      type: caffeine
+      # key转换器的全局配置，仅当使用@CreateCache且缓存类型为LOCAL时可以指定为none，此时通过equals方法来识别key。方法缓存必须指定keyConvertor
+      keyConvertor: fastjson
+      # 全局每个实例缓存个数
+      limit: 2000
+      # 全局默认的超时时间，单位ms
+      # expireAfterWriteInMillis: -1
 
 logging:
   level:
@@ -83,6 +84,7 @@ easy:
       - /webSocket
     secret-key: scaffold20240524
     special-url:
+      - /admin/**
     decrypt-url:
 
 setting:

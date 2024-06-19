@@ -18,6 +18,11 @@ const __dirnameNew = path.dirname(__filenameNew)
 const viteConfig = defineConfig(({command, mode}) => {
     const env = loadEnv(mode, process.cwd() + "\\env", '');
     return {
+        base: env.ENV_BASE_PATH,
+        build: {
+            outDir: "../a-scaffold/src/main/resources/static/admin",
+            chunkSizeWarningLimit: 1024 * 1024 * 5,
+        },
         // 解析
         resolve: {
             // 别名
