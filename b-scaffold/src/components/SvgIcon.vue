@@ -8,7 +8,7 @@ onMounted(() => {
 
 <template>
     <svg :class="'svg-icon ' + ($attrs.iconClass ? $attrs.iconClass : '')" aria-hidden="true">
-        <use class="svg-use" :href="'#' + $attrs.iconName"/>
+        <use class="svg-use" :href="'#' + $attrs.iconName" />
     </svg>
 </template>
 
@@ -19,6 +19,6 @@ onMounted(() => {
     /* fill: currentColor; */
     /* 定义元素的颜色，currentColor是一个变量，这个变量的值就表示当前元素的color值，如果当前元素未设置color值，则从父元素继承 */
     overflow: hidden;
-    margin: auto auto;
+    margin : auto auto;
 }
 </style>
