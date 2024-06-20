@@ -19,7 +19,7 @@ service.interceptors.request.use(function (config) {
     return config;
 }, function (error) {
     // 对请求错误做些什么
-    message.error(error.message)
+    message.error(t(`axios.${error.response.status}`))
     return Promise.reject({
         msg: error.message,
         code: error.response.status,
@@ -44,7 +44,7 @@ service.interceptors.response.use(function (response) {
     }
     return data;
 }, function (error) {
-    message.error(error.message)
+    message.error(t(`axios.${error.response.status}`))
     return Promise.reject({
         msg: error.message,
         code: error.response.status,

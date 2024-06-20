@@ -1,6 +1,10 @@
 export default {
     init: "你好，世界！",
     aside: {},
+    axios:{
+        500: '服务器异常，请联系管理员或重试',
+        404: '找不到服务接口',
+    },
     header: {
         title: '管理系统',
         language: {
