@@ -42,9 +42,7 @@ const init = () => {
     menuService.find({}).then(res => {
         menuTree.value[0].children = res.data
         data.value.load = false
-        setTimeout(() => {
-            treeRef.value?.setCheckedNodes([selectedNode.value], false)
-        },100)
+        nextTick(() => treeRef.value?.setCheckedNodes([selectedNode.value], false))
     }).catch(e => {
         // log.info(e)
     })
