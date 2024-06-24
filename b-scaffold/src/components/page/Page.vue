@@ -218,6 +218,8 @@ const onRefresh = () => {
         border: 1px solid var(--el-menu-border-color);
         overflow: auto;
         padding: 5px;
+        flex-wrap: wrap;
+        flex-flow: column;
     }
 
     .main-table, .main-table-page {
