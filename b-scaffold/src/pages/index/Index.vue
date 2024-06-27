@@ -8,9 +8,14 @@ import {onMounted} from "vue";
 let bs = baseStore()
 let {menuTab,token} = storeToRefs(bs)
 const socket = inject('socket')
+const bus = inject('bus')
 
 onMounted(() => {
     socket.init(token.value)
+    bus.on(socket.const_p[1],() => {
+        bs.token = null
+        location.reload()
+    })
 })
 
 </script>

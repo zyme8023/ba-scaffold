@@ -1,98 +1,112 @@
 import bus from "@/util/Bus.js"
 import {log} from "@/util/Log.js"
 
-const debug = true
-let connection = null
-let heartbeatTimer = null
-const reconnect = true
-let address = null
-let token = null
 
-function init(key,fun){
-    token = key
-    let protocol = 'ws://';
-    if (window.location.protocol === 'https:') {
-        protocol = 'wss://';
+export default () => {
+    const debug = false
+    let connection = null
+    let heartbeatTimer = null
+    const reconnect = false
+    let address = null
+    let token = null
+    const const_p = {
+        0 : "websocket:error",
+        1 : "websocket:close"
     }
-    if (!window.WebSocket) {
-        //否则报错
-        consol("不支持 socket 连接")
-        return;
-    }
-    try {
-        let host = window.location.hostname+':8080';
-        address = protocol + host + '/webSocket?token=' + token;
-        connection = new WebSocket(address);
-    }catch (e){
-        console.error(e)
-    }
-    // 打开连接
-    connection.onopen = () => {
-        consol("连接建立成功")
-        // 自己维护心跳
-        heartbeat()
-        if(fun){
-            fun()
+
+    function init(key,fun){
+        token = key
+        let protocol = 'ws://';
+        if (window.location.protocol === 'https:') {
+            protocol = 'wss://';
         }
-    };
-
-    // 接收消息
-    connection.onmessage = (message) => {
-        consol("收到消息",message)
-        let json = JSON.parse(message.data);
-        if(json.type === 'ping'){
-            heartbeat();
-            return
+        if (!window.WebSocket) {
+            //否则报错
+            consol("不支持 socket 连接")
+            return;
         }
-        bus.emit(json.type,json);
-    };
+        try {
+            let host = window.location.hostname+':8080';
+            address = protocol + host + '/webSocket?token=' + token;
+            connection = new WebSocket(address);
+        }catch (e){
+            console.error(e)
+        }
+        // 打开连接
+        connection.onopen = () => {
+            consol("连接建立成功")
+            // 自己维护心跳
+            heartbeat()
+            if(fun){
+                fun()
+            }
+        };
 
-    // 连接错误,会调用关闭连接
-    connection.onerror = (evt) => {
-        consol("连接建立出错",evt)
-        clearInterval(heartbeatTimer)
-    };
+        // 接收消息
+        connection.onmessage = (message) => {
+            consol("收到消息",message)
+            let json = JSON.parse(message.data);
+            if(json.type === 'ping'){
+                heartbeat();
+                return
+            }
+            bus.emit(json.type,json);
+        };
 
-    // 关闭连接
-    connection.onclose = (evt) => {
-        consol("关闭连接",evt)
-        clearInterval(heartbeatTimer)
-        reConnect();
-    };
+        // 连接错误,会调用关闭连接
+        connection.onerror = (evt) => {
+            consol("连接建立出错",evt)
+            clearInterval(heartbeatTimer)
+            bus.emit(const_p[0],evt);
+        };
 
-}
+        // 关闭连接
+        connection.onclose = (evt) => {
+            consol("关闭连接",evt)
+            clearInterval(heartbeatTimer)
+            reConnect();
+            bus.emit(const_p[1],evt);
+        };
 
-function reConnect(){
-    connection = null
-    if(reconnect && !connection){
-        init(token)
     }
-}
 
-function heartbeat(){
-    let msg = {
-        type: "ping",
+    function reConnect(){
+        connection = null
+        if(reconnect && !connection){
+            setTimeout(() => init(token),3000)
+        }
     }
-    heartbeatTimer = setInterval(() =>{
+
+    function heartbeat(){
+        let msg = {
+            type: "ping",
+        }
+        heartbeatTimer = setInterval(() =>{
+            connection.send(JSON.stringify(msg));
+        },10000)
+    }
+
+    function send(msg){
         connection.send(JSON.stringify(msg));
-    },10000)
-}
-
-function send(msg){
-    connection.send(JSON.stringify(msg));
-}
-
-function close(){
-    clearInterval(heartbeatTimer)
-    connection.close()
-}
-
-function consol(...args){
-    if(debug){
-        log.info(...args)
     }
-}
 
-export default{
-    connection,init,send,close
+    /**
+     * 主动关闭socket
+     */
+    function close(){
+        clearInterval(heartbeatTimer)
+        connection.close()
+    }
+
+    function consol(...args){
+        if(debug){
+            log.info(...args)
+        }
+    }
+    return {
+        init,
+        send,
+        close,
+        const_p
+    }
 }
