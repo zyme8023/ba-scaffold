@@ -2,6 +2,7 @@ package com.wt.scaffold.config;
 
 import javafx.application.Application;
 import javafx.concurrent.Worker;
+import javafx.event.Event;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
@@ -37,6 +38,8 @@ public class JavaFXApp extends Application {
         // Image image = new Image("http://127.0.0.1:8080/200/favicon.ico", 100, 0, false, false);
         // 默认读取的就是 src/mian/resources 下的文件，需要打包后才会有,不支持ico格式
         Image image = new Image("/static/200/favicon.png");
+        // 禁用关闭按钮，也可以自定义关闭逻辑，比如设置弹窗来确认
+        primaryStage.setOnCloseRequest(Event::consume);
         primaryStage.getIcons().add(image);
         // 设置标题
         primaryStage.setTitle("局放在线监控系统");
