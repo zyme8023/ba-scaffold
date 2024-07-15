@@ -10,7 +10,14 @@ let {menuTab,token} = storeToRefs(bs)
 const socket = inject('socket')
 const bus = inject('bus')
 
+
+const onResize = () =>{
+    window.addEventListener('resize', (e) => {
+        bus.emit('resize',e)
+    });
+}
 onMounted(() => {
+    onResize()
     socket.init(token.value)
     bus.on(socket.const_p[1],() => {
         bs.token = null
