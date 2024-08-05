@@ -8,12 +8,16 @@
 </head>
 <body>
 <div id="app"></div>
-<script type="module" src="/src/main.js"></script>
+<script type="module" src="/config.js" async></script>
+<script type="module" src="/src/main.js" defer></script>
 <script>
     // 禁用Promise reject输出控制台
     window.addEventListener('unhandledrejection', function browserRejectionHandler(event) {
         event && event.preventDefault()
     })
+    window.addEventListener('load', function() {
+        document.title =  window.webConfig.title
+    });
 </script>
 </body>
 </html>

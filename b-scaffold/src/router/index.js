@@ -112,7 +112,7 @@ router.beforeEach((to, from, next) => {
         next({path: "/"})
         return
     }
-    window.document.title = t('header.title')
+    // window.document.title = t('header.title')
     // 如果用户未能验证身份，则 `next` 会被调用两次
     next()
 })
