@@ -19,7 +19,10 @@ const onResize = () =>{
 onMounted(() => {
     onResize()
     socket.init(token.value)
-    bus.on(socket.const_p[1],() => {
+    bus.on(socket.const_p[1],(evt) => {
+        if(!evt.reason){
+            return
+        }
         bs.token = null
         location.reload()
     })

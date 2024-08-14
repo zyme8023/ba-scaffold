@@ -42,7 +42,6 @@ export default () => {
             }
         };
 
-        // 接收消息
         connection.onmessage = (message) => {
             consol("收到消息",message)
             let json = JSON.parse(message.data);
@@ -53,14 +52,12 @@ export default () => {
             bus.emit(json.type,json);
         };
 
-        // 连接错误,会调用关闭连接
         connection.onerror = (evt) => {
             consol("连接建立出错",evt)
             clearInterval(heartbeatTimer)
             bus.emit(const_p[0],evt);
         };
 
-        // 关闭连接
         connection.onclose = (evt) => {
             consol("关闭连接",evt)
             clearInterval(heartbeatTimer)
@@ -87,12 +84,15 @@ export default () => {
     }
 
     function send(msg){
-        connection.send(JSON.stringify(msg));
+        let socketSend = setInterval(() => {
+            if(!isConnect()){
+                return
+            }
+            connection.send(JSON.stringify(msg));
+            clearInterval(socketSend)
+        },200)
     }
 
-    /**
-     * 主动关闭socket
-     */
     function close(){
         clearInterval(heartbeatTimer)
         connection.close()
@@ -103,10 +103,16 @@ export default () => {
             log.info(...args)
         }
     }
+    function isConnect(){
+        return connection && connection.readyState === 1
+    }
+
+
     return {
         init,
         send,
         close,
-        const_p
+        isConnect,
+        const_p,
     }
 }
