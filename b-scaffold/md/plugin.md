@@ -115,3 +115,8 @@ app.mount('#app')
 ### dayjs 
 是一个轻量的处理时间和日期的 JavaScript 库
 地址：https://github.com/iamkun/dayjs/blob/HEAD/docs/zh-cn/README.zh-CN.md
+
+### lodash
+Lodash 是一个一致性、模块化、高性能的 JavaScript 实用工具库。提供了对数组、集合、函数、对象、字符串和日期等多种数据的操作方法，
+对于数据处理来说是一个非常强大的工具。
+https://www.lodashjs.com/
