@@ -120,3 +120,9 @@ app.mount('#app')
 Lodash 是一个一致性、模块化、高性能的 JavaScript 实用工具库。提供了对数组、集合、函数、对象、字符串和日期等多种数据的操作方法，
 对于数据处理来说是一个非常强大的工具。
 https://www.lodashjs.com/
+
+### svg-pan-zoom
+svg 学习地址 https://www.runoob.com/svg/svg-line.html
+
+以下是支持 HTML 中 SVG 的简单平移/缩放解决方案。它添加了鼠标滚动、双击和平移的事件监听器
+地址：https://github.com/bumbu/svg-pan-zoom#readme
