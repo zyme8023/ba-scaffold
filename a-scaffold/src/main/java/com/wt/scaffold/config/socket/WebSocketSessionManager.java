@@ -50,29 +50,14 @@ public class WebSocketSessionManager {
         return SESSION_POOL.get(token);
     }
 
-
-    public static void sendToUser(WebSocketSession session,String json) {
-        try {
-            sendMessage(session,json);
-        }catch (Exception e){
-            if(session != null){
-                try {
-                    session.close();
-                }catch (Exception ex){
-
-                }
-            }
-        }
-    }
-
     public static void sendToUser(Object token,String json) {
         WebSocketSession webSocketSession = get(token);
-        sendToUser(webSocketSession, json);
+        sendToUser(webSocketSession, json, token);
     }
 
     public static void sendToUser(String token,String json) {
         WebSocketSession webSocketSession = get(token);
-        sendToUser(webSocketSession, json);
+        sendToUser(webSocketSession, json, token);
     }
 
     public static void sendToTenant(String token,String json) {
@@ -105,6 +90,21 @@ public class WebSocketSessionManager {
         while (iterator.hasNext()){
             Object key = iterator.next();
             sendToUser(key,json);
+        }
+    }
+
+    private static void sendToUser(WebSocketSession session, String json, Object token) {
+        try {
+            sendMessage(session,json);
+        }catch (Exception e){
+            if(session != null){
+                try {
+                    session.close();
+                    remove(token);
+                }catch (Exception ex){
+                    remove(token);
+                }
+            }
         }
     }
 

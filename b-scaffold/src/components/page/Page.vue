@@ -173,7 +173,7 @@ const onRefresh = () => {
     <Dialog
         :dialog="Object.assign(module.dialog,{frame:false,width:'50%',title: $t('btn.add') })"
         @close="editCancel">
-        <el-row v-loading="module.dialog.load" class="main-row-dialog">
+        <el-row class="main-row-dialog">
             <slot name="table-dialog"></slot>
         </el-row>
         <template #table-dialog-btn>
@@ -186,7 +186,7 @@ const onRefresh = () => {
     <!-- 搜索 -->
     <Dialog :dialog="Object.assign(module.search,{frame:false,title: $t('btn.searchTitle'),width:'50%'})"
             @close="searchCancel">
-        <el-row v-loading="module.search.load" class="main-row-dialog">
+        <el-row class="main-row-dialog">
             <slot name="table-search"></slot>
         </el-row>
         <template #table-dialog-btn>

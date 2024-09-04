@@ -1,6 +1,7 @@
 <script setup name="Dialog">
 import {baseStore} from "@/store/baseStore.js";
 import json from "./dialogTableJson.js";
+import ZIndex from "@/components/dialog/zIndex.js";
 
 let bs = baseStore()
 let {menuFoldState} = storeToRefs(bs)
@@ -21,6 +22,7 @@ const emits = defineEmits([
 const close = () => {
     emits('close')
     props.dialog.show = false
+    ZIndex.subtract()
 }
 const sizeChange = () => {
     emits('sizeChange')
@@ -31,7 +33,7 @@ const currentChange = () => {
 </script>
 <template>
     <el-row :class="{'dialog-modal': true,'dialog-frame':dialog.frame,'dialog-menu-fold': menuFoldState }"
-            v-if="dialog.show">
+            v-if="dialog.show" :style="`z-index: ${ZIndex.add()}`">
         <el-row class="dialog-row" :style="{'width':dialog.width }">
             <el-row class="dialog-row-from">
                 <el-row class="dialog-row-head">

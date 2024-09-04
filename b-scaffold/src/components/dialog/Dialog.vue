@@ -2,9 +2,13 @@
 import {onMounted} from "vue";
 import {baseStore} from "@/store/baseStore.js";
 import json from "./dialogJson.js";
+import ZIndex from "@/components/dialog/zIndex.js";
+
 
 let bs = baseStore()
 let {menuFoldState} = storeToRefs(bs)
+const closeTag = ref(true)
+const timer = ref(null)
 
 const props = defineProps({
     dialog: {
@@ -17,14 +21,30 @@ const props = defineProps({
 const emits = defineEmits([
     'close'
 ])
+// 内部事件执行成功才能让去关闭
+const closeReturn = (value) => {
+    closeTag.value = value ? value : false
+}
 const close = () => {
     emits('close')
-    props.dialog.show = false
+    timer.value = setInterval(() => {
+        if(!closeTag.value){
+            clearInterval(timer.value)
+            return
+        }
+        props.dialog.show = false
+        ZIndex.subtract()
+        clearInterval(timer.value)
+    },100)
 }
+
+defineExpose({
+    closeReturn,
+})
 </script>
 <template>
     <el-row :class="{'dialog-modal': true,'dialog-frame':dialog.frame,'dialog-menu-fold': menuFoldState }"
-            v-if="dialog.show">
+            v-if="dialog.show" :style="`z-index: ${ZIndex.add()}`">
         <el-row class="dialog-row" :style="{'width':dialog.width }">
             <el-row class="dialog-row-from">
                 <el-row class="dialog-row-head">
@@ -38,12 +58,14 @@ const close = () => {
                         </el-icon>
                     </el-row>
                 </el-row>
-                <div class="dialog-row-content" v-if="!dialog.frame">
-                    <slot></slot>
-                </div>
-                <slot v-else></slot>
-                <el-row class="dialog-row-foot">
-                    <slot name="table-dialog-btn"></slot>
+                <el-row style="width: 100%;" v-loading="dialog.load">
+                    <div class="dialog-row-content" v-if="!dialog.frame">
+                        <slot></slot>
+                    </div>
+                    <slot v-else></slot>
+                    <el-row class="dialog-row-foot">
+                        <slot name="table-dialog-btn"></slot>
+                    </el-row>
                 </el-row>
             </el-row>
         </el-row>
