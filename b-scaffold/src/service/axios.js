@@ -7,12 +7,31 @@ const service = axios.create({
     timeout: import.meta.env.ENV_TIMEOUT,
 })
 
+// 上传方法
+service.upload = function(url, data, time = import.meta.env.ENV_TIMEOUT) {
+    let fd = new FormData();
+    Object.keys(data).forEach(key => {
+        fd.append(key, data[key])
+    })
+    return service.request({
+        url: url,
+        data: fd,
+        method: 'post',
+        timeout: time,
+        headers: {'upload': true},
+    })
+}
+
+
 // 添加请求拦截器
 service.interceptors.request.use(function (config) {
     // 在发送请求之前做些什么
     let token = bs().token
     config.headers["token"] = token ? token : null
     config.headers["Accept-Language"] = bs().localState.name
+    if(config.headers["upload"]){
+        return config;
+    }
     config.data = {
         data: config.data
     }
