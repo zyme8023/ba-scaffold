@@ -107,14 +107,6 @@
             <artifactId>spring-boot-starter-mail</artifactId>
         </dependency>
 
-        <!-- 本地缓存和分布式缓存都支持 -->
-        <dependency>
-            <groupId>com.alicp.jetcache</groupId>
-            <artifactId>jetcache-starter-redis</artifactId>
-            <version>2.7.5</version>
-        </dependency>
-
-
         <!-- JavaFX dependencies -->
         <dependency>
             <groupId>org.openjfx</groupId>

@@ -1,17 +1,16 @@
 package com.wt.scaffold.config;
 
-import com.alicp.jetcache.Cache;
-import com.alicp.jetcache.CacheManager;
-import com.alicp.jetcache.anno.CacheType;
-import com.alicp.jetcache.template.QuickConfig;
+import com.wt.scaffold.config.cache.Cache;
+import com.wt.scaffold.config.cache.CacheManager;
 import com.wt.scaffold.domain.vo.UserVO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import java.time.Duration;
+import java.util.concurrent.Executor;
 
 @Configuration
 public class GlobalBeanConfig {
@@ -30,19 +29,26 @@ public class GlobalBeanConfig {
     }
 
     @Bean
-    public Cache<Long, UserVO> userCache(@Autowired CacheManager cacheManager){
-        // name用于统计信息展示名字
-        QuickConfig qc = QuickConfig.newBuilder("user:object:")
-                // 不过期就不设置
-//                .expire(Duration.ofSeconds(0))
-                .keyConvertor(Object::toString)
-                .cacheType(CacheType.LOCAL) // 创建一个两级缓存
-                // 本地缓存元素个数限制，只对CacheType.LOCAL和CacheType.BOTH有效
-                .localLimit(1000)
-                // 两级缓存的情况下，缓存更新时发消息让其它JVM实例中的缓存失效，需要配置broadcastChannel才生效。
-//                .syncLocal(true)
-                .build();
-        return cacheManager.getOrCreateCache(qc);
+    public Cache<Long, UserVO> userCache(){
+        return CacheManager.getCache("user");
+    }
+
+    @Bean(name = "newAsyncExecutor")
+    public Executor newAsync() {
+        ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
+        //设置核心线程数
+        taskExecutor.setCorePoolSize(50);
+        // 线程池维护线程的最大数量，只有在缓冲队列满了以后才会申请超过核心线程数的线程
+        taskExecutor.setMaxPoolSize(100);
+        //缓存队列
+        taskExecutor.setQueueCapacity(50);
+        //允许的空闲时间，当超过了核心线程数之外的线程在空闲时间到达之后会被销毁
+        taskExecutor.setKeepAliveSeconds(100);
+        //异步方法内部线程名称
+        taskExecutor.setThreadNamePrefix("定时任务-");
+        //拒绝策略
+        taskExecutor.initialize();
+        return taskExecutor;
     }
 
 }

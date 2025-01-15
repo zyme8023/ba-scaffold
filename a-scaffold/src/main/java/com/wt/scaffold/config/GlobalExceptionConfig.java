@@ -35,6 +35,10 @@ public class GlobalExceptionConfig {
             BasicException.class,e -> {
                 BasicException cause = (BasicException) e;
                 return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
+            },
+            CheckException.class,e -> {
+                CheckException cause = (CheckException) e;
+                return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
             }
     );
 

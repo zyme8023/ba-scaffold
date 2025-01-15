@@ -15,7 +15,7 @@ import com.aizuda.easy.security.util.LocalUtil;
 //import com.aizuda.easyManagerTool.config.TenantConfig;
 //import com.aizuda.easyManagerTool.domain.entity.setting.SettingUserEntity;
 //import com.aizuda.easyManagerTool.domain.vo.setting.SettingUserVO;
-import com.alicp.jetcache.Cache;
+import com.wt.scaffold.config.cache.Cache;
 import com.wt.scaffold.config.prop.IndexProp;
 import com.wt.scaffold.domain.vo.UserVO;
 import lombok.Data;

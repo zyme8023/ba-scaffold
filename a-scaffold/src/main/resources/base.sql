@@ -11,10 +11,10 @@ create table if not exists `sys_menu` (
 ) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜单';
 
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (1, 0, '系统管理', '/sysManager', 1000, 1);
-INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (2, 1, '用户管理', '/user', 1100, 1);
-INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (3, 1, '角色管理', '/role', 1200, 1);
-INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (4, 1, '菜单管理', '/menu', 1300, 1);
-INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (5, 1, '操作日志', '/operationLog', 1400, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (2, 1, '用户管理', '/sysManager/user', 1100, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (3, 1, '角色管理', '/sysManager/role', 1200, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (4, 1, '菜单管理', '/sysManager/menu', 1300, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (5, 1, '操作日志', '/sysManager/operationLog', 1400, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (6, 2, '列表查询', '/user/find', 1101, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (7, 2, '添加用户', '/user/edit', 1102, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (8, 3, '列表查询', '/role/find', 1201, 1);

@@ -15,7 +15,7 @@ export default {
     },
     children: [
         {
-            path: '/user',
+            path: '/sysManager/user',
             name: 'User',
             component: user,
             icon: 'User',
@@ -28,7 +28,7 @@ export default {
             },
         },
         {
-            path: '/role',
+            path: '/sysManager/role',
             name: 'Role',
             component: role,
             icon: 'Avatar',
@@ -41,7 +41,7 @@ export default {
             },
         },
         {
-            path: '/menu',
+            path: '/sysManager/menu',
             name: 'Menu',
             component: menu,
             icon: 'Memo',
@@ -54,7 +54,7 @@ export default {
             },
         },
         {
-            path: '/operationLog',
+            path: '/sysManager/operationLog',
             name: 'OperationLog',
             component: operationLog,
             icon: 'Document',

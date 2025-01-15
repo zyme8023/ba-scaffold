@@ -1,7 +1,7 @@
 package com.wt.scaffold.service.socket.impl;
 
 import cn.hutool.core.util.ObjectUtil;
-import com.alicp.jetcache.Cache;
+import com.wt.scaffold.config.cache.Cache;
 import com.wt.scaffold.config.socket.WebSocketSessionManager;
 import com.wt.scaffold.domain.dto.socket.SocketMessageDTO;
 import com.wt.scaffold.domain.vo.UserVO;
