@@ -13,6 +13,7 @@ import {baseStore} from '@/store/baseStore.js'
 import sysManager from './sysManager.js'
 import i18n from '@/language/index'
 
+
 const t = i18n.global.t
 const routes = [
     {

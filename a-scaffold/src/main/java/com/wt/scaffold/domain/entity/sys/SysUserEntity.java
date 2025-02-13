@@ -34,4 +34,6 @@ public class SysUserEntity extends PublicEntity {
     @TableField(value = "role_id")
     private Integer roleId;
 
+    @TableField(exist = false)
+    private String roleName;
 }

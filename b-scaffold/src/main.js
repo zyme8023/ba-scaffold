@@ -10,7 +10,9 @@ import 'virtual:svg-icons-register';
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import components from '@/components/index'
 import {log} from "@/util/Log.js"
-import socket from "@/util/WebSocket.js";
+import Bus from "./util/Bus.js";
+
+
 
 // 全局异常
 const errorHandler = (err, vm, info) => {
@@ -24,7 +26,7 @@ app.use(router)
 app.use(store)
 app.use(i18n)
 app.provide('log',log)
-app.provide('socket',socket())
+app.provide('bus', Bus)
 app.provide('$t', i18n.global.t)
 app.provide('message', ElMessage)
 app.use(components)

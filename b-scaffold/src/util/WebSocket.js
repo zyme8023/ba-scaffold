@@ -1,8 +1,7 @@
-import bus from "@/util/Bus.js"
 import {log} from "@/util/Log.js"
 
 
-export default () => {
+export default (bus) => {
     const debug = false
     let connection = null
     let heartbeatTimer = null

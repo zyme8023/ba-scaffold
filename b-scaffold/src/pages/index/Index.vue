@@ -3,13 +3,15 @@ import Header from "@/pages/index/header/Header.vue";
 import Aside from "@/pages/index/aside/Aside.vue";
 import {baseStore} from "@/store/baseStore.js";
 // 全局socket
-import {onMounted} from "vue";
+import {inject, onMounted} from "vue";
+import Notification from "@/components/Progress.vue";
+import webSocket from "@/util/WebSocket.js";
+import {storeToRefs} from "pinia";
+
 
 let bs = baseStore()
 let {menuTab,token} = storeToRefs(bs)
-const socket = inject('socket')
 const bus = inject('bus')
-
 
 const onResize = () =>{
     window.addEventListener('resize', (e) => {
@@ -18,6 +20,7 @@ const onResize = () =>{
 }
 onMounted(() => {
     onResize()
+    const socket = webSocket(bus)
     socket.init(token.value)
     bus.on(socket.const_p[1],(evt) => {
         if(!evt.reason){
@@ -50,6 +53,7 @@ onMounted(() => {
             </el-container>
         </el-container>
     </div>
+    <Notification />
 </template>
 
 <style lang='scss' scoped>

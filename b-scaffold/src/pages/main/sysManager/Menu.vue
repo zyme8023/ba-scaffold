@@ -3,7 +3,7 @@
 import menuService from "@/service/impl/MenuService.js"
 import moduleJson from "@/components/page/moduleJson"
 import dataJson from "@/components/page/dataJson"
-import {onMounted} from "vue";
+import {nextTick, onMounted} from "vue";
 import {log} from "@/util/Log.js";
 import MenuModel from "@/model/MenuModel.js"
 import AuthorityBtn from "@/components/AuthorityBtn.vue";
@@ -28,9 +28,10 @@ const treeRef = ref(null)
 onMounted(() => {
     module.value.layout = {
         tableLeft: true,
-        width: "250px"
+        width: "250px",
+        table: true
     }
-    module.value.page = false
+    module.value.page.show = false
     module.value.init(menuService.url.edit, menuService.url.edit,
         null, null, null)
     module.value.operations.width = "200px"
@@ -38,7 +39,6 @@ onMounted(() => {
 })
 
 const init = () => {
-    data.value.load = true
     menuService.find({}).then(res => {
         menuTree.value[0].children = res.data
         data.value.load = false
@@ -164,7 +164,7 @@ const handleCheck = (node, checked, indeterminate) => {
         </template>
         <!-- 定义详情、添加、编辑弹出层中的字段和数据 -->
         <template #table-dialog>
-            <el-form :rules="menu.rules" :model="menu" style="width: 100%;padding: 5px">
+            <el-form :rules="menu.rules" :model="menu" :label-width="100" :label-position="'left'" style="width: 100%;padding: 5px">
                 <el-form-item :label="$t('menu.name')" prop="menuName">
                     <el-input v-model="menu.menuName" autocomplete="off"/>
                 </el-form-item>

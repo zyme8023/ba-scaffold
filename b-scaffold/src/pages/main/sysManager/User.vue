@@ -27,7 +27,6 @@ onMounted(() => {
 })
 
 const init = () => {
-    data.value.load = true
     userService.find(data.value.source()).then(res => {
         let obj = {};
         Object.assign(obj,res)
@@ -85,6 +84,7 @@ const upPassword = async () => {
         <!-- 定义表格中的列有哪些 -->
         <template #table-column>
             <el-table-column prop="nickName" :label="$t('user.name')"/>
+            <el-table-column prop="roleName" :label="$t('user.roleName')" />
             <el-table-column prop="account" :label="$t('user.account')"/>
             <el-table-column prop="email" :label="$t('user.email')"/>
             <el-table-column prop="enableTag" :label="$t('user.enable')">
@@ -101,7 +101,7 @@ const upPassword = async () => {
         </template>
         <!-- 定义详情、添加、编辑弹出层中的字段和数据 -->
         <template #table-dialog>
-            <el-form :rules="user.rules" :model="user" style="width: 100%;padding: 5px">
+            <el-form :rules="user.rules" :model="user" :label-width="100" :label-position="'left'" style="width: 100%;padding: 5px">
                 <el-form-item :label="$t('user.name')" prop="nickName">
                     <el-input v-model="user.nickName" autocomplete="off" clearable/>
                 </el-form-item>

@@ -22,7 +22,6 @@ onMounted(() => {
 })
 
 const init = () => {
-    data.value.load = true
     roleService.find(data.value.source()).then(res => {
         let obj = {}
         Object.assign(obj,res)
@@ -90,7 +89,7 @@ const del = async (data) => {
         </template>
         <!-- 定义详情、添加、编辑弹出层中的字段和数据 -->
         <template #table-dialog>
-            <el-form :rules="role.rules" :model="role" style="width: 100%;padding: 5px">
+            <el-form :rules="role.rules" :model="role" :label-width="100" :label-position="'left'" style="width: 100%;padding: 5px">
                 <el-form-item :label="$t('role.name')" prop="roleName">
                     <el-input v-model="role.roleName" autocomplete="off" clearable/>
                 </el-form-item>

@@ -76,6 +76,7 @@ export default {
     },
     user:{
         name : '名称',
+        roleName: '角色',
         account : '账户',
         email : '邮件',
         enable : '启用状态',

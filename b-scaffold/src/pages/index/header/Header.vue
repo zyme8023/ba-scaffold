@@ -18,7 +18,6 @@ const toggleDark = useToggle(isDark)
 const name = import.meta.env.ENV_PROJECT_NAME
 const html = document.getElementsByTagName("html")[0]
 const userInfo = ref(null)
-const socket = inject('socket')
 
 
 const fullscreen = () => {
@@ -44,7 +43,6 @@ window.addEventListener('fullscreenchange', () => {
 
 const out = () => {
     token.value = null
-    socket.close()
     location.reload()
 }
 

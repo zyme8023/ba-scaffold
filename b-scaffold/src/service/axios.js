@@ -7,7 +7,7 @@ const service = axios.create({
     timeout: import.meta.env.ENV_TIMEOUT,
 })
 
-// 上传方法
+// 上传方法 data={file: ,path: }
 service.upload = function(url, data, time = import.meta.env.ENV_TIMEOUT) {
     let fd = new FormData();
     Object.keys(data).forEach(key => {

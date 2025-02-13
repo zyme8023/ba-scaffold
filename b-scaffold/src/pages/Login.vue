@@ -2,22 +2,25 @@
 import LoginService from "@/service/impl/LoginService.js"
 import LoginModel from "@/model/LoginModel.js"
 import {useRouter} from "vue-router";
-import {log} from "@/util/Log.js";
+
 
 let ro = useRouter().options.routes[2].children
 let ruleForm = ref(null)
 let router = useRouter()
+const load = ref(false)
 const from = ref(new LoginModel())
 
 const login = () => {
     ruleForm.value.validate(async (valid) => {
         if (valid) {
+            load.value = true
             if(!await LoginService.login(from.value, ro)){
                 load.value = false
                 return
             }
             router.push('/dashboard')
         } else {
+            load.value = false
             return false;
         }
     })
@@ -42,7 +45,7 @@ const login = () => {
                     <el-input v-model="from.password" type="password" show-password/>
                 </el-form-item>
                 <el-form-item>
-                    <el-button class="login-button" @click="login">{{ $t('login.login') }}</el-button>
+                    <el-button class="login-button" :loading="load" @click="login">{{ $t('login.login') }}</el-button>
                 </el-form-item>
             </el-form>
         </el-row>
