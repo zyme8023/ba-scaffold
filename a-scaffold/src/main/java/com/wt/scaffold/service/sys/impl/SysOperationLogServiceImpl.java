@@ -10,7 +10,7 @@ import com.wt.scaffold.service.sys.SysOperationLogService;
 import com.wt.scaffold.util.PageUtil;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 @Service
