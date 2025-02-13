@@ -128,4 +128,27 @@ svg 学习地址 https://www.runoob.com/svg/svg-line.html
 地址：https://github.com/bumbu/svg-pan-zoom#readme
 
 ### 牛逼的markdown
+适合文本编辑 预览 查看
 https://code-farmer-i.github.io/vue-markdown-editor/zh/senior/image-size.html
+
+### fabric
+canvas 作图很牛，可以框选，加文字，导出图片等，适合作图工具
+```js
+// 建议版本 太高版本不好把控
+"fabric": "^5.3.0"
+```
+
+### vue3-markdown-it
+适合显示ai回复的文本带markdown内容
+
+main
+```js
+import Markdown from 'vue3-markdown-it';
+import 'highlight.js/styles/monokai.css';
+
+app.component('Markdown',Markdown);
+```
+使用
+```vue
+<Markdown class="gpt-main-content-source" :source="content.content" />
+```
