@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.util.List;
 
 
 @RequestMapping("file")
@@ -24,18 +25,23 @@ public class FileController {
     private FileService fileService;
 
     @PostMapping("/toLocal")
-    public Rep<String> uploadLocal(@RequestParam("file") MultipartFile file) throws IOException {
-        return fileService.uploadLocal(file);
+    public Rep<String> uploadLocal(@RequestParam("file") MultipartFile file,@RequestParam("path") String path,HttpServletRequest httpServletRequest) throws IOException {
+        return Rep.ok(fileService.uploadLocal(file,path,httpServletRequest));
     }
-
-    @PostMapping("/toPublic")
-    public Rep<String> uploadPublic(@RequestParam("file") MultipartFile file) throws IOException {
-        return fileService.uploadPublic(file);
-    }
-
     @PostMapping("/uploadStrategy")
     public Rep<String> uploadStrategy(@RequestParam("file") MultipartFile file,@RequestParam("path") String path,HttpServletRequest httpServletRequest ) throws IOException, BasicException {
-        return fileService.uploadStrategy(file, path, httpServletRequest);
+        return Rep.ok(fileService.uploadStrategy(file, path, httpServletRequest));
+    }
+
+
+
+    @PostMapping("/uploadLocalBatch")
+    public Rep<List<String>> uploadLocalBatch(@RequestParam("file") MultipartFile[] file, @RequestParam("path") String path, HttpServletRequest httpServletRequest) {
+        return Rep.ok(fileService.uploadLocalBatch(file, path, httpServletRequest));
+    }
+    @PostMapping("/uploadStrategyBatch")
+    public Rep<List<String>> uploadStrategyBatch(@RequestParam("file") MultipartFile[] file, @RequestParam("path") String path, HttpServletRequest httpServletRequest ) throws IOException, BasicException {
+        return Rep.ok(fileService.uploadStrategyBatch(file, path, httpServletRequest));
     }
 
 }

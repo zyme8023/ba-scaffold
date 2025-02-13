@@ -2,6 +2,7 @@ package com.wt.scaffold.util;
 
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.net.NetUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.aizuda.easy.security.exp.IErrorCode;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.regex.Pattern;
 
 
 public class AssertUtil {
@@ -50,7 +52,7 @@ public class AssertUtil {
 
 
         public static void isEmpty(String obj1,IErrorCode code){
-            if(StrUtil.isEmpty(obj1)){
+            if(StrUtil.isBlank(obj1)){
                 throw new CheckException(code);
             }
         }
@@ -139,6 +141,50 @@ public class AssertUtil {
         public static void isEmpty(Object[] obj, IErrorCode code){
             objIsNull(obj,code);
             isEmpty(Arrays.asList(obj),code);
+        }
+
+    }
+
+    public static class Network{
+
+        public static void checkIPv4(String ip, IErrorCode code){
+            Str.isEmpty(ip,code);
+            Pattern pattern = Pattern.compile("^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$");
+            if(!pattern.matcher(ip).matches()){
+                throw new CheckException(code);
+            }
+        }
+
+
+        public static void checkIPv6(String ip, IErrorCode code){
+            Str.isEmpty(ip,code);
+            Pattern pattern = Pattern.compile("^([0-9a-fA-F]{1,4}:){7}([0-9a-fA-F]{1,4})$");
+            if(!pattern.matcher(ip).matches()){
+                throw new CheckException(code);
+            }
+        }
+
+        public static void checkPort(Integer port, IErrorCode code){
+            objIsNull(port,code);
+            if(!NetUtil.isValidPort(port)){
+                throw new CheckException(code);
+            }
+        }
+
+    }
+
+    public static class Boolean{
+
+        public static void isTrue(boolean v, IErrorCode code){
+            if(v){
+                throw new CheckException(code);
+            }
+        }
+
+        public static void isFalse(boolean v, IErrorCode code){
+            if(!v){
+                throw new CheckException(code);
+            }
         }
 
     }

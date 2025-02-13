@@ -11,6 +11,13 @@ const service = axios.create({
 service.upload = function(url, data, time = import.meta.env.ENV_TIMEOUT) {
     let fd = new FormData();
     Object.keys(data).forEach(key => {
+        if(key === 'files'){
+            let files = data[key]
+            for (let i = 0; i < files.length; i++) {
+                fd.append('file', files[i])
+            }
+            return
+        }
         fd.append(key, data[key])
     })
     return service.request({
@@ -30,6 +37,7 @@ service.interceptors.request.use(function (config) {
     config.headers["token"] = token ? token : null
     config.headers["Accept-Language"] = bs().localState.name
     if(config.headers["upload"]){
+        config.headers["Content-Type"] = "multipart/form-data";
         return config;
     }
     config.data = {

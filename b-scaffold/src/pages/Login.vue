@@ -13,6 +13,7 @@ const login = () => {
     ruleForm.value.validate(async (valid) => {
         if (valid) {
             if(!await LoginService.login(from.value, ro)){
+                load.value = false
                 return
             }
             router.push('/dashboard')

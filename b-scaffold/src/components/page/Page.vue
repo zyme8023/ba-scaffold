@@ -1,13 +1,13 @@
 <script setup>
-import {baseStore} from "@/store/baseStore.js";
 import {Plus, Search, Delete} from '@element-plus/icons-vue'
 import json from './moduleJson.js'
 import dataJson from './dataJson.js'
 import { Refresh} from '@element-plus/icons-vue'
+import {inject} from "vue";
+import AuthorityBtn from "@/components/AuthorityBtn.vue";
 
 const t = inject('$t')
-let bs = baseStore()
-let {fullscreenState} = storeToRefs(bs)
+
 const props = defineProps({
     // 页面所有组件配置
     module: {
@@ -61,14 +61,14 @@ const editOpen = (data, index, type) => {
     let title = {0: t('btn.add'),1: t('btn.edit'),2: t('btn.info')}
     ty = type
     props.module.dialog.title = title[type]
-    emits('editOpen', data, index, type)
+    emits('editOpen', JSON.parse(JSON.stringify(data)), index, type)
     props.module.dialog.show = true
 }
 const delConfirm = (data, index) => {
-    emits('delConfirm', data, index)
+    emits('delConfirm', JSON.parse(JSON.stringify(data)), index)
 }
 const delCancel = (data, index) => {
-    emits('delCancel', data, index)
+    emits('delCancel', JSON.parse(JSON.stringify(data)), index)
 }
 const searchOpen = () => {
     props.module.search.show = true
@@ -85,24 +85,28 @@ const searchConfirm = () => {
 const onRefresh = () => {
     emits('refresh')
 }
+
+
 </script>
 <template>
-    <el-row class="main-row">
+    <el-row class="main-row" >
+        <!-- 左边 -->
         <el-row :style="'min-width: '+module.layout.width" v-if="module.layout.tableLeft">
             <el-row class="main-row-tableLeft">
                 <slot name="table-left"></slot>
             </el-row>
         </el-row>
-        <!-- 按钮 -->
+        <!-- 右边 -->
         <el-row :style="'min-width:calc(100% - '+module.layout.width+')'">
-            <el-row v-if="module.operations.searchPath || module.operations.addPath" style="width: 100%;height: 60px">
+            <!-- 按钮 -->
+            <el-row style="width: 100%;height: 60px">
                 <el-row class="main-row-operate">
                     <AuthorityBtn :path="module.operations.addPath">
                         <el-button type="primary" :icon="Plus" @click="editOpen(null,null,0)">
                             {{ $t('btn.add') }}
                         </el-button>
                     </AuthorityBtn>
-                    <el-button type="primary" :icon="Refresh" @click="onRefresh">{{$t('btn.refresh')}}</el-button>
+                    <el-button type="primary" style="margin-left: 12px" :icon="Refresh" @click="onRefresh">{{$t('btn.refresh')}}</el-button>
                     <slot name="operate-before"></slot>
                     <div class="flex-grow"/>
                     <AuthorityBtn :path="module.operations.searchPath">
@@ -112,58 +116,66 @@ const onRefresh = () => {
                 </el-row>
             </el-row>
 
-            <!-- 表格 -->
-            <el-table row-key="id" border :data="data.list"
-                      v-loading="data.load"
-                      :class="module.page.show?'main-table':'main-table-page'" class="main-table">
-                <!-- 数据列 -->
-                <slot name="table-column"></slot>
-                <!-- 操作按钮 -->
-                <el-table-column v-if="module.operations.show" fixed="right" :label="$t('btn.operations')"
-                                 :width="module.operations.width">
-                    <template #default="scope">
-                        <slot name="table-event" :data="scope.row" :index="scope.$index"/>
-                        <AuthorityBtn :path="module.operations.infoPath">
-                            <el-button type="primary" @click="editOpen(scope.row,scope.$index,2)">
-                                {{ $t('btn.info') }}
-                            </el-button>
-                        </AuthorityBtn>
-                        <AuthorityBtn :path="module.operations.editPath">
-                            <el-button type="primary" @click="editOpen(scope.row,scope.$index,1)">
-                                {{ $t('btn.edit') }}
-                            </el-button>
-                        </AuthorityBtn>
-                        <AuthorityBtn :path="module.operations.delPath">
-                            <el-popconfirm
-                                :title="$t('btn.delMsg')"
-                                @confirm="delConfirm(scope.row,scope.$index)"
-                                @cancel="delCancel(scope.row,scope.$index)"
-                            >
-                                <template #reference>
-                                    <el-button type="danger">{{ $t('btn.del') }}</el-button>
-                                </template>
-                            </el-popconfirm>
-                        </AuthorityBtn>
-                        <slot name="after-table-event" :data="scope.row" :index="scope.$index" />
-                    </template>
-                </el-table-column>
-            </el-table>
-
-            <!-- 分页 -->
-            <el-row class="main-row-page" v-if="module.page.show">
-                <el-pagination
-                    v-model:currentPage="data.current"
-                    v-model:page-size="data.size"
-                    :page-sizes="[30, 50, 100, 200]"
-                    :small="false"
-                    :disabled="false"
-                    :background="true"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="data.total"
-                    @size-change="pageSizeChange"
-                    @current-change="pageCurrentChange"
-                />
+            <el-row v-if="!module.layout.table" class="main-table-row">
+                <el-row class="main-table-row-slot">
+                    <slot name="table"></slot>
+                </el-row>
             </el-row>
+
+            <el-row v-if="module.layout.table" class="main-table-row">
+                <!-- 表格 -->
+                <el-table ref="table" row-key="id" border :data="data.list"
+                          v-loading="data.load"
+                          :class="module.page.show?'main-table':'main-table-page'" class="main-table">
+                    <!-- 数据列 -->
+                    <slot name="table-column"></slot>
+                    <!-- 操作按钮 -->
+                    <el-table-column v-if="module.operations.show" fixed="right" :label="$t('btn.operations')"
+                                     :width="module.operations.width">
+                        <template #default="scope">
+                            <slot name="table-event" :data="scope.row" :index="scope.$index"/>
+                            <AuthorityBtn :path="module.operations.infoPath">
+                                <el-button type="primary" @click="editOpen(scope.row,scope.$index,2)">
+                                    {{ $t('btn.info') }}
+                                </el-button>
+                            </AuthorityBtn>
+                            <AuthorityBtn :path="module.operations.editPath">
+                                <el-button type="primary" @click="editOpen(scope.row,scope.$index,1)">
+                                    {{ $t('btn.edit') }}
+                                </el-button>
+                            </AuthorityBtn>
+                            <AuthorityBtn :path="module.operations.delPath">
+                                <el-popconfirm
+                                    :title="$t('btn.delMsg')"
+                                    @confirm="delConfirm(scope.row,scope.$index)"
+                                    @cancel="delCancel(scope.row,scope.$index)"
+                                >
+                                    <template #reference>
+                                        <el-button type="danger">{{ $t('btn.del') }}</el-button>
+                                    </template>
+                                </el-popconfirm>
+                            </AuthorityBtn>
+                            <slot name="after-table-event" :data="scope.row" :index="scope.$index" />
+                        </template>
+                    </el-table-column>
+                </el-table>
+                <!-- 分页 -->
+                <el-row class="main-row-page" v-if="module.page.show">
+                    <el-pagination
+                        v-model:currentPage="data.current"
+                        v-model:page-size="data.size"
+                        :page-sizes="[30, 50, 100, 200]"
+                        :small="false"
+                        :disabled="false"
+                        :background="true"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="data.total"
+                        @size-change="pageSizeChange"
+                        @current-change="pageCurrentChange"
+                    />
+                </el-row>
+            </el-row>
+
         </el-row>
 
     </el-row>
@@ -233,6 +245,20 @@ const onRefresh = () => {
 
     .main-table-page {
         height: calc(100vh - 45px - 2 * 60px);
+    }
+    .main-table-row{
+        width: 100%;
+        height: calc(100% - 60px);
+        display: flex;
+        flex-flow: column;
+    }
+
+    .main-table-row-slot{
+        width: 100%;
+        height: 100%;
+        margin-top: 5px;
+        display: flex;
+        flex-flow: column;
     }
 
     .main-row-operate {

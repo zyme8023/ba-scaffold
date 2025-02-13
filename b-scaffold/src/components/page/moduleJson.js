@@ -1,8 +1,11 @@
+import {ref} from "vue";
+
 export default () => {
     return ref({
         layout: {
             tableLeft: false,
-            width: '20%'
+            width: '20%',
+            table: true,
         },
         operations: {
             show: true, // 表格中操作列是否显示

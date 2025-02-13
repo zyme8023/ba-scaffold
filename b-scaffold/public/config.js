@@ -1,4 +1,8 @@
 window.webConfig = {
-    apiUrl: 'http://192.168.1.74:8080',
+    imageUrl: () => {
+        const urlObj = new URL(window.location.href);
+        const baseUrl = `${urlObj.protocol}//${urlObj.hostname}:8080`;
+        return baseUrl;
+    },
     title:"动态修改标题"
 }
