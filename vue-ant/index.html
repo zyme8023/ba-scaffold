@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8"/>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title></title>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="/config.js" async></script>
+<script type="module" src="/src/main.js" defer></script>
+<script>
+    // 禁用Promise reject输出控制台
+    window.addEventListener('unhandledrejection', function browserRejectionHandler(event) {
+        event && event.preventDefault()
+    })
+    window.addEventListener('load', function() {
+        document.title =  window.webConfig.title
+    });
+</script>
+</body>
+</html>

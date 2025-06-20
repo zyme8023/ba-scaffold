@@ -1,0 +1,123 @@
+export default {
+    init: "你好，世界！",
+    aside: {},
+    axios:{
+        500: '服务器异常，请联系管理员或重试',
+        404: '找不到服务接口',
+    },
+    header: {
+        title: '管理系统',
+        language: {
+            title: '选择语言',
+            en: '英文',
+            zh: '中文',
+            ru: '俄文',
+        },
+        user: {
+            info: '个人信息',
+            out: '退出',
+        }
+    },
+    router: {
+        login: '登录',
+        index: '首页',
+        notFound: '404',
+        dashboard: '面板',
+        example: {
+            title: '示例',
+            combined: '组合式',
+            option: '选项式',
+            leftLayout: '左右布局',
+            popupTable: '弹窗表格'
+        },
+        sysManager:{
+            title: '系统管理',
+            user: '用户管理',
+            role: '角色管理',
+            menu: '菜单管理',
+            operationLog: '操作日志',
+        }
+    },
+    login: {
+        slogan: '欢迎使用',
+        account: '账户',
+        password: '密码',
+        login: '登录',
+        success: '登录成功',
+        error: '登录失败',
+        10000: '账号或密码错误',
+        10001: '请输入账户信息',
+        10002: '长度在 3 到 5 个字符',
+        10003: '请输入密码'
+    },
+    notFound: {
+        title: '未找到相关资源'
+    },
+    btn: {
+        return: '返回',
+        edit: '编辑',
+        del: '删除',
+        add: '添加',
+        operations: '操作',
+        delMsg: '您确定要删除吗？',
+        info: '详情',
+        cancel: '取消',
+        confirm: '确认',
+        searchTitle: '条件搜索',
+        search: '搜索',
+        enable: '启用',
+        disable: '禁用',
+        success: '操作成功',
+        error: '操作失败',
+        enabled: '启用状态',
+        refresh: '刷新',
+        startTime: '开始时间',
+        endTime: '结束时间',
+    },
+    user:{
+        name : '名称',
+        account : '账户',
+        email : '邮件',
+        enable : '启用状态',
+        password: '密码',
+        updatePassword: '修改密码',
+        role: '选择角色',
+        newPassword: '新密码',
+        okPassword: '确认密码',
+        pnp: '不输入密码则不修改',
+        1: '名称不能为空',
+        2: '邮件不能为空',
+        3: '账户不能为空',
+        4: '账户不能小于6位',
+        5: '密码不能为空',
+        6: '请选择角色',
+        7: '新密码不能为空',
+        8: '确认密码不能为空',
+        9: '密码长度不能小于6位'
+    },
+    menu:{
+        name: '菜单名称',
+        path: '菜单路径',
+        order: '菜单顺序',
+        enable: '启用状态',
+        1: '菜单名称不能为空',
+        2: '菜单路径不能为空',
+    },
+    role: {
+        name: '角色名称',
+        menu: '权限分配',
+        1: '角色名称不能为空',
+    },
+    opLog: {
+        user: '操作人',
+        name: '模块名称',
+        method: '方法名称',
+        path: '请求路径',
+        param: '请求参数',
+        code: '返回状态',
+        execTime: '执行耗时(ms)',
+        createTime: '创建时间',
+        time: '时间选择',
+        1: '时间范围不能为空',
+    }
+}
