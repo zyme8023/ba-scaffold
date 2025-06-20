@@ -10,7 +10,9 @@
     </resultMap>
 
     <select id="find" resultType="com.wt.admin.domain.entity.sys.SysUserEntity" resultMap="find">
-        select * from sys_user WHERE 1=1
+        select u.*,r.role_name roleName from sys_user u
+         left join sys_role r on u.role_id = r.id
+         WHERE 1=1
     </select>
 
 

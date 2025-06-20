@@ -85,6 +85,7 @@ export default {
         newPassword: '新密码',
         okPassword: '确认密码',
         pnp: '不输入密码则不修改',
+        roleName: '角色',
         1: '名称不能为空',
         2: '邮件不能为空',
         3: '账户不能为空',

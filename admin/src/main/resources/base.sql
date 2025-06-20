@@ -10,6 +10,8 @@ create table if not exists `sys_menu` (
                                           PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜单';
 
+
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (19,0,'面板','/dashboard',0,1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (1, 0, '系统管理', '/sysManager', 1000, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (2, 1, '用户管理', '/sysManager/user', 1100, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (3, 1, '角色管理', '/sysManager/role', 1200, 1);
@@ -55,7 +57,7 @@ create table if not exists `sys_role` (
                                           PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色';
 
-INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
+INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18,19]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
 
 -- sys_user: table
 create table if not exists `sys_user` (
