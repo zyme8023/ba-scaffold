@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+
+<mapper namespace="com.wt.admin.mapper.sys.SysOperationLogMapper">
+
+    <resultMap id="find" type="com.wt.admin.domain.entity.sys.SysOperationLogEntity">
+        <result property="logParam" column="log_param" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+    </resultMap>
+
+
+    <select id="find" resultType="com.wt.admin.domain.entity.sys.SysOperationLogEntity" resultMap="find">
+        select * from sys_operation_log sol
+        left join sys_user su on sol.user_id = su.id
+        where 1=1
+        <if test="data.name != null">
+            and sol.log_name like concat('%',#{data.name},'%')
+        </if>
+        <if test="data.method != null and data.method != ''">
+            and sol.log_method like concat('%',#{data.method},'%')
+        </if>
+        <if test="data.startTime != null and data.endTime != null">
+            and sol.create_time between #{data.startTime} and #{data.endTime}
+        </if>
+        <if test="data.userId != null">
+            and sol.user_id = #{data.userId}
+        </if>
+        order by sol.create_time DESC
+    </select>
+
+
+</mapper>

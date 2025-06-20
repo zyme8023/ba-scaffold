@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+
+<mapper namespace="com.wt.admin.mapper.sys.SysRoleMapper">
+
+    <resultMap id="find" type="com.wt.admin.domain.entity.sys.SysRoleEntity">
+        <result property="menuIds" column="menu_ids" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+    </resultMap>
+
+    <select id="find" resultType="com.wt.admin.domain.entity.sys.SysRoleEntity" resultMap="find">
+        select * from sys_role WHERE 1=1
+    </select>
+
+
+
+</mapper>
