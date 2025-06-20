@@ -74,6 +74,7 @@ const viteConfig = defineConfig(({command, mode}) => {
                 resolvers: [
                     AntDesignVueResolver({
                         importStyle: 'less', // v4推荐使用less
+                        resolveIcons: true // 配置自动识别图标，开启后，写 ant-icon 会自动按需导入
                     }),
                     IconsResolver()
                 ]
