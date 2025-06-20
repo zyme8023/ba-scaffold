@@ -8,7 +8,7 @@ export default {
     header: {
         title: 'Admin System',
         language: {
-            title: 'Select a language',
+            title: 'Select language',
             en: 'English',
             zh: 'Chinese',
             ru: 'Russian'
@@ -29,11 +29,11 @@ export default {
             optionBasedLayout: 'option-layout'
         },
         sysManager:{
-            title: 'System administration',
-            user: 'User management',
-            role: 'Role management',
-            menu: 'Menu management',
-            operationLog: 'Operation logs',
+            title: 'System',
+            user: 'User',
+            role: 'Role',
+            menu: 'Menu',
+            operationLog: 'Operation log',
         }
     },
     login: {
