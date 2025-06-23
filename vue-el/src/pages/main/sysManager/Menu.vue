@@ -158,7 +158,7 @@ const handleCheck = (node, checked, indeterminate) => {
             </AuthorityBtn>
         </template>
         <template #table-dialog>
-            <el-form :rules="menu.rules" :model="menu" style="width: 100%;padding: 5px">
+            <el-form :rules="menu.rules" :model="menu" :label-width="100" :label-position="'left'" style="width: 100%;padding: 5px">
                 <el-form-item :label="$t('menu.name')" prop="menuName">
                     <el-input v-model="menu.menuName" autocomplete="off"/>
                 </el-form-item>

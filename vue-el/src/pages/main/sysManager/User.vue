@@ -102,7 +102,7 @@ const upPassword = async () => {
         </template>
         <!-- 定义详情、添加、编辑弹出层中的字段和数据 -->
         <template #table-dialog>
-            <el-form :rules="user.rules" :model="user" style="width: 100%;padding: 5px">
+            <el-form :rules="user.rules" :model="user" :label-width="100" :label-position="'left'" style="width: 100%;padding: 5px">
                 <el-form-item :label="$t('user.name')" prop="nickName">
                     <el-input v-model="user.nickName" autocomplete="off" clearable/>
                 </el-form-item>
@@ -117,7 +117,7 @@ const upPassword = async () => {
                 </el-form-item>
                 <el-form-item :label="$t('user.role')" prop="roleId">
                     <el-select
-                        v-model="user.roleId"
+                        v-model="user.roleId" placeholder=""
                     >
                         <el-option
                             v-for="item in roles"
@@ -146,7 +146,7 @@ const upPassword = async () => {
     </Page>
 
     <Dialog :dialog="passwordDialog">
-        <el-form :rules="passwordDialog.data.rules" :model="passwordDialog.data" style="width: 100%;">
+        <el-form :rules="passwordDialog.data.rules" :model="passwordDialog.data"  :label-width="100" style="width: 100%;">
             <el-form-item :label="$t('user.newPassword')" prop="password">
                 <el-input v-model="passwordDialog.data.password" autocomplete="off"/>
             </el-form-item>

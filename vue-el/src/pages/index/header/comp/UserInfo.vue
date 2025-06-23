@@ -3,6 +3,7 @@ import Dialog from "@/components/dialog/Dialog.vue";
 import dialogJson from "@/components/dialog/dialogJson.js";
 import UserService from "@/service/impl/UserService.js";
 import UserInfoModel from "@/model/UserInfoModel.js";
+import {onMounted, ref} from "vue";
 
 const t = inject('$t')
 const info = dialogJson()
@@ -35,7 +36,7 @@ defineExpose({show})
 
 <template>
     <Dialog :dialog="info">
-        <el-form :rules="info.data.rules" :model="info.data" style="width: 100%;padding: 5px">
+        <el-form :rules="info.data.rules" :model="info.data" :label-width="100" :label-position="'left'" style="width: 100%;padding: 5px">
             <el-form-item :label="$t('user.name')" prop="nickName">
                 <el-input v-model="info.data.nickName" autocomplete="off"/>
             </el-form-item>
