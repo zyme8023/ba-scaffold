@@ -106,7 +106,7 @@ const onRefresh = () => {
                             {{ $t('btn.add') }}
                         </el-button>
                     </AuthorityBtn>
-                    <el-button type="primary" style="margin-left: 12px" v-if="module.layout.refresh" :icon="Refresh" @click="onRefresh">{{$t('btn.refresh')}}</el-button>
+                    <el-button type="primary" v-if="module.layout.refresh" class="refresh" :icon="Refresh" @click="onRefresh">{{$t('btn.refresh')}}</el-button>
                     <slot name="operate-before"></slot>
                     <div class="flex-grow"/>
                     <AuthorityBtn :path="module.operations.searchPath">
@@ -218,7 +218,7 @@ const onRefresh = () => {
     width: 100%;
     height: 100%;
     padding: 10px 15px;
-    overflow-y: hidden;
+    //overflow-y: hidden;
     display: flex;
     flex-wrap: nowrap;
     align-items: start;
@@ -256,7 +256,7 @@ const onRefresh = () => {
 
     .main-table-row-slot{
         width: 100%;
-        height: 100%;
+        height: calc(100vh - 60px - 20px - 56px - 7px);
         display: flex;
         flex-flow: column;
     }
@@ -291,6 +291,9 @@ const onRefresh = () => {
     :deep(.el-scrollbar__view) {
         width: 100%;
         height: 100%;
+    }
+    .refresh:not(:first-child) {
+        margin-left: 12px;
     }
 }
 </style>
