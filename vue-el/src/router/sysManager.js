@@ -58,7 +58,7 @@ export default {
             path: '/sysManager/setting',
             name: 'Setting',
             component: Setting,
-            icon: 'Document',
+            icon: 'Operation',
             meta: {
                 ln: 'router.sysManager.setting',
                 auth: true,

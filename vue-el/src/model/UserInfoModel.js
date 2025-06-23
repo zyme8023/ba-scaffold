@@ -2,11 +2,11 @@ import i18n from '@/language/index'
 
 export const t = i18n.global.t
 
-export default function UserInfoModel(id, nickName,newPassword,okPassword,email) {
+export default function UserInfoModel(id, nickName,password,okPassword,email) {
     this.id = id;
     this.nickName = nickName;
     this.email = email;
-    this.newPassword = newPassword;
+    this.password = password;
     this.okPassword = okPassword;
 
     this.rules = {

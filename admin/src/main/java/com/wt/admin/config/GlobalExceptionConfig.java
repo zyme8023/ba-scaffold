@@ -21,7 +21,7 @@ import java.util.function.Function;
 @RestController
 public class GlobalExceptionConfig {
 
-    Map<Class, Function<Exception,Rep>> expMap = Map.of(
+    Map<Class<?>, Function<Exception,Rep<?>>> expMap = Map.of(
             NoHandlerFoundException.class,e -> Rep.error(BasicCode.BASIC_CODE_404.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_404.getCode())),
             IllegalArgumentException.class,e -> Rep.error(BasicCode.BASIC_CODE_99999.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99999.getCode())),
             MissingServletRequestParameterException.class,e -> Rep.error(BasicCode.BASIC_CODE_99998.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99998.getCode())),
@@ -47,19 +47,17 @@ public class GlobalExceptionConfig {
      */
     @ExceptionHandler(Exception.class)
     @ResponseBody
-    public Rep handleAllExceptions(Exception e, WebRequest request) {
+    public Rep<?> handleAllExceptions(Exception e, WebRequest request) {
         String msg = MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_500.getCode());
         e.printStackTrace();
         for (Class next : expMap.keySet()) {
             if (e.getCause() instanceof BasicException) {
                 BasicException cause = (BasicException) e.getCause();
-                e.getCause().printStackTrace();
                 return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
             }
             if (!next.isAssignableFrom(e.getClass())) {
                 continue;
             }
-            e.printStackTrace();
             return expMap.get(next).apply(e);
         }
         return Rep.error(BasicCode.BASIC_CODE_500.getCode(), msg);

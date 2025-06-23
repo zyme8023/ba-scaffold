@@ -9,7 +9,7 @@ import com.wt.admin.domain.dto.sys.SysUserPasswordDTO;
 import com.wt.admin.domain.entity.sys.SysUserEntity;
 import com.wt.admin.domain.vo.SysUserListVO;
 import com.wt.admin.domain.vo.UserVO;
-import com.wt.admin.service.sys.SysUserService;
+import com.wt.admin.service.sys.SysProxyService;
 import com.wt.admin.util.PageUtil;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,48 +24,48 @@ import javax.annotation.Resource;
 public class SysUserController {
 
     @Resource
-    private SysUserService sysUserService;
+    private SysProxyService sysProxyService;
 
     @LogAno(name = "登录")
     @PostMapping("login")
     public Rep<UserVO> login(@RequestBody Req<SysUserLoginDTO,UserVO> req){
-        return Rep.ok(sysUserService.login(req.getData()));
+        return Rep.ok(sysProxyService.getSysUserService().login(req.getData()));
     }
 
     @LogAno(name = "用户列表")
     @PostMapping("find")
     public Rep<SysUserListVO> find(@RequestBody Req<PageUtil.PageDTO<SysUserEntity>,UserVO> req){
-        return Rep.ok(sysUserService.find(req.getData()));
+        return Rep.ok(sysProxyService.getSysUserService().find(req.getData()));
     }
 
     @LogAno(name = "修改或添加用户")
     @PostMapping("edit")
     public Rep<SysUserEntity> edit(@RequestBody Req<SysUserEntity,UserVO> req){
-        return Rep.ok(sysUserService.edit(req.getData()));
+        return Rep.ok(sysProxyService.userEdit(req.getData()));
     }
 
     @LogAno(name = "删除用户")
     @PostMapping("del")
     public Rep<SysUserEntity> del(@RequestBody Req<SysUserEntity,UserVO> req){
-        return Rep.ok(sysUserService.del(req.getData()));
+        return Rep.ok(sysProxyService.getSysUserService().del(req.getData()));
     }
 
     @LogAno(name = "修改用户密码")
     @PostMapping("updatePassword")
     public Rep<SysUserEntity> updatePassword(@RequestBody Req<SysUserPasswordDTO,UserVO> req){
-        return Rep.ok(sysUserService.updatePassword(req.getData()));
+        return Rep.ok(sysProxyService.userInitPassword(req.getData()));
     }
 
     @LogAno(name = "用户信息查询")
     @PostMapping("info")
     public Rep<SysUserEntity> info(@RequestBody Req<SysUserPasswordDTO,UserVO> req){
-        return Rep.ok(sysUserService.info(req.getUser()));
+        return Rep.ok(sysProxyService.getSysUserService().info(req.getUser()));
     }
 
     @LogAno(name = "用户修改自己信息")
     @PostMapping("updateInfo")
     public Rep<SysUserEntity> updateInfo(@RequestBody Req<SysUserInfoUpdateDTO,UserVO> req){
-        return Rep.ok(sysUserService.updateInfo(req.getData()));
+        return Rep.ok(sysProxyService.getSysUserService().updateInfo(req.getData()));
     }
 
 

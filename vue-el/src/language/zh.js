@@ -81,7 +81,7 @@ export default {
         email : '邮件',
         enable : '启用状态',
         password: '密码',
-        updatePassword: '修改密码',
+        updatePassword: '初始化密码',
         role: '选择角色',
         newPassword: '新密码',
         okPassword: '确认密码',

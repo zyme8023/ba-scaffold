@@ -52,21 +52,15 @@ const editConfirm = async (type) => {
     await userService.edit(user.value) ? await init() : null
 }
 
-const updatePassword = (row) => {
+const updatePassword =async (row) => {
     passwordDialog.value.data = new UserPasswordModel()
     passwordDialog.value.data.id = row.id
-    passwordDialog.value.show = true
-    passwordDialog.value.title = t('user.updatePassword')
-    passwordDialog.value.width = "50%"
+    await userService.updatePassword(passwordDialog.value.data) ?
+        await (passwordDialog.show = false) : null
 }
 
 const del = async (row) => {
     await userService.del(row) ? await init() : null
-}
-
-const upPassword = async () => {
-    await userService.updatePassword(passwordDialog.value.data) ?
-        await (passwordDialog.show = false) : null
 }
 
 
@@ -97,7 +91,16 @@ const upPassword = async () => {
         <!-- 当表格中的操作按钮没有你需要的时候可以额外再table-event中扩展 -->
         <template #after-table-event="row">
             <AuthorityBtn :path="userService.url.updatePassword" >
-                <el-button type="primary" @click="updatePassword(row.data)">{{$t("user.updatePassword")}}</el-button>
+                <el-popconfirm
+                    class="box-item"
+                    title="确认要初始化密码吗？"
+                    placement="top"
+                    @confirm="updatePassword(row.data)"
+                >
+                    <template #reference>
+                        <el-button type="primary">{{$t("user.updatePassword")}}</el-button>
+                    </template>
+                </el-popconfirm>
             </AuthorityBtn>
         </template>
         <!-- 定义详情、添加、编辑弹出层中的字段和数据 -->
@@ -111,9 +114,6 @@ const upPassword = async () => {
                 </el-form-item>
                 <el-form-item v-if="!user.id" :label="$t('user.account')" prop="account">
                     <el-input v-model="user.account" autocomplete="off" clearable/>
-                </el-form-item>
-                <el-form-item v-if="!user.id" :label="$t('user.password')" prop="password">
-                    <el-input v-model="user.password" autocomplete="off" clearable/>
                 </el-form-item>
                 <el-form-item :label="$t('user.role')" prop="roleId">
                     <el-select
@@ -145,20 +145,7 @@ const upPassword = async () => {
         </template>
     </Page>
 
-    <Dialog :dialog="passwordDialog">
-        <el-form :rules="passwordDialog.data.rules" :model="passwordDialog.data"  :label-width="100" style="width: 100%;">
-            <el-form-item :label="$t('user.newPassword')" prop="password">
-                <el-input v-model="passwordDialog.data.password" autocomplete="off"/>
-            </el-form-item>
-            <el-form-item :label="$t('user.okPassword')" prop="password">
-                <el-input v-model="passwordDialog.data.okPassword" autocomplete="off"/>
-            </el-form-item>
-        </el-form>
-        <template #table-dialog-btn>
-            <el-button @click="passwordDialog.show = false">{{$t('btn.cancel')}}</el-button>
-            <el-button type="primary" @click="upPassword">{{$t('btn.confirm')}}</el-button>
-        </template>
-    </Dialog>
+
 </template>
 
 <style lang="scss" scoped>

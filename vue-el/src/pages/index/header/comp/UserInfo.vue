@@ -43,8 +43,8 @@ defineExpose({show})
             <el-form-item :label="$t('user.email')" prop="email">
                 <el-input v-model="info.data.email" autocomplete="off"/>
             </el-form-item>
-            <el-form-item :label="$t('user.newPassword')" prop="newPassword">
-                <el-input :placeholder="$t('user.pnp')" v-model="info.data.newPassword" autocomplete="off"/>
+            <el-form-item :label="$t('user.newPassword')" prop="password">
+                <el-input :placeholder="$t('user.pnp')" v-model="info.data.password" autocomplete="off"/>
             </el-form-item>
             <el-form-item :label="$t('user.okPassword')" prop="okPassword">
                 <el-input :placeholder="$t('user.pnp')" v-model="info.data.okPassword" autocomplete="off"/>

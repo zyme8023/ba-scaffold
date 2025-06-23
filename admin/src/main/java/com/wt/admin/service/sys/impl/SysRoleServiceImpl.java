@@ -30,6 +30,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRoleEntity
     public SysRoleVO findRoleId(Integer roleId) {
         SysRoleEntity sysRoleEntity = sysRoleMapper.selectById(roleId);
         AssertUtil.objIsNull(sysRoleEntity,SysRoleCode.ROLE_CODE_1100);
+        AssertUtil.Boolean.isFalse(sysRoleEntity.getEnableTag(),SysRoleCode.ROLE_CODE_1100);
         List<SysMenuEntity> menus = sysMenuService.findMenu(sysRoleEntity.getMenuIds(),false);
         AssertUtil.objIsNull(sysRoleEntity,SysRoleCode.ROLE_CODE_1101);
         SysRoleVO sysRoleVO = new SysRoleVO();

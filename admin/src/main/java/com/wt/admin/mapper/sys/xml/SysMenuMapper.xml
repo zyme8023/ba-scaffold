@@ -10,6 +10,7 @@
         <foreach collection="ids" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
+        and enable_tag = 1
         order by order_num
     </select>
 </mapper>

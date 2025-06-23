@@ -164,6 +164,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         AssertUtil.Str.isEmpty(data.getPassword(), SysUserCode.USER_CODE_1004);
         AssertUtil.Str.isEmpty(data.getNickName(), SysUserCode.USER_CODE_1007);
         AssertUtil.Str.isEmpty(data.getEmail(), SysUserCode.USER_CODE_1008);
+        // 设置成默认
         if(ObjectUtil.isEmpty(data.getId())) {
             data.setPassword(encryptionPassword(data.getPassword(), data.getAccount()));
         }
