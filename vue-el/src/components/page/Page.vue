@@ -224,9 +224,8 @@ const onRefresh = () => {
     align-items: start;
 
     .main-row-tableLeft {
-        min-width: calc(100% - 20px);
+        min-width: calc(100% - 10px);
         height: 100%;
-        margin-right: 20px;
         border-radius: 5px;
         border: 1px solid var(--el-menu-border-color);
         overflow: auto;

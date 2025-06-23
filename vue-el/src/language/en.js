@@ -60,7 +60,8 @@ export default {
         cancel: 'Cancel',
         confirm: 'Confirm',
         searchTitle: 'Conditional search',
-        search: 'Search'
+        search: 'Search',
+        refresh: 'Refresh'
     },
 
 }
