@@ -91,7 +91,7 @@ const onRefresh = () => {
 <template>
     <el-row class="main-row" >
         <!-- 左边 -->
-        <el-row :style="'min-width: '+module.layout.width" v-if="module.layout.tableLeft">
+        <el-row :style="'height: 100%; min-width: '+module.layout.width" v-if="module.layout.tableLeft">
             <el-row class="main-row-tableLeft">
                 <slot name="table-left"></slot>
             </el-row>
@@ -106,7 +106,7 @@ const onRefresh = () => {
                             {{ $t('btn.add') }}
                         </el-button>
                     </AuthorityBtn>
-                    <el-button type="primary" style="margin-left: 12px" :icon="Refresh" @click="onRefresh">{{$t('btn.refresh')}}</el-button>
+                    <el-button type="primary" style="margin-left: 12px" v-if="module.layout.refresh" :icon="Refresh" @click="onRefresh">{{$t('btn.refresh')}}</el-button>
                     <slot name="operate-before"></slot>
                     <div class="flex-grow"/>
                     <AuthorityBtn :path="module.operations.searchPath">
@@ -126,7 +126,7 @@ const onRefresh = () => {
                 <!-- 表格 -->
                 <el-table ref="table" row-key="id" border :data="data.list"
                           v-loading="data.load"
-                          :class="module.page.show?'main-table':'main-table-page'" class="main-table">
+                          :class="module.layout.page?'main-table':'main-table-page'" class="main-table">
                     <!-- 数据列 -->
                     <slot name="table-column"></slot>
                     <!-- 操作按钮 -->
@@ -160,7 +160,7 @@ const onRefresh = () => {
                     </el-table-column>
                 </el-table>
                 <!-- 分页 -->
-                <el-row class="main-row-page" v-if="module.page.show">
+                <el-row class="main-row-page" v-if="module.layout.page">
                     <el-pagination
                         v-model:currentPage="data.current"
                         v-model:page-size="data.size"
@@ -217,10 +217,11 @@ const onRefresh = () => {
 .main-row {
     width: 100%;
     height: 100%;
-    padding: 20px;
+    padding: 10px 15px;
     overflow-y: hidden;
     display: flex;
     flex-wrap: nowrap;
+    align-items: start;
 
     .main-row-tableLeft {
         min-width: calc(100% - 20px);
@@ -236,36 +237,34 @@ const onRefresh = () => {
 
     .main-table, .main-table-page {
         width: 100%;
-        margin-top: 5px;
     }
 
     .main-table {
-        height: calc(100vh - 45px - 3 * 60px);
+        height: calc(100vh - 60px - 20px - 56px - 5px - 60px);
     }
 
     .main-table-page {
-        height: calc(100vh - 45px - 2 * 60px);
+        height: calc(100vh - 60px - 20px - 56px - 7px);
     }
     .main-table-row{
+        padding-top: 5px;
         width: 100%;
-        height: calc(100% - 60px);
+        height: 100%;
         display: flex;
-        flex-flow: column;
+        align-content: start;
     }
 
     .main-table-row-slot{
         width: 100%;
         height: 100%;
-        margin-top: 5px;
         display: flex;
         flex-flow: column;
     }
 
     .main-row-operate {
-        height: 60px;
+        height: 55px;
         width: 100%;
         align-items: center;
-        padding: 0 10px 0 10px;
         background-color: var(--el-menu-bg-color);
         border-bottom: solid 1px var(--el-menu-border-color);
     }

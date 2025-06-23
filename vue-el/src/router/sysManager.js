@@ -2,6 +2,7 @@ import menu from "@/pages/main/sysManager/Menu.vue"
 import operationLog from "@/pages/main/sysManager/OperationLog.vue"
 import role from "@/pages/main/sysManager/Role.vue"
 import user from "@/pages/main/sysManager/User.vue"
+import Setting from "@/pages/main/sysManager/Setting.vue"
 
 export default {
     path: '/sysManager',
@@ -47,6 +48,19 @@ export default {
             icon: 'Memo',
             meta: {
                 ln: 'router.sysManager.menu',
+                auth: true,
+                // 页面需要被缓存
+                keepAlive: true,
+                menu: true
+            },
+        },
+        {
+            path: '/sysManager/setting',
+            name: 'Setting',
+            component: Setting,
+            icon: 'Document',
+            meta: {
+                ln: 'router.sysManager.setting',
                 auth: true,
                 // 页面需要被缓存
                 keepAlive: true,

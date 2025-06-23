@@ -36,6 +36,7 @@ export default {
             role: '角色管理',
             menu: '菜单管理',
             operationLog: '操作日志',
+            setting: '系统设置'
         }
     },
     login: {

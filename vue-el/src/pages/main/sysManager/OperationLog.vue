@@ -80,7 +80,7 @@ const removeFocus = () => {
         </template>
         <!-- 搜索 -->
         <template #table-search>
-            <el-form :rules="opLog.rules" :model="opLog" style="width: 100%;padding: 5px">
+            <el-form :rules="opLog.rules" :model="opLog" :label-width="100" :label-position="'left'" style="width: 100%;padding: 5px">
                 <el-form-item :label="$t('opLog.name')" prop="name">
                     <el-input v-model="opLog.name" clearable autocomplete="off"/>
                 </el-form-item>

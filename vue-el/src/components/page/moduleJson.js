@@ -1,4 +1,5 @@
 import {ref} from "vue";
+import {Refresh} from "@element-plus/icons-vue";
 
 export default () => {
     return ref({
@@ -6,6 +7,8 @@ export default () => {
             tableLeft: false,
             width: '20%',
             table: true,
+            page: true,
+            refresh: true,
         },
         operations: {
             show: true, // 表格中操作列是否显示
@@ -24,7 +27,7 @@ export default () => {
             load: true,
         },
         page: {
-            show: true
+
         },
         search: {
             show: false,// 是否显示条件搜索弹窗

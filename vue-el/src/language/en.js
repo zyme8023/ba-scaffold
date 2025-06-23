@@ -33,6 +33,7 @@ export default {
             user: 'User',
             role: 'Role',
             menu: 'Menu',
+            setting: 'Setting',
             operationLog: 'Operation log',
         }
     },
