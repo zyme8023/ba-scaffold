@@ -29,7 +29,7 @@ public class SysUserController {
     @LogAno(name = "登录")
     @PostMapping("login")
     public Rep<UserVO> login(@RequestBody Req<SysUserLoginDTO,UserVO> req){
-        return Rep.ok(sysProxyService.getSysUserService().login(req.getData()));
+        return Rep.ok(sysProxyService.login(req.getData()));
     }
 
     @LogAno(name = "用户列表")
@@ -50,7 +50,7 @@ public class SysUserController {
         return Rep.ok(sysProxyService.getSysUserService().del(req.getData()));
     }
 
-    @LogAno(name = "修改用户密码")
+    @LogAno(name = "初始化密码")
     @PostMapping("updatePassword")
     public Rep<SysUserEntity> updatePassword(@RequestBody Req<SysUserPasswordDTO,UserVO> req){
         return Rep.ok(sysProxyService.userInitPassword(req.getData()));
@@ -65,7 +65,7 @@ public class SysUserController {
     @LogAno(name = "用户修改自己信息")
     @PostMapping("updateInfo")
     public Rep<SysUserEntity> updateInfo(@RequestBody Req<SysUserInfoUpdateDTO,UserVO> req){
-        return Rep.ok(sysProxyService.getSysUserService().updateInfo(req.getData()));
+        return Rep.ok(sysProxyService.userUpdateInfo(req.getData()));
     }
 
 

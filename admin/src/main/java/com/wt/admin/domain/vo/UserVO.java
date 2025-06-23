@@ -1,5 +1,6 @@
 package com.wt.admin.domain.vo;
 
+import com.wt.admin.util.AssertUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,5 +25,7 @@ public class UserVO implements Serializable {
     private String email;
 
     private SysRoleVO role;
+
+    private Boolean update;
 
 }

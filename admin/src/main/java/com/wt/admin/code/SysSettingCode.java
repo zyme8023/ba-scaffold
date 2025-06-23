@@ -7,8 +7,11 @@ public enum SysSettingCode implements IErrorCode {
     SETTING_CODE_1301(1301, "初始化密码不能为空或小于6位"),
     SETTING_CODE_1302(1302, "密码失效不能为空或小于1天"),
     SETTING_CODE_1303(1303, "会话失效不能为空或小于1天"),
-    SETTING_CODE_1304(1304, "初始化密码校验不通过"),
+    SETTING_CODE_1304(1304, "密码长度小于指定长度"),
     SETTING_CODE_1305(1305, "用户安全设置不能为空"),
+    SETTING_CODE_1306(1306, "密码需要包含大写"),
+    SETTING_CODE_1307(1307, "密码需要包含小写"),
+    SETTING_CODE_1308(1308, "密码需要包含特殊字符"),
     ;
 
 

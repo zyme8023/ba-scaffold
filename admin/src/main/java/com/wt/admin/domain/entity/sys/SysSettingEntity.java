@@ -27,7 +27,7 @@ public class SysSettingEntity extends PublicEntity{
         private Integer passwordExpired = 180;
         // token失效（天）
         private Integer tokenExpired = 1;
-
+        private Boolean forcedModification = false;
     }
 
 }

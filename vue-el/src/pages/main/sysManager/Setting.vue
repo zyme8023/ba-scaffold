@@ -80,6 +80,9 @@ onMounted(() => {
                                 <el-form-item label="密码过期时间 (天)">
                                     <el-input v-model="form.user.passwordExpired"/>
                                 </el-form-item>
+                                <el-form-item label="初始化密码登陆后要求修改">
+                                    <el-switch v-model="form.user.forcedModification" :active-value="true" :inactive-value="false" class="ml-2" />
+                                </el-form-item>
                             </el-col>
                         </el-row>
                     </el-tab-pane>

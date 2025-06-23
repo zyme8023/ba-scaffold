@@ -19,5 +19,5 @@ public interface SysSettingService {
 
     void edit(SysSettingEntity data);
 
-    boolean check(String password,SysSettingEntity.User data);
+    void check(String password,SysSettingEntity.User data);
 }

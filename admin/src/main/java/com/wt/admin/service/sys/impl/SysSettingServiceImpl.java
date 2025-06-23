@@ -20,6 +20,8 @@ import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 @Service
@@ -54,7 +56,7 @@ public class SysSettingServiceImpl extends ServiceImpl<SysSettingMapper, SysSett
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getPasswordExpired()) || user.getPasswordExpired() < 1, SysSettingCode.SETTING_CODE_1302);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getTokenExpired()) || user.getTokenExpired() < 1, SysSettingCode.SETTING_CODE_1303);
         // 对初始化密码校验规则
-        AssertUtil.Boolean.isTrue(check(data.getUser().getPasswordInit(), data.getUser()), SysSettingCode.SETTING_CODE_1304);
+        check(data.getUser().getPasswordInit(), data.getUser());
         AES aes = SecureUtil.aes(securityProperties.getSecretKey().getBytes());
         user.setPasswordInit(aes.encryptHex(user.getPasswordInit()));
         sysSettingMapper.updates(JSONUtil.toJsonStr(data.getUser()));
@@ -66,17 +68,18 @@ public class SysSettingServiceImpl extends ServiceImpl<SysSettingMapper, SysSett
     private static final String REGEX_LOWER = ".*[a-z].*";
     // 检查字符串是否包含特殊符号（非字母数字）
     private static final String REGEX_SPECIAL = ".*[`~!@#$%^&*()\\-=_+\\[\\]{};:'\"<>,.?/\\\\].*";
-    Map<Integer, Function<String,Boolean>> map = new HashMap<>(3){{
-        put(0,(p) -> p.matches(REGEX_UPPER));
-        put(1,(p) -> p.matches(REGEX_LOWER));
-        put(2,(p) -> p.matches(REGEX_SPECIAL));
+    Map<Integer, Consumer<String>> map = new HashMap<>(3){{
+        put(0,(p) -> AssertUtil.Boolean.isFalse(p.matches(REGEX_UPPER), SysSettingCode.SETTING_CODE_1306));
+        put(1,(p) -> AssertUtil.Boolean.isFalse(p.matches(REGEX_LOWER),SysSettingCode.SETTING_CODE_1307));
+        put(2,(p) -> AssertUtil.Boolean.isFalse(p.matches(REGEX_SPECIAL),SysSettingCode.SETTING_CODE_1308));
     }};
 
     @Override
-    public boolean check(String password,SysSettingEntity.User data){
-        List<Boolean> list = data.getPasswordLever().stream().map(i -> map.get(data.getPasswordLever().get(i)).apply(password))
-                .filter(i -> !i).toList();
-        return password.length() < data.getPasswordLength() || !list.isEmpty();
+    public void check(String password,SysSettingEntity.User data){
+        AssertUtil.Boolean.isTrue(password.length() < data.getPasswordLength(), SysSettingCode.SETTING_CODE_1304);
+        for (int i = 0; i < data.getPasswordLever().size(); i++) {
+            map.get(data.getPasswordLever().get(i)).accept(password);
+        }
     }
 
 }
