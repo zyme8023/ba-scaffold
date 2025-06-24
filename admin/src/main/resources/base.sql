@@ -64,7 +64,7 @@ create table if not exists `sys_role` (
                                           PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色';
 
-INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18,19]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
+INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18,19,20,21,22,23,24,25]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
 
 -- sys_user: table
 create table if not exists `sys_user` (
@@ -91,4 +91,4 @@ create table if not exists sys_setting
     create_time datetime DEFAULT (now()),
     update_time datetime DEFAULT (now())
 );
-INSERT ignore INTO sys_setting (user, create_time, update_time) VALUES ('{"closedTime": 2, "errorCount": 3, "passwordInit": "ba730fbeadb1cb249aa559b49eb66b3f", "tokenExpired": 1, "passwordLever": [0, 1, 2], "passwordLength": 6, "passwordExpired": 180, "forcedModification": true}', '2025-06-23 13:09:21', '2025-06-23 13:09:23');
+INSERT ignore INTO sys_setting (user, create_time, update_time) VALUES ('{"closedTime": 30, "errorCount": 3, "passwordInit": "ba730fbeadb1cb249aa559b49eb66b3f", "tokenExpired": 1, "passwordLever": [0, 1, 2], "passwordLength": 6, "passwordExpired": 180, "forcedModification": true}', '2025-06-23 13:09:21', '2025-06-23 13:09:23');
