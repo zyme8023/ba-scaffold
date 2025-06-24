@@ -2,27 +2,13 @@ package com.wt.admin.config;
 
 
 import com.aizuda.easy.security.exp.IErrorCode;
+import lombok.Data;
 
+@Data
 public class CheckException extends RuntimeException{
 
     private Integer code;
     private String msg;
-
-    public Integer getCode() {
-        return code;
-    }
-
-    public void setCode(Integer code) {
-        this.code = code;
-    }
-
-    public String getMsg() {
-        return msg;
-    }
-
-    public void setMsg(String msg) {
-        this.msg = msg;
-    }
 
     private CheckException(){
     }

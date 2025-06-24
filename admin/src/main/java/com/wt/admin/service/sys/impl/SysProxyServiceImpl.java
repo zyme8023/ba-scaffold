@@ -67,6 +67,7 @@ public class SysProxyServiceImpl implements SysProxyService {
             throw new CheckException(SysUserCode.USER_CODE_1011, sysSettingEntity.getUser().getClosedTime());
         }
         try {
+            data.setTokenExpired(sysSettingEntity.getUser().getTokenExpired());
             login = sysUserService.login(data);
             errorCount.remove(data.getClientIP());
         }catch (Exception e) {

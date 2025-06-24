@@ -1,5 +1,7 @@
 package com.wt.admin.service.sys.impl;
 
+import cn.hutool.core.date.DateField;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.thread.ThreadUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.RandomUtil;
@@ -33,6 +35,7 @@ import com.wt.admin.util.PageUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,7 +72,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         AssertUtil.objIsNull(role, BasicCode.BASIC_CODE_403);
         String token = JWT.create()
                 .setPayload("id",sysUserEntity.getId())
-                .setPayload("exp", System.currentTimeMillis()+indexProp.getKeys().getTokenExpire())
+                .setPayload("exp", DateUtil.offset(new Date(), DateField.DAY_OF_YEAR,data.getTokenExpired()).getTime())
                 .setKey(securityProperties.getSecretKey().getBytes())
                 .sign();
         UserVO user = UserVO.builder()

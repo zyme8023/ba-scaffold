@@ -14,4 +14,5 @@ public class SysUserLoginDTO {
 
     private String clientIP;
 
+    private Integer tokenExpired;
 }
