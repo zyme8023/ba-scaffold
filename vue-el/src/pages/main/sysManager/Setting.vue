@@ -4,9 +4,22 @@ import Page from "@/components/page/Page.vue";
 import moduleJson from "@/components/page/moduleJson.js";
 import {onMounted} from "vue";
 import SettingService from "@/service/impl/SettingService.js";
+import dataJson from "@/components/page/dataJson.js";
 
 const module = moduleJson()
-const form = ref(null)
+const data = dataJson()
+const form = ref({
+    user: {
+        passwordLength: null,
+        passwordInit: null,
+        forcedModification: false,
+        errorCount: null,
+        passwordLever: [],
+        passwordExpired: null,
+        tokenExpired: null,
+        closedTime: null,
+    }
+})
 
 const init = () => {
     SettingService.find().then(res => {
@@ -39,6 +52,7 @@ onMounted(() => {
 
 <template>
     <Page
+        :data="data"
         :module="module"
     >
         <template #operate-before>
@@ -57,8 +71,11 @@ onMounted(() => {
                                 <el-form-item label="初始密码">
                                     <el-input v-model="form.user.passwordInit"/>
                                 </el-form-item>
-                                <el-form-item label="会话持续时间 (天)">
-                                    <el-input v-model="form.user.tokenExpired"/>
+                                <el-form-item label="初始化密码登陆后要求修改">
+                                    <el-switch v-model="form.user.forcedModification" :active-value="true" :inactive-value="false" class="ml-2" />
+                                </el-form-item>
+                                <el-form-item label="连续错误次数">
+                                    <el-input v-model="form.user.errorCount"/>
                                 </el-form-item>
                             </el-col>
                             <el-col :span="1"></el-col>
@@ -80,8 +97,11 @@ onMounted(() => {
                                 <el-form-item label="密码过期时间 (天)">
                                     <el-input v-model="form.user.passwordExpired"/>
                                 </el-form-item>
-                                <el-form-item label="初始化密码登陆后要求修改">
-                                    <el-switch v-model="form.user.forcedModification" :active-value="true" :inactive-value="false" class="ml-2" />
+                                <el-form-item label="会话持续时间 (天)">
+                                    <el-input v-model="form.user.tokenExpired"/>
+                                </el-form-item>
+                                <el-form-item label="错误封禁时间 (分钟)">
+                                    <el-input v-model="form.user.closedTime"/>
                                 </el-form-item>
                             </el-col>
                         </el-row>

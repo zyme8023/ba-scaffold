@@ -1,11 +1,11 @@
 package com.wt.admin.service.sys.impl;
 
+import cn.hutool.core.date.DateField;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.crypto.SecureUtil;
-import cn.hutool.crypto.symmetric.AES;
-import com.aizuda.easy.security.properties.SecurityProperties;
 import com.wt.admin.code.SysSettingCode;
 import com.wt.admin.code.SysUserCode;
+import com.wt.admin.config.CheckException;
 import com.wt.admin.domain.dto.sys.SysUserInfoUpdateDTO;
 import com.wt.admin.domain.dto.sys.SysUserLoginDTO;
 import com.wt.admin.domain.dto.sys.SysUserPasswordDTO;
@@ -16,9 +16,14 @@ import com.wt.admin.service.sys.SysProxyService;
 import com.wt.admin.service.sys.SysSettingService;
 import com.wt.admin.service.sys.SysUserService;
 import com.wt.admin.util.AssertUtil;
+import lombok.Data;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class SysProxyServiceImpl implements SysProxyService {
@@ -27,6 +32,7 @@ public class SysProxyServiceImpl implements SysProxyService {
     private SysSettingService sysSettingService;
     @Resource
     private SysUserService sysUserService;
+    private final Map<String,ErrorMap> errorCount = new HashMap<>(10);
 
     @Override
     public SysUserEntity userEdit(SysUserEntity data) {
@@ -54,8 +60,23 @@ public class SysProxyServiceImpl implements SysProxyService {
     @Override
     public UserVO login(SysUserLoginDTO data) {
         String password = data.getPassword();
-        UserVO login = sysUserService.login(data);
         SysSettingEntity sysSettingEntity = sysSettingService.find(null);
+        UserVO login;
+        Integer orDefault = errorCount.getOrDefault(data.getClientIP(), new ErrorMap(sysSettingEntity.getUser().getClosedTime())).getCount();
+        if(orDefault > sysSettingEntity.getUser().getErrorCount()){
+            throw new CheckException(SysUserCode.USER_CODE_1011, sysSettingEntity.getUser().getClosedTime());
+        }
+        try {
+            login = sysUserService.login(data);
+            errorCount.remove(data.getClientIP());
+        }catch (Exception e) {
+            Integer compute = errorCount.compute(data.getClientIP(), (k, v) -> v == null ? new ErrorMap(sysSettingEntity.getUser().getClosedTime()) : v.add())
+                    .getCount();
+            if(compute > sysSettingEntity.getUser().getErrorCount()){
+                throw new CheckException(SysUserCode.USER_CODE_1011, sysSettingEntity.getUser().getClosedTime());
+            }
+            throw e;
+        }
         Boolean forcedModification = sysSettingEntity.getUser().getForcedModification();
         login.setUpdate(forcedModification && sysSettingEntity.getUser().getPasswordInit().equals(password));
         return login;
@@ -79,6 +100,10 @@ public class SysProxyServiceImpl implements SysProxyService {
         return sysUserService.updateInfo(data);
     }
 
+    @Scheduled(cron = "0 0/1 * * * ?")
+    public void timer(){
+        errorCount.entrySet().removeIf(entry -> entry.getValue().isExpired());
+    }
 
     @Override
     public SysSettingService getSysSettingService() {
@@ -89,4 +114,24 @@ public class SysProxyServiceImpl implements SysProxyService {
     public SysUserService getSysUserService() {
         return this.sysUserService;
     }
+
+    @Data
+    public static class ErrorMap{
+        private Integer count = 0;
+        private Long time;
+
+        public ErrorMap(Integer duration) {
+            this.time = DateUtil.offset(new Date(), DateField.MINUTE,duration).getTime();
+        }
+
+        public ErrorMap add(){
+            this.count++;
+            return this;
+        }
+
+        public boolean isExpired() {
+            return DateUtil.date().getTime() > this.time;
+        }
+    }
+
 }

@@ -1,5 +1,6 @@
 package com.wt.admin.controller.sys;
 
+import cn.hutool.extra.servlet.ServletUtil;
 import com.aizuda.easy.security.domain.Rep;
 import com.aizuda.easy.security.domain.Req;
 import com.wt.admin.config.aspect.annotation.LogAno;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 
 
 @RestController
@@ -28,7 +30,9 @@ public class SysUserController {
 
     @LogAno(name = "登录")
     @PostMapping("login")
-    public Rep<UserVO> login(@RequestBody Req<SysUserLoginDTO,UserVO> req){
+    public Rep<UserVO> login(@RequestBody Req<SysUserLoginDTO,UserVO> req, HttpServletRequest request){
+        String clientIP = ServletUtil.getClientIP(request, null);
+        req.getData().setClientIP(clientIP);
         return Rep.ok(sysProxyService.login(req.getData()));
     }
 

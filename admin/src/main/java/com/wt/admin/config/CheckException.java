@@ -39,4 +39,10 @@ public class CheckException extends RuntimeException{
         this.msg = iErrorCode.getMsg();
     }
 
+    public CheckException(IErrorCode iErrorCode,Object... args){
+        super(iErrorCode.getMsg());
+        this.code = iErrorCode.getCode();
+        this.msg = String.format(iErrorCode.getMsg(),args);
+    }
+
 }

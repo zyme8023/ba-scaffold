@@ -28,6 +28,9 @@ public class SysSettingEntity extends PublicEntity{
         // token失效（天）
         private Integer tokenExpired = 1;
         private Boolean forcedModification = false;
+
+        private Integer errorCount = 5;
+        private Integer closedTime = 30;
     }
 
 }
