@@ -27,4 +27,5 @@ public interface SysUserService{
     SysUserEntity info(UserVO user);
 
     SysUserEntity updateInfo(SysUserInfoUpdateDTO data);
+
 }

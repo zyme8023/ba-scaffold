@@ -1,7 +1,8 @@
 package com.wt.admin.domain.dto.sys;
 
-import com.wt.admin.util.AssertUtil;
 import lombok.Data;
+
+import java.util.Date;
 
 @Data
 public class SysUserInfoUpdateDTO {
@@ -19,4 +20,6 @@ public class SysUserInfoUpdateDTO {
     private Boolean update;
 
     private String passwordInit;
+
+    private Date expiredTime;
 }

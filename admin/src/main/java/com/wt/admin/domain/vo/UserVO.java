@@ -28,4 +28,6 @@ public class UserVO implements Serializable {
 
     private Boolean update;
 
+    private Boolean expired;
+
 }

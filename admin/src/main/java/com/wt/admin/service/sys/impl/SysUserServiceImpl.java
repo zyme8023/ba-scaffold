@@ -82,6 +82,10 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
                 .role(role)
                 .token(token).build();
         userCache.put(user.getToken(),user);
+        user.setExpired(false);
+        if(System.currentTimeMillis() >= sysUserEntity.getExpiredTime().getTime()){
+            user.setExpired(true);
+        }
         return user;
     }
 
@@ -114,6 +118,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         AssertUtil.objIsNull(sysUserEntity, BasicCode.BASIC_CODE_402);
         String s = encryptionPassword(data.getPassword(), sysUserEntity.getAccount());
         sysUserEntity.setPassword(s);
+        sysUserEntity.setExpiredTime(data.getExpiredTime());
         updateById(sysUserEntity);
         return sysUserEntity;
     }
@@ -145,12 +150,14 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
             AssertUtil.Str.isEmpty(data.getOkPassword(), SysUserCode.USER_CODE_1004);
             AssertUtil.Str.isEQ(data.getPassword(),data.getOkPassword(), SysUserCode.USER_CODE_1009);
             sysUserEntity.setPassword(s);
+            sysUserEntity.setExpiredTime(data.getExpiredTime());
         }
         sysUserEntity.setEmail(data.getEmail());
         sysUserEntity.setNickName(data.getNickName());
         updateById(sysUserEntity);
         return null;
     }
+
 
     @Override
     public SysUserListVO find(PageUtil.PageDTO<SysUserEntity> data) {

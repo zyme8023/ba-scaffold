@@ -9,6 +9,8 @@ import com.wt.admin.config.CiphertextTypeHandler;
 import com.wt.admin.domain.entity.PublicEntity;
 import lombok.Data;
 
+import java.util.Date;
+
 @Data
 @TableName(value = "sys_user",autoResultMap = true)
 public class SysUserEntity extends PublicEntity {
@@ -30,6 +32,9 @@ public class SysUserEntity extends PublicEntity {
 
     @TableField(value = "enable_tag")
     private Boolean enableTag;
+
+    @TableField(value = "expired_time")
+    private Date expiredTime;
 
     @TableField(value = "role_id")
     private Integer roleId;

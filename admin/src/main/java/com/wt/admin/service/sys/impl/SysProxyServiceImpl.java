@@ -1,6 +1,7 @@
 package com.wt.admin.service.sys.impl;
 
 import cn.hutool.core.date.DateField;
+import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.wt.admin.code.SysSettingCode;
@@ -42,6 +43,7 @@ public class SysProxyServiceImpl implements SysProxyService {
                 ObjectUtil.isEmpty(sysSettingEntity.getUser().getPasswordInit())
         , SysSettingCode.SETTING_CODE_1305);
         data.setPassword(sysSettingEntity.getUser().getPasswordInit());
+        data.setExpiredTime(DateUtil.offset(new Date(), DateField.DAY_OF_MONTH, sysSettingEntity.getUser().getPasswordExpired()));
         return sysUserService.edit(data);
     }
 
@@ -54,6 +56,7 @@ public class SysProxyServiceImpl implements SysProxyService {
                 , SysSettingCode.SETTING_CODE_1305);
         data.setPassword(sysSettingEntity.getUser().getPasswordInit());
         data.setOkPassword(sysSettingEntity.getUser().getPasswordInit());
+        data.setExpiredTime(DateUtil.offset(new Date(), DateField.DAY_OF_MONTH, sysSettingEntity.getUser().getPasswordExpired()));
         return sysUserService.updatePassword(data);
     }
 
@@ -96,15 +99,17 @@ public class SysProxyServiceImpl implements SysProxyService {
             AssertUtil.Str.isEQ(data.getPassword(),data.getOkPassword(), SysUserCode.USER_CODE_1009);
         }
         if(ObjectUtil.isNotEmpty(data.getPassword())){
+            data.setExpiredTime(DateUtil.offset(new Date(), DateField.DAY_OF_MONTH, sysSettingEntity.getUser().getPasswordExpired()));
             sysSettingService.check(data.getPassword(), sysSettingEntity.getUser());
         }
         return sysUserService.updateInfo(data);
     }
 
     @Scheduled(cron = "0 0/1 * * * ?")
-    public void timer(){
+    public void tokenExpiredTimer(){
         errorCount.entrySet().removeIf(entry -> entry.getValue().isExpired());
     }
+
 
     @Override
     public SysSettingService getSysSettingService() {

@@ -11,7 +11,7 @@ create table if not exists `sys_menu` (
 ) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜单';
 
 
-INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (19,0,'面板','/dashboard',0,1);
+
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (1, 0, '系统管理', '/sysManager', 1000, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (2, 1, '用户管理', '/sysManager/user', 1100, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (3, 1, '角色管理', '/sysManager/role', 1200, 1);
@@ -30,6 +30,13 @@ INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag)
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (16, 2, '用户信息', '/user/info', 1105, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (17, 2, '个人信息修改', '/user/updateInfo', 1106, 1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (18, 5, '列表查询', '/operationLog/find', 1401, 1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (19,0,'面板','/dashboard',0,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (20,1,'系统设置','/sysManager/setting',1401,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (21,20,'查询','/setting/find',1402,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (22,20,'更新','/setting/update',1402,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (23,0,'框架权限','/framework',1001,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (24,23,'个人信息修改','/user/updateInfo',1002,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (25,23,'用户信息','/user/info',1003,1);
 
 -- sys_operation_log: table
 create table if not exists `sys_operation_log` (
@@ -62,6 +69,7 @@ INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, u
 -- sys_user: table
 create table if not exists `sys_user` (
                                           `id` int NOT NULL AUTO_INCREMENT,
+                                          `role_id` int NOT NULL COMMENT '角色',
                                           `nick_name` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '名称',
                                           `account` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '账号',
                                           `password` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '密码',
@@ -69,10 +77,18 @@ create table if not exists `sys_user` (
                                           `enable_tag` tinyint NOT NULL DEFAULT '1' COMMENT '启用标志（0不启用 1启用0）',
                                           `create_time` datetime DEFAULT (now()),
                                           `update_time` datetime DEFAULT (now()),
-                                          `role_id` int NOT NULL COMMENT '角色',
+                                          `expired_time` datetime DEFAULT (now()),
                                           PRIMARY KEY (`id`),
                                           KEY `sys_user__role_fk` (`role_id`),
                                           CONSTRAINT `sys_user__role_fk` FOREIGN KEY (`role_id`) REFERENCES `sys_role` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统用户表';
 
-INSERT ignore INTO sys_user (id, nick_name, account, password, email, enable_tag, create_time, update_time, role_id) VALUES (1, '超级管理员', 'feeb3106e7031b0900487950484b2c3d', '49e364b4be3e3d314b85a953119317f5', '3f4345479bf9616d3bb743c4ad9ad955e7adf2da5ca5d811d4f23d34208d9f9d', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00', 1);
+INSERT ignore INTO sys_user (id, nick_name, account, password, email, enable_tag, create_time, update_time, role_id,expired_time) VALUES (1, '超级管理员', 'feeb3106e7031b0900487950484b2c3d', '49e364b4be3e3d314b85a953119317f5', '3f4345479bf9616d3bb743c4ad9ad955e7adf2da5ca5d811d4f23d34208d9f9d', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00', 1,'2100-05-24 00:00:00');
+
+create table if not exists sys_setting
+(
+    user        json     null,
+    create_time datetime DEFAULT (now()),
+    update_time datetime DEFAULT (now())
+);
+INSERT ignore INTO sys_setting (user, create_time, update_time) VALUES ('{"closedTime": 2, "errorCount": 3, "passwordInit": "ba730fbeadb1cb249aa559b49eb66b3f", "tokenExpired": 1, "passwordLever": [0, 1, 2], "passwordLength": 6, "passwordExpired": 180, "forcedModification": true}', '2025-06-23 13:09:21', '2025-06-23 13:09:23');

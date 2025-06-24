@@ -16,6 +16,7 @@ export default {
         user: {
             info: '个人信息',
             update: '请重置密码',
+            expired: '密码过期，请重置密码',
             out: '退出',
         }
     },

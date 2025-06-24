@@ -10,6 +10,7 @@ export const baseStore = defineStore('baseStore', {
             menuTab: [],
             token: null,
             update: false,
+            expired: false,
             // menuState 必须为{ menu:[],button:[] }对象，其中menu为菜单，button为按钮
             menuState: {
                 menu:[],
@@ -66,7 +67,7 @@ export const baseStore = defineStore('baseStore', {
             {
                 key: 'BASE_STORE',
                 storage: localStorage,
-                paths: ['localState', 'token', 'menuFoldState', 'menuState','update']
+                paths: ['localState', 'token', 'menuFoldState', 'menuState','update','expired']
             }
         ]
     }

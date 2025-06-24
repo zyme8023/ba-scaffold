@@ -52,6 +52,9 @@ onMounted(() => {
     if(bs.update){
         nextTick(() => userInfo.value.update())
     }
+    if(bs.expired){
+        nextTick(() => userInfo.value.expired())
+    }
 })
 
 </script>
@@ -80,7 +83,7 @@ onMounted(() => {
         <div class="flex-grow"/>
 
         <el-row class="header-row is-active" @click="fullscreen">
-            <el-icon class="header-icon" v-if="!bs.update">
+            <el-icon class="header-icon" v-if="!bs.update && !bs.expired">
                 <FullScreen/>
             </el-icon>
         </el-row>
@@ -116,7 +119,7 @@ onMounted(() => {
                     <el-menu-item index="1-1-2" @click="localState = en">{{ $t('header.language.en') }}</el-menu-item>
                     <el-menu-item index="1-1-3" @click="localState = ru">{{ $t('header.language.ru') }}</el-menu-item>
                 </el-sub-menu>
-                <el-menu-item index="1-2" @click="userInfo.show()" v-if="!bs.update">{{ $t('header.user.info') }}</el-menu-item>
+                <el-menu-item index="1-2" @click="userInfo.show()" v-if="!bs.update && !bs.expired">{{ $t('header.user.info') }}</el-menu-item>
                 <el-menu-item class="el-menu-divided" index="1-3" @click="out">{{ $t('header.user.out') }}</el-menu-item>
             </el-sub-menu>
         </el-menu>

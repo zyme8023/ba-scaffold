@@ -2,6 +2,8 @@ package com.wt.admin.domain.dto.sys;
 
 import lombok.Data;
 
+import java.util.Date;
+
 @Data
 public class SysUserPasswordDTO {
 
@@ -11,4 +13,5 @@ public class SysUserPasswordDTO {
 
     private String okPassword;
 
+    private Date expiredTime;
 }

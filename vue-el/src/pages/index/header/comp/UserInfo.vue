@@ -33,6 +33,14 @@ const update = () => {
     infos()
 }
 
+const expired = () => {
+    info.value.title = t('header.user.expired')
+    info.value.close = false
+    info.value.data.update = true
+    i.value = false
+    infos()
+}
+
 const infos = () => {
     info.value.show = true
     info.value.load = true
@@ -44,17 +52,21 @@ const infos = () => {
     })
 }
 
+
+
 const updateInfo = () => {
     UserService.updateInfo(info.value.data).then(res => {
         message.success(t("btn.success"))
         info.value.show = false
         bs.update = false
+        bs.expired = false
     }).catch(err => {
 
     })
 }
 
-defineExpose({show,update})
+
+defineExpose({show,update,expired})
 </script>
 
 <template>
