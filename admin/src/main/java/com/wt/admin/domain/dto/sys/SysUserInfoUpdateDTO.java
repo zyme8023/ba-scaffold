@@ -1,5 +1,6 @@
 package com.wt.admin.domain.dto.sys;
 
+import com.wt.admin.util.AssertUtil;
 import lombok.Data;
 
 @Data
@@ -15,4 +16,7 @@ public class SysUserInfoUpdateDTO {
 
     private String okPassword;
 
+    private Boolean update;
+
+    private String passwordInit;
 }

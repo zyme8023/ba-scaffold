@@ -44,11 +44,6 @@ export default {
         return api.post(this.url.info,{})
     },
     updateInfo(data){
-        return api.post(this.url.updateInfo,data).then(res => {
-            message.success(t("btn.success"))
-            return true
-        }).catch(e => {
-            return false
-        })
+        return api.post(this.url.updateInfo,data)
     }
 }

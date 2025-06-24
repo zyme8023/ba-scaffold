@@ -11,6 +11,7 @@ import com.aizuda.easy.security.exp.impl.BasicException;
 import com.aizuda.easy.security.properties.SecurityProperties;
 import com.aizuda.easy.security.server.EasySecurityServer;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.wt.admin.code.SysSettingCode;
 import com.wt.admin.code.SysUserCode;
 import com.wt.admin.config.CiphertextTypeHandler;
 import com.wt.admin.config.cache.Cache;
@@ -135,10 +136,12 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         AssertUtil.Str.isEmpty(data.getEmail(), SysUserCode.USER_CODE_1008);
         SysUserEntity sysUserEntity = sysUserMapper.selectById(data.getId());
         if(!StrUtil.isEmpty(data.getPassword())) {
+            String s = encryptionPassword(data.getPassword(), sysUserEntity.getAccount());
+            AssertUtil.Boolean.isTrue(s.equals(sysUserEntity.getPassword()), SysUserCode.USER_CODE_1010);
             AssertUtil.Str.isEmpty(data.getPassword(), SysUserCode.USER_CODE_1004);
             AssertUtil.Str.isEmpty(data.getOkPassword(), SysUserCode.USER_CODE_1004);
             AssertUtil.Str.isEQ(data.getPassword(),data.getOkPassword(), SysUserCode.USER_CODE_1009);
-            sysUserEntity.setPassword(encryptionPassword(data.getPassword(), sysUserEntity.getAccount()));
+            sysUserEntity.setPassword(s);
         }
         sysUserEntity.setEmail(data.getEmail());
         sysUserEntity.setNickName(data.getNickName());

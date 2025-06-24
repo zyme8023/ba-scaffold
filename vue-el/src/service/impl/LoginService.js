@@ -16,6 +16,7 @@ export default {
                 password: data.password,
             }).then(res => {
                 bs().token = res.data.token
+                bs().update = res.data.update
                 // 得到两个路由，一个前端所有路由，一个后端所有路由，以后端路由为准，不是tree结构
                 bs().formatRouter(res.data.role.menus, router)
                 message.success(t('login.success'))

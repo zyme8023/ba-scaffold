@@ -52,7 +52,7 @@ defineExpose({
                         {{ dialog.title }}
                     </el-row>
                     <div class="flex-grow"/>
-                    <el-row class="dialog-row-head-close" @click="close">
+                    <el-row class="dialog-row-head-close" @click="close" v-if="dialog.close">
                         <el-icon style="margin: auto">
                             <Close/>
                         </el-icon>

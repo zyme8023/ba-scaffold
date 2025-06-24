@@ -7,6 +7,7 @@ import {useDark, useToggle} from '@vueuse/core'
 import screenfull from 'screenfull';
 import {baseStore} from "@/store/baseStore.js";
 import UserInfo from "@/pages/index/header/comp/UserInfo.vue";
+import {nextTick, onMounted} from "vue";
 
 zhCn.name = 'zh'
 const t = inject('$t')
@@ -47,6 +48,11 @@ const out = () => {
     socket.close()
     location.reload()
 }
+onMounted(() => {
+    if(bs.update){
+        nextTick(() => userInfo.value.update())
+    }
+})
 
 </script>
 <template>
@@ -74,7 +80,7 @@ const out = () => {
         <div class="flex-grow"/>
 
         <el-row class="header-row is-active" @click="fullscreen">
-            <el-icon class="header-icon">
+            <el-icon class="header-icon" v-if="!bs.update">
                 <FullScreen/>
             </el-icon>
         </el-row>
@@ -101,7 +107,7 @@ const out = () => {
             <el-sub-menu index="1">
                 <template #title>
                     <span class="header-row-span">
-                        <el-icon class="header-icon"><UserFilled/></el-icon>
+                        <el-icon class="header-icon" ><UserFilled/></el-icon>
                     </span>
                 </template>
                 <el-sub-menu index="1-1">
@@ -110,7 +116,7 @@ const out = () => {
                     <el-menu-item index="1-1-2" @click="localState = en">{{ $t('header.language.en') }}</el-menu-item>
                     <el-menu-item index="1-1-3" @click="localState = ru">{{ $t('header.language.ru') }}</el-menu-item>
                 </el-sub-menu>
-                <el-menu-item index="1-2" @click="userInfo.show()">{{ $t('header.user.info') }}</el-menu-item>
+                <el-menu-item index="1-2" @click="userInfo.show()" v-if="!bs.update">{{ $t('header.user.info') }}</el-menu-item>
                 <el-menu-item class="el-menu-divided" index="1-3" @click="out">{{ $t('header.user.out') }}</el-menu-item>
             </el-sub-menu>
         </el-menu>

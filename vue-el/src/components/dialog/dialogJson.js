@@ -4,6 +4,7 @@ export default () => {
         show: false,
         width: '80%',
         frame: false,
+        close: true,
         data: {},
         config: function (title, width, frame) {
             json.value.title = title

@@ -15,6 +15,7 @@ export default {
         },
         user: {
             info: '个人信息',
+            update: '请重置密码',
             out: '退出',
         }
     },
@@ -86,6 +87,7 @@ export default {
         newPassword: '新密码',
         okPassword: '确认密码',
         pnp: '不输入密码则不修改',
+        pnw: '请输入重置密码,确保两次一致',
         roleName: '角色',
         1: '名称不能为空',
         2: '邮件不能为空',

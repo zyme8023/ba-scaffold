@@ -5,6 +5,7 @@ import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.symmetric.AES;
 import com.aizuda.easy.security.properties.SecurityProperties;
 import com.wt.admin.code.SysSettingCode;
+import com.wt.admin.code.SysUserCode;
 import com.wt.admin.domain.dto.sys.SysUserInfoUpdateDTO;
 import com.wt.admin.domain.dto.sys.SysUserLoginDTO;
 import com.wt.admin.domain.dto.sys.SysUserPasswordDTO;
@@ -67,7 +68,14 @@ public class SysProxyServiceImpl implements SysProxyService {
                         ObjectUtil.isEmpty(sysSettingEntity.getUser()) ||
                         ObjectUtil.isEmpty(sysSettingEntity.getUser().getPasswordInit())
                 , SysSettingCode.SETTING_CODE_1305);
-        sysSettingService.check(data.getPassword(), sysSettingEntity.getUser());
+        if(data.getUpdate()){
+            AssertUtil.Str.isEmpty(data.getPassword(), SysUserCode.USER_CODE_1004);
+            AssertUtil.Str.isEmpty(data.getOkPassword(), SysUserCode.USER_CODE_1004);
+            AssertUtil.Str.isEQ(data.getPassword(),data.getOkPassword(), SysUserCode.USER_CODE_1009);
+        }
+        if(ObjectUtil.isNotEmpty(data.getPassword())){
+            sysSettingService.check(data.getPassword(), sysSettingEntity.getUser());
+        }
         return sysUserService.updateInfo(data);
     }
 
