@@ -22,6 +22,8 @@ import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -32,7 +34,7 @@ public class LogAspect {
 
     @Resource
     private SysOperationLogService sysOperationLogService;
-    private final BlockingQueue<SysOperationLogEntity> logQueue = new LinkedBlockingQueue<>();
+    private final List<SysOperationLogEntity> logQueue = new LinkedList<>();
     private final SysOperationLogEntity logEntity = new SysOperationLogEntity();
 
     public void init(){
@@ -51,19 +53,21 @@ public class LogAspect {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest();
         String requestUrl = request.getRequestURL().toString();
         long startTime = System.currentTimeMillis();
-        Object result;
+        Object result = null;
         // 执行方法
         MethodSignature method = (MethodSignature) point.getSignature();
         LogAno logAno = method.getMethod().getDeclaredAnnotation(LogAno.class);
-        result = point.proceed();
-        if(ObjectUtil.isEmpty(logAno)){
-            return result;
+        try {
+            result = point.proceed();
+        }finally {
+            if(ObjectUtil.isNotEmpty(logAno)){
+                produce(startTime,logAno.name(),method.getMethod().getName(),requestUrl,point.getArgs(),result);
+            }
         }
-        produce(startTime,logAno.name(),method.getMethod().getName(),requestUrl,point.getArgs(),result);
         return result;
     }
 
-    private void produce(long startTime,String name,String method,String url,Object[] args,Object result) throws InterruptedException {
+    private void produce(long startTime,String name,String method,String url,Object[] args,Object result) {
         Req<Object, UserVO> objectUserVOReq = analysisArgs(args);
         SysOperationLogEntity clone = logEntity.clone();
         clone.setUserId(ObjectUtil.isEmpty(objectUserVOReq.getUser())?
@@ -76,7 +80,7 @@ public class LogAspect {
         clone.setCreateTime(new Date());
         long endTime = System.currentTimeMillis();
         clone.setLogTime((int) (endTime - startTime));
-        logQueue.put(clone);
+        logQueue.add(clone);
     }
 
 
@@ -84,15 +88,15 @@ public class LogAspect {
         Thread thread = new Thread(() -> {
             while (true){
                 try {
-                    SysOperationLogEntity poll = logQueue.poll();
-                    if(ObjectUtil.isEmpty(poll)){
+                    if(logQueue.isEmpty()){
                         ThreadUtil.sleep(5000);
                         continue;
                     }
-                    sysOperationLogService.add(poll);
+                    sysOperationLogService.add(logQueue);
+                    logQueue.clear();
                 }catch (Exception e){
-                    log.error("操作日志错误 :{}",e);
-                    ThreadUtil.sleep(1000);
+                    log.error("操作日志错误 :{}",e.getMessage());
+                    ThreadUtil.sleep(3000);
                 }
             }
         });

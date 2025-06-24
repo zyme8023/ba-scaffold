@@ -7,8 +7,10 @@ import com.wt.admin.mapper.sys.SysOperationLogMapper;
 import com.wt.admin.service.sys.SysOperationLogService;
 import com.wt.admin.util.PageUtil;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 @Service
 public class SysOperationLogServiceImpl  extends ServiceImpl<SysOperationLogMapper, SysOperationLogEntity> implements SysOperationLogService {
@@ -21,9 +23,10 @@ public class SysOperationLogServiceImpl  extends ServiceImpl<SysOperationLogMapp
         return PageUtil.findPage(data, (page) -> sysOperationLogMapper.find(page,data.getData()));
     }
 
+    @Transactional
     @Override
-    public void add(SysOperationLogEntity poll) {
-        save(poll);
+    public void add(List<SysOperationLogEntity> logQueue) {
+        saveBatch(logQueue);
     }
 
 }
