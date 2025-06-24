@@ -35,8 +35,6 @@ public class LogAspect {
     private final BlockingQueue<SysOperationLogEntity> logQueue = new LinkedBlockingQueue<>();
     private final SysOperationLogEntity logEntity = new SysOperationLogEntity();
 
-
-    @PostConstruct
     public void init(){
         consume();
     }
@@ -88,7 +86,7 @@ public class LogAspect {
                 try {
                     SysOperationLogEntity poll = logQueue.poll();
                     if(ObjectUtil.isEmpty(poll)){
-                        ThreadUtil.sleep(1000);
+                        ThreadUtil.sleep(5000);
                         continue;
                     }
                     sysOperationLogService.add(poll);
