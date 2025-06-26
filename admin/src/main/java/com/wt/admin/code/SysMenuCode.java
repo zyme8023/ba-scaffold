@@ -2,6 +2,8 @@ package com.wt.admin.code;
 
 import com.aizuda.easy.security.exp.IErrorCode;
 
+import java.text.MessageFormat;
+
 public enum SysMenuCode implements IErrorCode {
     MENU_CODE_1200(1200, "菜单名称不能为空"),
     MENU_CODE_1201(1201, "菜单路径不能为空"),
@@ -27,4 +29,5 @@ public enum SysMenuCode implements IErrorCode {
     public String getMsg() {
         return msg;
     }
+
 }

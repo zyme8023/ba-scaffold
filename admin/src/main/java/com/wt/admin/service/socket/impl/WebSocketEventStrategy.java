@@ -1,11 +1,13 @@
 package com.wt.admin.service.socket.impl;
 
 import cn.hutool.core.util.ObjectUtil;
+import com.wt.admin.code.SysUserCode;
 import com.wt.admin.config.cache.Cache;
 import com.wt.admin.config.socket.WebSocketSessionManager;
 import com.wt.admin.domain.dto.socket.SocketMessageDTO;
 import com.wt.admin.domain.vo.UserVO;
 import com.wt.admin.service.socket.WebSocketEventService;
+import com.wt.admin.util.AssertUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -35,7 +37,8 @@ public class WebSocketEventStrategy implements WebSocketEventService {
         // 解析token
         try {
             UserVO uservo = userCache.get(token);
-            WebSocketSessionManager.add(uservo, session);
+            AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(uservo), SysUserCode.USER_CODE_1011);
+            WebSocketSessionManager.add(token, session);
         }catch (Exception e) {
             log.warn("token 进入重新编排 {}", token);
         }

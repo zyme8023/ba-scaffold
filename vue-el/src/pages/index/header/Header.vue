@@ -7,10 +7,11 @@ import {useDark, useToggle} from '@vueuse/core'
 import screenfull from 'screenfull';
 import {baseStore} from "@/store/baseStore.js";
 import UserInfo from "@/pages/index/header/comp/UserInfo.vue";
-import {nextTick, onMounted} from "vue";
+import {nextTick, onBeforeMount, onMounted} from "vue";
 
 zhCn.name = 'zh'
 const t = inject('$t')
+const bus = inject('bus')
 const bs = baseStore()
 const {menuFoldState, localState, fullscreenState, token} = storeToRefs(bs)
 const router = useRouter();
@@ -48,6 +49,18 @@ const out = () => {
     socket.close()
     location.reload()
 }
+
+const userExpired = (json) =>{
+    if(json.data.token){
+        out()
+        return
+    }
+    if(json.data.expired){
+        bs.expired = true
+        nextTick(() => userInfo.value.expired())
+    }
+}
+
 onMounted(() => {
     if(bs.update){
         nextTick(() => userInfo.value.update())
@@ -55,6 +68,11 @@ onMounted(() => {
     if(bs.expired){
         nextTick(() => userInfo.value.expired())
     }
+    bus.on('user:expired', userExpired)
+})
+
+onBeforeMount(() => {
+    bus.off('user:expired', userExpired)
 })
 
 </script>

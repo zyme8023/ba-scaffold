@@ -23,14 +23,8 @@ import java.io.IOException;
 @Component
 public class RenewalHandler implements ReqFunctionHandler, RepFunctionHandler {
 
-    @Resource
-    Cache<String,UserVO> userCache;
-
-    @Resource
-    IndexProp indexProp;
-
     @Override
-    public String exec(HttpServletRequest request, String json) throws BasicException, IOException {
+    public String exec(HttpServletRequest request, String json) {
         LocalEntity localEntity = LocalUtil.getLocalEntity();
         if(localEntity.getProject()){
             return json;
@@ -38,7 +32,7 @@ public class RenewalHandler implements ReqFunctionHandler, RepFunctionHandler {
         String token = request.getHeader("token");
         JWT jwt = JWT.of(token);
         // 判断token 是否过期
-        long exp = Long.valueOf(jwt.getPayload("exp").toString());
+        long exp = Long.parseLong(jwt.getPayload("exp").toString());
         if(System.currentTimeMillis() > exp){
             throw new BasicException(BasicCode.BASIC_CODE_401);
         }

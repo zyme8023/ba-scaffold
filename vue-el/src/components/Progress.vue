@@ -1,6 +1,6 @@
 <script setup>
 
-import {inject, onMounted, ref} from "vue";
+import {inject, onBeforeMount, onMounted, ref} from "vue";
 
 const bus = inject('bus')
 const list = ref({})
@@ -13,10 +13,16 @@ const onOpen = () => {
     show.value = true
 }
 
+const handler = (json) => {
+    list.value[json.data.id] = json.data
+}
+
 onMounted(() => {
-    bus.on('progress', (json) => {
-        list.value[json.data.id] = json.data
-    })
+    bus.on('progress', handler)
+})
+
+onBeforeMount(() => {
+    bus.off('progress', handler)
 })
 
 </script>

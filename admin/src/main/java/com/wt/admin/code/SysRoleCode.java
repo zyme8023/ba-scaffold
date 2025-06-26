@@ -2,6 +2,8 @@ package com.wt.admin.code;
 
 import com.aizuda.easy.security.exp.IErrorCode;
 
+import java.text.MessageFormat;
+
 public enum SysRoleCode implements IErrorCode {
 
     ROLE_CODE_1100(1100, "没有分配角色"),

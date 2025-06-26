@@ -9,6 +9,7 @@ import com.wt.admin.domain.vo.UserVO;
 import com.wt.admin.util.PageUtil;
 
 import java.util.Map;
+import java.util.function.Consumer;
 
 public interface SysUserService{
 
@@ -26,6 +27,6 @@ public interface SysUserService{
 
     SysUserEntity info(UserVO user);
 
-    SysUserEntity updateInfo(SysUserInfoUpdateDTO data);
+    SysUserEntity updateInfo(SysUserInfoUpdateDTO data, String token);
 
 }

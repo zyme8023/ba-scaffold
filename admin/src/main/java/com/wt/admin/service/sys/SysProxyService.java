@@ -13,7 +13,7 @@ public interface SysProxyService {
     SysUserEntity userEdit(SysUserEntity data);
     SysUserEntity userInitPassword(SysUserPasswordDTO data);
     UserVO login(SysUserLoginDTO data);
-    SysUserEntity userUpdateInfo(SysUserInfoUpdateDTO data);
+    SysUserEntity userUpdateInfo(SysUserInfoUpdateDTO data,String token);
 
 
 

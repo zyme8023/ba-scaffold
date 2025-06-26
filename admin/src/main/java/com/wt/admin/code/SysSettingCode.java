@@ -2,6 +2,8 @@ package com.wt.admin.code;
 
 import com.aizuda.easy.security.exp.IErrorCode;
 
+import java.text.MessageFormat;
+
 public enum SysSettingCode implements IErrorCode {
     SETTING_CODE_1300(1300, "密码长度不能为空或小于6位"),
     SETTING_CODE_1301(1301, "初始化密码不能为空或小于6位"),
@@ -23,6 +25,7 @@ public enum SysSettingCode implements IErrorCode {
         this.msg = msg;
     }
 
+
     @Override
     public Integer getCode() {
         return code;
@@ -32,4 +35,5 @@ public enum SysSettingCode implements IErrorCode {
     public String getMsg() {
         return msg;
     }
+
 }

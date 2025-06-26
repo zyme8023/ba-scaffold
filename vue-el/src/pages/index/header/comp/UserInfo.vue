@@ -20,12 +20,18 @@ onMounted(() => {
 })
 
 const show = () => {
+    if(info.value.show){
+        return
+    }
     info.value.title = t('header.user.info')
     info.value.data.update = false
     infos()
 }
 
 const update = () => {
+    if(info.value.show){
+        return
+    }
     info.value.title = t('header.user.update')
     info.value.close = false
     info.value.data.update = true
@@ -34,6 +40,9 @@ const update = () => {
 }
 
 const expired = () => {
+    if(info.value.show){
+        return
+    }
     info.value.title = t('header.user.expired')
     info.value.close = false
     info.value.data.update = true

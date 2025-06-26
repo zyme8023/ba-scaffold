@@ -2,6 +2,7 @@ package com.wt.admin.config.socket;
 
 
 import cn.hutool.core.util.ObjectUtil;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wt.admin.domain.vo.UserVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.socket.TextMessage;
@@ -16,6 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Slf4j
 public class WebSocketSessionManager {
 
+    private static final ObjectMapper objectMapper = new ObjectMapper();
 
     /**
      * 保存连接 session 的地方
@@ -50,17 +52,17 @@ public class WebSocketSessionManager {
         return SESSION_POOL.get(token);
     }
 
-    public static void sendToUser(Object token,String json) {
+    public static void sendToUser(Object token,Object json) {
         WebSocketSession webSocketSession = get(token);
         sendToUser(webSocketSession, json, token);
     }
 
-    public static void sendToUser(String token,String json) {
+    public static void sendToUser(String token,Object json) {
         WebSocketSession webSocketSession = get(token);
         sendToUser(webSocketSession, json, token);
     }
 
-    public static void sendToTenant(String token,String json) {
+    public static void sendToTenant(String token,Object json) {
         Set<Object> set = SESSION_POOL.keySet();
         Iterator<Object> iterator = set.iterator();
         while (iterator.hasNext()){
@@ -84,7 +86,7 @@ public class WebSocketSessionManager {
         }
     }
 
-    public static void sendToAll(String json) {
+    public static void sendToAll(Object json) {
         Set<Object> set =  SESSION_POOL.keySet();
         Iterator<Object> iterator = set.iterator();
         while (iterator.hasNext()){
@@ -93,7 +95,7 @@ public class WebSocketSessionManager {
         }
     }
 
-    private static void sendToUser(WebSocketSession session, String json, Object token) {
+    private static void sendToUser(WebSocketSession session, Object json, Object token) {
         try {
             sendMessage(session,json);
         }catch (Exception e){
@@ -108,12 +110,13 @@ public class WebSocketSessionManager {
         }
     }
 
-    private static void sendMessage(WebSocketSession webSocketSession, String json) throws IOException {
+    private static void sendMessage(WebSocketSession webSocketSession, Object json) throws IOException {
         if(ObjectUtil.isEmpty(webSocketSession)){
             return;
         }
+        String s = objectMapper.writeValueAsString(json);
         synchronized (webSocketSession) {
-            webSocketSession.sendMessage(new TextMessage(json));
+            webSocketSession.sendMessage(new TextMessage(s));
         }
     }
 

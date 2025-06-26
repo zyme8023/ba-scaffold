@@ -1,6 +1,7 @@
 package com.wt.admin.config.i18n;
 
 import com.aizuda.easy.security.exp.IErrorCode;
+import com.aizuda.easy.security.exp.impl.BasicException;
 import com.wt.admin.config.SpringContextHolder;
 import lombok.experimental.UtilityClass;
 import org.springframework.context.MessageSource;
@@ -20,8 +21,12 @@ public class MessageHelperConfig {
         return getMessage(code, null);
     }
 
-    public String getMessage(IErrorCode code) {
-        return getMessage(code.getCode(),null);
+    public String getMessage(IErrorCode code, Object... args) {
+        return getMessage(code.getCode(),args);
+    }
+
+    public String getMessage(BasicException exception) {
+        return getMessage(exception.getCode(), exception.getArgs());
     }
 
     /**

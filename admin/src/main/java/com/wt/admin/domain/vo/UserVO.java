@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.util.Date;
 
 @Data
 @Builder
@@ -23,6 +24,8 @@ public class UserVO implements Serializable {
     private String nickName;
 
     private String email;
+
+    private Date expiredTime;
 
     private SysRoleVO role;
 

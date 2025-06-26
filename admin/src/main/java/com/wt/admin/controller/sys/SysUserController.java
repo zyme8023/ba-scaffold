@@ -69,7 +69,7 @@ public class SysUserController {
     @LogAno(name = "用户修改自己信息")
     @PostMapping("updateInfo")
     public Rep<SysUserEntity> updateInfo(@RequestBody Req<SysUserInfoUpdateDTO,UserVO> req){
-        return Rep.ok(sysProxyService.userUpdateInfo(req.getData()));
+        return Rep.ok(sysProxyService.userUpdateInfo(req.getData(),req.getToken()));
     }
 
 

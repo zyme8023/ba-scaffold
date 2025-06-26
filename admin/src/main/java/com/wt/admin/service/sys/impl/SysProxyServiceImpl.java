@@ -1,12 +1,11 @@
 package com.wt.admin.service.sys.impl;
 
 import cn.hutool.core.date.DateField;
-import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.aizuda.easy.security.exp.impl.BasicException;
 import com.wt.admin.code.SysSettingCode;
 import com.wt.admin.code.SysUserCode;
-import com.wt.admin.config.CheckException;
 import com.wt.admin.domain.dto.sys.SysUserInfoUpdateDTO;
 import com.wt.admin.domain.dto.sys.SysUserLoginDTO;
 import com.wt.admin.domain.dto.sys.SysUserPasswordDTO;
@@ -66,9 +65,8 @@ public class SysProxyServiceImpl implements SysProxyService {
         SysSettingEntity sysSettingEntity = sysSettingService.find(null);
         UserVO login;
         Integer orDefault = errorCount.getOrDefault(data.getClientIP(), new ErrorMap(sysSettingEntity.getUser().getClosedTime())).getCount();
-        if(orDefault > sysSettingEntity.getUser().getErrorCount()){
-            throw new CheckException(SysUserCode.USER_CODE_1011, sysSettingEntity.getUser().getClosedTime());
-        }
+        AssertUtil.Boolean.isTrue(orDefault >= sysSettingEntity.getUser().getErrorCount(),SysUserCode.USER_CODE_1011,
+                sysSettingEntity.getUser().getErrorCount() ,sysSettingEntity.getUser().getClosedTime());
         try {
             data.setTokenExpired(sysSettingEntity.getUser().getTokenExpired());
             login = sysUserService.login(data);
@@ -76,9 +74,8 @@ public class SysProxyServiceImpl implements SysProxyService {
         }catch (Exception e) {
             Integer compute = errorCount.compute(data.getClientIP(), (k, v) -> v == null ? new ErrorMap(sysSettingEntity.getUser().getClosedTime()) : v.add())
                     .getCount();
-            if(compute > sysSettingEntity.getUser().getErrorCount()){
-                throw new CheckException(SysUserCode.USER_CODE_1011, sysSettingEntity.getUser().getClosedTime());
-            }
+            AssertUtil.Boolean.isTrue(compute >= sysSettingEntity.getUser().getErrorCount(),SysUserCode.USER_CODE_1011,
+                    sysSettingEntity.getUser().getErrorCount() ,sysSettingEntity.getUser().getClosedTime());
             throw e;
         }
         Boolean forcedModification = sysSettingEntity.getUser().getForcedModification();
@@ -87,7 +84,7 @@ public class SysProxyServiceImpl implements SysProxyService {
     }
 
     @Override
-    public SysUserEntity userUpdateInfo(SysUserInfoUpdateDTO data) {
+    public SysUserEntity userUpdateInfo(SysUserInfoUpdateDTO data,String token) {
         SysSettingEntity sysSettingEntity = sysSettingService.find(null);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(sysSettingEntity) ||
                         ObjectUtil.isEmpty(sysSettingEntity.getUser()) ||
@@ -102,7 +99,7 @@ public class SysProxyServiceImpl implements SysProxyService {
             data.setExpiredTime(DateUtil.offset(new Date(), DateField.DAY_OF_MONTH, sysSettingEntity.getUser().getPasswordExpired()));
             sysSettingService.check(data.getPassword(), sysSettingEntity.getUser());
         }
-        return sysUserService.updateInfo(data);
+        return sysUserService.updateInfo(data,token);
     }
 
     @Scheduled(cron = "0 0/1 * * * ?")
@@ -123,7 +120,7 @@ public class SysProxyServiceImpl implements SysProxyService {
 
     @Data
     public static class ErrorMap{
-        private Integer count = 0;
+        private Integer count = 1;
         private Long time;
 
         public ErrorMap(Integer duration) {

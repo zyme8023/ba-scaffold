@@ -13,17 +13,21 @@ import com.aizuda.easy.security.exp.impl.BasicException;
 import com.aizuda.easy.security.properties.SecurityProperties;
 import com.aizuda.easy.security.server.EasySecurityServer;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wt.admin.code.SysSettingCode;
 import com.wt.admin.code.SysUserCode;
 import com.wt.admin.config.CiphertextTypeHandler;
 import com.wt.admin.config.cache.Cache;
 import com.wt.admin.config.prop.IndexProp;
+import com.wt.admin.config.socket.WebSocketSessionManager;
+import com.wt.admin.domain.dto.socket.SocketMessageDTO;
 import com.wt.admin.domain.dto.sys.SysUserInfoUpdateDTO;
 import com.wt.admin.domain.dto.sys.SysUserLoginDTO;
 import com.wt.admin.domain.dto.sys.SysUserPasswordDTO;
 import com.wt.admin.domain.entity.sys.SysMenuEntity;
 import com.wt.admin.domain.entity.sys.SysRoleEntity;
 import com.wt.admin.domain.entity.sys.SysUserEntity;
+import com.wt.admin.domain.vo.SocketVO;
 import com.wt.admin.domain.vo.SysRoleVO;
 import com.wt.admin.domain.vo.SysUserListVO;
 import com.wt.admin.domain.vo.UserVO;
@@ -32,6 +36,8 @@ import com.wt.admin.service.sys.SysRoleService;
 import com.wt.admin.service.sys.SysUserService;
 import com.wt.admin.util.AssertUtil;
 import com.wt.admin.util.PageUtil;
+import lombok.Data;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -40,6 +46,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 @Service
@@ -53,9 +60,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
     SysRoleService sysRoleService;
     Map<String,String> codeMap = new ConcurrentHashMap<>();
     @Resource
-    IndexProp indexProp;
-    @Resource
     Cache<String,UserVO> userCache;
+    private final SocketVO<Object> socketVO = new SocketVO<>();
 
 
     @Override
@@ -78,6 +84,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         UserVO user = UserVO.builder()
                 .id(sysUserEntity.getId())
                 .nickName(sysUserEntity.getNickName())
+                .expiredTime(sysUserEntity.getExpiredTime())
                 .email(sysUserEntity.getEmail())
                 .role(role)
                 .token(token).build();
@@ -138,12 +145,13 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
     }
 
     @Override
-    public SysUserEntity updateInfo(SysUserInfoUpdateDTO data) {
+    public SysUserEntity updateInfo(SysUserInfoUpdateDTO data, String token) {
         AssertUtil.objIsNull(data.getId(), SysUserCode.USER_CODE_1005);
         AssertUtil.Str.isEmpty(data.getNickName(), SysUserCode.USER_CODE_1007);
         AssertUtil.Str.isEmpty(data.getEmail(), SysUserCode.USER_CODE_1008);
         SysUserEntity sysUserEntity = sysUserMapper.selectById(data.getId());
-        if(!StrUtil.isEmpty(data.getPassword())) {
+        boolean update = !StrUtil.isEmpty(data.getPassword());
+        if(update) {
             String s = encryptionPassword(data.getPassword(), sysUserEntity.getAccount());
             AssertUtil.Boolean.isTrue(s.equals(sysUserEntity.getPassword()), SysUserCode.USER_CODE_1010);
             AssertUtil.Str.isEmpty(data.getPassword(), SysUserCode.USER_CODE_1004);
@@ -155,6 +163,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         sysUserEntity.setEmail(data.getEmail());
         sysUserEntity.setNickName(data.getNickName());
         updateById(sysUserEntity);
+        if(update){
+            userCache.get(token).setExpiredTime(data.getExpiredTime());
+        }
         return null;
     }
 
@@ -201,8 +212,36 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
                 .collect(Collectors.toList());
     }
 
+    @Scheduled(cron = "0/3 * * * * ?")
+    public void checkLoginExpired(){
+        userCache.getValues().forEach(i -> {
+            JWT jwt = JWT.of(i.getToken());
+            long exp = Long.parseLong(jwt.getPayload("exp").toString());
+            if(System.currentTimeMillis() > exp){
+            WebSocketSessionManager.sendToUser(i.getToken(),socketVO.build("user:expired",new CheckExpired(true,false)));
+                return;
+            }
+            if(System.currentTimeMillis() >= i.getExpiredTime().getTime()){
+                WebSocketSessionManager.sendToUser(i.getToken(),socketVO.build("user:expired",new CheckExpired(false,true)));
+            }
+        });
+    }
+
     private String encryptionPassword(String password,String account){
         return SecureUtil.md5(password+account);
+    }
+
+    @Data
+    public static class CheckExpired {
+        private boolean token;
+        private boolean expired;
+
+        public CheckExpired(boolean token, boolean expired) {
+            this.token = token;
+            this.expired = expired;
+        }
+
+
     }
 
 }

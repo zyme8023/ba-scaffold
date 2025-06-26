@@ -1,5 +1,6 @@
 package com.wt.admin.config.cache;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -13,6 +14,10 @@ public class Cache<K,V> {
 
     public V get(K key) {
         return map.get(key);
+    }
+
+    public List<V> getValues() {
+        return map.values().stream().toList();
     }
 
 }

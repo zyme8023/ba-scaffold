@@ -3,6 +3,7 @@ package com.wt.admin.config;
 import cn.hutool.core.util.StrUtil;
 import com.aizuda.easy.security.code.BasicCode;
 import com.aizuda.easy.security.domain.Rep;
+import com.aizuda.easy.security.exp.IErrorCode;
 import com.aizuda.easy.security.exp.impl.BasicException;
 import com.wt.admin.config.i18n.MessageHelperConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -22,9 +23,9 @@ import java.util.function.Function;
 public class GlobalExceptionConfig {
 
     Map<Class<?>, Function<Exception,Rep<?>>> expMap = Map.of(
-            NoHandlerFoundException.class,e -> Rep.error(BasicCode.BASIC_CODE_404.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_404.getCode())),
-            IllegalArgumentException.class,e -> Rep.error(BasicCode.BASIC_CODE_99999.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99999.getCode())),
-            MissingServletRequestParameterException.class,e -> Rep.error(BasicCode.BASIC_CODE_99998.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99998.getCode())),
+            NoHandlerFoundException.class,e -> Rep.error(BasicCode.BASIC_CODE_404.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_404)),
+            IllegalArgumentException.class,e -> Rep.error(BasicCode.BASIC_CODE_99999.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99999)),
+            MissingServletRequestParameterException.class,e -> Rep.error(BasicCode.BASIC_CODE_99998.getCode(), MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_99998)),
             HttpRequestMethodNotSupportedException.class,e -> {
                 String msg = e.getMessage();
                 Integer code = BasicCode.BASIC_CODE_99997.getCode();
@@ -34,11 +35,7 @@ public class GlobalExceptionConfig {
             },
             BasicException.class,e -> {
                 BasicException cause = (BasicException) e;
-                return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
-            },
-            CheckException.class,e -> {
-                CheckException cause = (CheckException) e;
-                return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause.getCode()));
+                return Rep.error(cause.getCode(), MessageHelperConfig.getMessage(cause));
             }
     );
 
@@ -48,7 +45,7 @@ public class GlobalExceptionConfig {
     @ExceptionHandler(Exception.class)
     @ResponseBody
     public Rep<?> handleAllExceptions(Exception e, WebRequest request) {
-        String msg = MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_500.getCode());
+        String msg = MessageHelperConfig.getMessage(BasicCode.BASIC_CODE_500);
         e.printStackTrace();
         for (Class next : expMap.keySet()) {
             if (e.getCause() instanceof BasicException) {
