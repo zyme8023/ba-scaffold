@@ -20,6 +20,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
@@ -32,7 +33,7 @@ public class LogAspect {
 
     @Resource
     private SysOperationLogService sysOperationLogService;
-    private final List<SysOperationLogEntity> logQueue = new LinkedList<>();
+    private final List<SysOperationLogEntity> logQueue = new ArrayList<>();
     private final SysOperationLogEntity logEntity = new SysOperationLogEntity();
 
     public void init(){
