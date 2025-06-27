@@ -54,6 +54,7 @@ onMounted(() => {
     <Page
         :data="data"
         :module="module"
+        @on-show="init"
     >
         <template #operate-before>
             <el-button type="primary" @click="onSave">保存</el-button>
@@ -105,6 +106,9 @@ onMounted(() => {
                                 </el-form-item>
                             </el-col>
                         </el-row>
+                    </el-tab-pane>
+                    <el-tab-pane label="应用安全设置">
+
                     </el-tab-pane>
                 </el-form>
             </el-tabs>

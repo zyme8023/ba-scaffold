@@ -23,7 +23,6 @@ onMounted(() => {
 })
 
 const init = () => {
-    data.value.load = true
     if(!opLog.value.startTime || opLog.value.startTime.length < 1){
         let time = dayjs().format("YYYY-MM-DD")
         opLog.value.startTime = [time,time]
@@ -62,6 +61,7 @@ const removeFocus = () => {
         @search-confirm="init"
         @pageSizeChange="(size) => data.pageSizeChange(size,init)"
         @pageCurrentChange="(current) =>data.pageCurrentChange(current,init)"
+        @onShow="init"
     >
         <!-- 定义表格中的列有哪些 -->
         <template #table-column>

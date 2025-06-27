@@ -39,10 +39,10 @@ onMounted(() => {
 })
 
 const init = () => {
-    data.value.load = true
+    // data.value.load = true
     menuService.find({}).then(res => {
         menuTree.value[0].children = res.data
-        data.value.load = false
+        // data.value.load = false
         nextTick(() => treeRef.value?.setCheckedNodes([selectedNode.value], true))
     }).catch(e => {
         // log.info(e)
@@ -121,6 +121,7 @@ const handleCheck = (node, checked, indeterminate) => {
         :module="module"
         @edit-open="editOpen"
         @edit-confirm="editConfirm"
+        @onShow="init"
     >
         <template #table-left>
             <el-tree

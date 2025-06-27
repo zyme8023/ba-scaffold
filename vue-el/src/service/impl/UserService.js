@@ -14,31 +14,13 @@ export default {
         return api.post(this.url.find,data);
     },
     edit(data){
-        const d = Object.assign({},data)
-        delete d.rules
-        const bol = api.post(this.url.edit,d).then(res => {
-            message.success(t("btn.success"))
-            return true
-        }).catch(e => {
-            return false
-        })
-        return bol
+        return api.post(this.url.edit,data)
     },
     del(data){
-        return api.post(this.url.del,data).then(res => {
-            message.success(t("btn.success"))
-            return true
-        }).catch(e => {
-            return false
-        })
+        return api.post(this.url.del,data);
     },
     updatePassword(data){
-        return api.post(this.url.updatePassword,data).then(res => {
-            message.success(t("btn.success"))
-            return true
-        }).catch(e => {
-            return false
-        })
+        return api.post(this.url.updatePassword,data)
     },
     info(){
         return api.post(this.url.info,{})

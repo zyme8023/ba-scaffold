@@ -8,15 +8,18 @@ let ro = useRouter().options.routes[2].children
 let ruleForm = ref(null)
 let router = useRouter()
 const from = ref(new LoginModel())
+const load = ref(false)
 
 const login = () => {
     ruleForm.value.validate(async (valid) => {
         if (valid) {
+            load.value = true
             if(!await LoginService.login(from.value, ro)){
                 load.value = false
                 return
             }
             router.push('/dashboard')
+            load.value = true
         } else {
             return false;
         }
@@ -42,7 +45,7 @@ const login = () => {
                     <el-input v-model="from.password" type="password" show-password/>
                 </el-form-item>
                 <el-form-item>
-                    <el-button class="login-button" @click="login">{{ $t('login.login') }}</el-button>
+                    <el-button class="login-button" @click="login" :loading="load">{{ $t('login.login') }}</el-button>
                 </el-form-item>
             </el-form>
         </el-row>

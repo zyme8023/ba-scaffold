@@ -3,7 +3,7 @@ import {Plus, Search, Delete} from '@element-plus/icons-vue'
 import json from './moduleJson.js'
 import dataJson from './dataJson.js'
 import { Refresh} from '@element-plus/icons-vue'
-import {inject} from "vue";
+import {inject, onActivated, onDeactivated} from "vue";
 import AuthorityBtn from "@/components/AuthorityBtn.vue";
 
 const t = inject('$t')
@@ -36,7 +36,9 @@ const emits = defineEmits([
     'delCancel',// 删除取消事件
     'searchCancel', // 搜索取消
     'searchConfirm', // 搜索确认
-    'refresh' // 刷新事件
+    'refresh', // 刷新事件
+    'onShow',
+    'onHide',
 ])
 const pageSizeChange = (data) => {
     emits('pageSizeChange', data)
@@ -86,6 +88,13 @@ const onRefresh = () => {
     emits('refresh')
 }
 
+onActivated(() => {
+    emits('onShow')
+})
+
+onDeactivated(() => {
+    emits('onHide')
+})
 
 </script>
 <template>

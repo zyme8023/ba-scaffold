@@ -10,6 +10,7 @@ import UserModel from "@/model/UserModel.js"
 import Dialog from "@/components/dialog/Dialog.vue";
 import dialogJson from "@/components/dialog/dialogJson.js";
 import AuthorityBtn from "@/components/AuthorityBtn.vue";
+import {message} from "@/service/index.js";
 
 const t = inject("$t")
 const data = dataJson()
@@ -27,7 +28,6 @@ onMounted(() => {
 })
 
 const init = () => {
-    data.value.load = true
     userService.find(data.value.source()).then(res => {
         let obj = {};
         Object.assign(obj,res)
@@ -48,19 +48,34 @@ const editOpen = (data, index, type) => {
     module.value.dialog.load = false
 }
 
-const editConfirm = async (type) => {
-    await userService.edit(user.value) ? await init() : null
+const editConfirm = (type) => {
+    const d = Object.assign({},user.value)
+    delete d.rules
+    userService.edit(d).then(res => {
+        message.success(t("btn.success"))
+        data.value.load = true
+        init()
+        module.value.dialog.show = false
+    })
 }
 
-const updatePassword =async (row) => {
+const updatePassword = (row) => {
     passwordDialog.value.data = new UserPasswordModel()
     passwordDialog.value.data.id = row.id
-    await userService.updatePassword(passwordDialog.value.data) ?
-        await (passwordDialog.show = false) : null
+    userService.updatePassword(passwordDialog.value.data).then(res => {
+        message.success(t("btn.success"))
+        passwordDialog.show = false
+        data.value.load = true
+        init()
+    })
 }
 
-const del = async (row) => {
-    await userService.del(row) ? await init() : null
+const del = (row) => {
+    userService.del(row).then(res => {
+        message.success(t("btn.success"))
+        data.value.load = true
+        init()
+    })
 }
 
 
@@ -75,6 +90,7 @@ const del = async (row) => {
         @refresh="init"
         @pageSizeChange="(size) => data.pageSizeChange(size,init)"
         @pageCurrentChange="(current) =>data.pageCurrentChange(current,init)"
+        @onShow="init"
     >
         <!-- 定义表格中的列有哪些 -->
         <template #table-column>

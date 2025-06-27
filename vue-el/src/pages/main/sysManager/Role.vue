@@ -6,6 +6,7 @@ import dataJson from "@/components/page/dataJson"
 import {onMounted} from "vue";
 import {log} from "@/util/Log.js";
 import RoleModel from "@/model/RoleModel.js"
+import {message, t} from "@/service/index.js";
 
 
 const data = dataJson()
@@ -22,14 +23,12 @@ onMounted(() => {
 })
 
 const init = () => {
-    data.value.load = true
     roleService.find(data.value.source()).then(res => {
         let obj = {}
         Object.assign(obj,res)
         obj.data = res.data.page
         menus.value = res.data.menus
         data.value.init(obj)
-        module.value.dialog.show = false
     }).catch(e => {
         log.info(e)
     })
@@ -50,16 +49,29 @@ const editOpen = (data, index, type) => {
     module.value.dialog.load = false
 }
 
-const editConfirm = async (type) => {
+const editConfirm = (type) => {
     let trees = treeRef.value.getCheckedNodes(false,true)
-    await roleService.edit(role.value,trees) ? await init() : null
-    setTimeout(() => {
-        trees.forEach(i => treeRef.value.setChecked(i.id, true))
-    },100)
+    if(trees.length <= 0){
+        message.warning(t("role.noMenu"))
+        return
+    }
+    const d = Object.assign({},role.value)
+    delete d.rules
+    d.menuIds = trees.map(item => item.id)
+    roleService.edit(d).then(res => {
+        message.success(t("btn.success"))
+        data.value.load = true
+        init()
+        module.value.dialog.show = false
+    })
 }
 
-const del = async (data) => {
-    await roleService.del(data) ? await init() : null
+const del = (d) => {
+    roleService.del(d).then(res => {
+        message.success(t("btn.success"))
+        data.value.load = true
+        init()
+    })
 }
 
 
@@ -74,6 +86,7 @@ const del = async (data) => {
         @refresh="init"
         @pageSizeChange="(size) => data.pageSizeChange(size,init)"
         @pageCurrentChange="(current) =>data.pageCurrentChange(current,init)"
+        @onShow="init"
     >
         <!-- 定义表格中的列有哪些 -->
         <template #table-column>
