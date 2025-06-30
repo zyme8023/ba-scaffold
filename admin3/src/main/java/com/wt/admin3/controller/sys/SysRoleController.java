@@ -9,6 +9,7 @@ import com.wt.admin3.domain.vo.UserVO;
 
 import com.wt.admin3.service.sys.SysRoleService;
 import com.wt.admin3.util.PageUtil;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,19 +26,19 @@ public class SysRoleController {
 
     @LogAno(name = "角色列表")
     @PostMapping("find")
-    public Rep<SysRoleListVO> find(@RequestBody Req<PageUtil.PageDTO<SysRoleEntity>,UserVO> req){
-        return Rep.ok(sysRoleService.find(req.getData()));
+    public Rep<SysRoleListVO> find(@RequestBody PageUtil.PageDTO<SysRoleEntity> data){
+        return Rep.ok(sysRoleService.find(data));
     }
 
     @LogAno(name = "修改或添加角色")
     @PostMapping("edit")
-    public Rep<SysRoleEntity> edit(@RequestBody Req<SysRoleEntity,UserVO> req){
-        return Rep.ok(sysRoleService.edit(req.getData()));
+    public Rep<SysRoleEntity> edit(@RequestBody SysRoleEntity data){
+        return Rep.ok(sysRoleService.edit(data));
     }
 
     @LogAno(name = "删除角色")
     @PostMapping("del")
-    public Rep<SysRoleEntity> del(@RequestBody Req<SysRoleEntity,UserVO> req){
-        return Rep.ok(sysRoleService.del(req.getData()));
+    public Rep<SysRoleEntity> del(@RequestBody SysRoleEntity data){
+        return Rep.ok(sysRoleService.del(data));
     }
 }

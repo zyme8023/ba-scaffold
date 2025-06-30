@@ -25,7 +25,7 @@ public class FileController {
     private FileService fileService;
 
     @PostMapping("/toLocal")
-    public Rep<String> uploadLocal(@RequestParam("file") MultipartFile file,@RequestParam("path") String path,HttpServletRequest httpServletRequest) throws IOException {
+    public Rep<String> uploadLocal(@RequestParam("file") MultipartFile file, @RequestParam("path") String path, HttpServletRequest httpServletRequest) throws IOException {
         return Rep.ok(fileService.uploadLocal(file,path,httpServletRequest));
     }
     @PostMapping("/uploadStrategy")

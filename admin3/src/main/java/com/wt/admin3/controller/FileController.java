@@ -4,6 +4,7 @@ import com.aizuda.easy.security.domain.Rep;
 import com.aizuda.easy.security.exp.impl.BasicException;
 import com.wt.admin3.service.file.FileService;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

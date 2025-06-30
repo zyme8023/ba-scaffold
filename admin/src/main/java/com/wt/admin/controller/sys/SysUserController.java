@@ -2,7 +2,7 @@ package com.wt.admin.controller.sys;
 
 import cn.hutool.extra.servlet.ServletUtil;
 import com.aizuda.easy.security.domain.Rep;
-import com.aizuda.easy.security.domain.Req;
+import com.aizuda.easy.security.util.LocalUtil;
 import com.wt.admin.config.aspect.annotation.LogAno;
 import com.wt.admin.domain.dto.sys.SysUserInfoUpdateDTO;
 import com.wt.admin.domain.dto.sys.SysUserLoginDTO;
@@ -30,46 +30,48 @@ public class SysUserController {
 
     @LogAno(name = "登录")
     @PostMapping("login")
-    public Rep<UserVO> login(@RequestBody Req<SysUserLoginDTO,UserVO> req, HttpServletRequest request){
-        String clientIP = ServletUtil.getClientIP(request, null);
-        req.getData().setClientIP(clientIP);
-        return Rep.ok(sysProxyService.login(req.getData()));
+    public Rep<UserVO> login(@RequestBody SysUserLoginDTO data, HttpServletRequest request){
+        String clientIP = ServletUtil.getClientIP(request);
+        data.setClientIP(clientIP);
+        return Rep.ok(sysProxyService.login(data));
     }
 
     @LogAno(name = "用户列表")
     @PostMapping("find")
-    public Rep<SysUserListVO> find(@RequestBody Req<PageUtil.PageDTO<SysUserEntity>,UserVO> req){
-        return Rep.ok(sysProxyService.getSysUserService().find(req.getData()));
+    public Rep<SysUserListVO> find(@RequestBody PageUtil.PageDTO<SysUserEntity> data){
+        return Rep.ok(sysProxyService.getSysUserService().find(data));
     }
 
     @LogAno(name = "修改或添加用户")
     @PostMapping("edit")
-    public Rep<SysUserEntity> edit(@RequestBody Req<SysUserEntity,UserVO> req){
-        return Rep.ok(sysProxyService.userEdit(req.getData()));
+    public Rep<SysUserEntity> edit(@RequestBody SysUserEntity data){
+        return Rep.ok(sysProxyService.userEdit(data));
     }
 
     @LogAno(name = "删除用户")
     @PostMapping("del")
-    public Rep<SysUserEntity> del(@RequestBody Req<SysUserEntity,UserVO> req){
-        return Rep.ok(sysProxyService.getSysUserService().del(req.getData()));
+    public Rep<SysUserEntity> del(@RequestBody SysUserEntity data){
+        return Rep.ok(sysProxyService.getSysUserService().del(data));
     }
 
     @LogAno(name = "初始化密码")
     @PostMapping("updatePassword")
-    public Rep<SysUserEntity> updatePassword(@RequestBody Req<SysUserPasswordDTO,UserVO> req){
-        return Rep.ok(sysProxyService.userInitPassword(req.getData()));
+    public Rep<SysUserEntity> updatePassword(@RequestBody SysUserPasswordDTO data){
+        return Rep.ok(sysProxyService.userInitPassword(data));
     }
 
     @LogAno(name = "用户信息查询")
     @PostMapping("info")
-    public Rep<SysUserEntity> info(@RequestBody Req<SysUserPasswordDTO,UserVO> req){
-        return Rep.ok(sysProxyService.getSysUserService().info(req.getUser()));
+    public Rep<SysUserEntity> info(){
+        UserVO user = LocalUtil.getUser();
+        return Rep.ok(sysProxyService.getSysUserService().info(user));
     }
 
     @LogAno(name = "用户修改自己信息")
     @PostMapping("updateInfo")
-    public Rep<SysUserEntity> updateInfo(@RequestBody Req<SysUserInfoUpdateDTO,UserVO> req){
-        return Rep.ok(sysProxyService.userUpdateInfo(req.getData(),req.getToken()));
+    public Rep<SysUserEntity> updateInfo(@RequestBody SysUserInfoUpdateDTO data){
+        UserVO user = LocalUtil.getUser();
+        return Rep.ok(sysProxyService.userUpdateInfo(data,user.getToken()));
     }
 
 

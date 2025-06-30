@@ -4,7 +4,7 @@ import cn.hutool.core.thread.ThreadUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.json.JSONUtil;
 import com.aizuda.easy.security.domain.Rep;
-import com.aizuda.easy.security.domain.Req;
+import com.aizuda.easy.security.util.LocalUtil;
 import com.wt.admin.config.aspect.annotation.LogAno;
 import com.wt.admin.domain.entity.sys.SysOperationLogEntity;
 import com.wt.admin.domain.vo.UserVO;
@@ -18,14 +18,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
 import java.util.Date;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
+
 
 @Aspect
 @Component
@@ -34,7 +32,7 @@ public class LogAspect {
 
     @Resource
     private SysOperationLogService sysOperationLogService;
-    private final List<SysOperationLogEntity> logQueue = new LinkedList<>();
+    private final List<SysOperationLogEntity> logQueue = new ArrayList<>();
     private final SysOperationLogEntity logEntity = new SysOperationLogEntity();
 
     public void init(){
@@ -47,7 +45,7 @@ public class LogAspect {
      * @return
      * @throws Throwable
      */
-    @Around("execution(* com.wt.admin.controller..*(..))")
+    @Around("execution(* com.wt.admin3.controller..*(..))")
     public Object Around(ProceedingJoinPoint point) throws Throwable {
         // 获取request
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest();
@@ -68,14 +66,14 @@ public class LogAspect {
     }
 
     private void produce(long startTime,String name,String method,String url,Object[] args,Object result) {
-        Req<Object, UserVO> objectUserVOReq = analysisArgs(args);
+        Object obj = analysisArgs(args);
         SysOperationLogEntity clone = logEntity.clone();
-        clone.setUserId(ObjectUtil.isEmpty(objectUserVOReq.getUser())?
-                null: objectUserVOReq.getUser().getId());
+        UserVO user = LocalUtil.getUser();
+        clone.setUserId(ObjectUtil.isEmpty(user)? null: user.getId());
         clone.setLogName(name);
         clone.setLogMethod(method);
         clone.setLogPath(url);
-        clone.setLogParam(objectUserVOReq.getData());
+        clone.setLogParam(obj);
         clone.setLogResultCode(JSONUtil.toBean(JSONUtil.toJsonStr(result), Rep.class).getCode());
         clone.setCreateTime(new Date());
         long endTime = System.currentTimeMillis();
@@ -108,16 +106,11 @@ public class LogAspect {
      * 解析参数
      * @param args
      */
-    private Req<Object,UserVO> analysisArgs(Object[] args){
-        Req<Object,UserVO> req = null;
-        for (int i = 0; i < args.length; i++) {
-            if(! (args[0] instanceof Req<?,?>)){
-                continue;
-            }
-            req = (Req<Object, UserVO>) args[0];
-            return req;
+    private Object analysisArgs(Object[] args){
+        if(args == null || args.length < 1){
+            return null;
         }
-        return req;
+        return args[0];
     }
 
 }

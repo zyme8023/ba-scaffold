@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.json.JSONUtil;
 import com.aizuda.easy.security.domain.Rep;
 import com.aizuda.easy.security.domain.Req;
+import com.aizuda.easy.security.util.LocalUtil;
 import com.wt.admin3.config.aspect.annotation.LogAno;
 import com.wt.admin3.domain.entity.sys.SysOperationLogEntity;
 import com.wt.admin3.domain.vo.UserVO;
@@ -67,14 +68,14 @@ public class LogAspect {
     }
 
     private void produce(long startTime,String name,String method,String url,Object[] args,Object result) {
-        Req<Object, UserVO> objectUserVOReq = analysisArgs(args);
+        Object obj = analysisArgs(args);
         SysOperationLogEntity clone = logEntity.clone();
-        clone.setUserId(ObjectUtil.isEmpty(objectUserVOReq.getUser())?
-                null: objectUserVOReq.getUser().getId());
+        UserVO user = LocalUtil.getUser();
+        clone.setUserId(ObjectUtil.isEmpty(user)? null: user.getId());
         clone.setLogName(name);
         clone.setLogMethod(method);
         clone.setLogPath(url);
-        clone.setLogParam(objectUserVOReq.getData());
+        clone.setLogParam(obj);
         clone.setLogResultCode(JSONUtil.toBean(JSONUtil.toJsonStr(result), Rep.class).getCode());
         clone.setCreateTime(new Date());
         long endTime = System.currentTimeMillis();
@@ -107,16 +108,11 @@ public class LogAspect {
      * 解析参数
      * @param args
      */
-    private Req<Object,UserVO> analysisArgs(Object[] args){
-        Req<Object,UserVO> req = null;
-        for (int i = 0; i < args.length; i++) {
-            if(! (args[0] instanceof Req<?,?>)){
-                continue;
-            }
-            req = (Req<Object, UserVO>) args[0];
-            return req;
+    private Object analysisArgs(Object[] args){
+        if(args == null || args.length < 1){
+            return null;
         }
-        return req;
+        return args[0];
     }
 
 }

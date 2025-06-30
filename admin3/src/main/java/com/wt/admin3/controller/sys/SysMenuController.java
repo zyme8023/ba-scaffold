@@ -7,6 +7,8 @@ import com.wt.admin3.config.aspect.annotation.LogAno;
 import com.wt.admin3.domain.entity.sys.SysMenuEntity;
 import com.wt.admin3.domain.vo.UserVO;
 import com.wt.admin3.service.sys.SysMenuService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,20 +26,20 @@ public class SysMenuController {
 
     @LogAno(name = "菜单列表")
     @PostMapping("find")
-    public Rep<List<SysMenuEntity>> find(@RequestBody Req<SysMenuEntity, UserVO> req){
-        return Rep.ok(sysMenuService.find(req.getData()));
+    public Rep<List<SysMenuEntity>> find(@RequestBody SysMenuEntity data){
+        return Rep.ok(sysMenuService.find(data));
     }
 
     @LogAno(name = "修改或添加菜单")
     @PostMapping("edit")
-    public Rep<SysMenuEntity> edit(@RequestBody Req<SysMenuEntity,UserVO> req){
-        return Rep.ok(sysMenuService.edit(req.getData()));
+    public Rep<SysMenuEntity> edit(@RequestBody SysMenuEntity data){
+        return Rep.ok(sysMenuService.edit(data));
     }
 
     @LogAno(name = "删除菜单")
     @PostMapping("del")
-    public Rep<SysMenuEntity> del(@RequestBody Req<SysMenuEntity,UserVO> req){
-        return Rep.ok(sysMenuService.del(req.getData()));
+    public Rep<SysMenuEntity> del(@RequestBody SysMenuEntity data){
+        return Rep.ok(sysMenuService.del(data));
     }
 
 }

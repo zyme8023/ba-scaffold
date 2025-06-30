@@ -2,12 +2,8 @@ package com.wt.admin.controller.sys;
 
 
 import com.aizuda.easy.security.domain.Rep;
-import com.aizuda.easy.security.domain.Req;
 import com.wt.admin.config.aspect.annotation.LogAno;
-import com.wt.admin.domain.entity.sys.SysMenuEntity;
 import com.wt.admin.domain.entity.sys.SysSettingEntity;
-import com.wt.admin.domain.vo.UserVO;
-import com.wt.admin.service.sys.SysMenuService;
 import com.wt.admin.service.sys.SysSettingService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 @RestController
 @RequestMapping("setting")
@@ -26,14 +21,14 @@ public class SysSettingController {
 
     @LogAno(name = "查询设置")
     @PostMapping("find")
-    public Rep<SysSettingEntity> find(@RequestBody Req<SysSettingEntity, UserVO> req){
-        return Rep.ok(sysSettingService.find(req.getData()));
+    public Rep<SysSettingEntity> find(){
+        return Rep.ok(sysSettingService.find(null));
     }
 
     @LogAno(name = "更新设置")
     @PostMapping("update")
-    public Rep<SysSettingEntity> update(@RequestBody Req<SysSettingEntity,UserVO> req){
-        sysSettingService.edit(req.getData());
+    public Rep<SysSettingEntity> update(@RequestBody SysSettingEntity data){
+        sysSettingService.edit(data);
         return Rep.ok();
     }
 

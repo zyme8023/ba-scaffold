@@ -40,9 +40,6 @@ service.interceptors.request.use(function (config) {
         config.headers["Content-Type"] = "multipart/form-data";
         return config;
     }
-    config.data = {
-        data: config.data
-    }
     return config;
 }, function (error) {
     // 对请求错误做些什么

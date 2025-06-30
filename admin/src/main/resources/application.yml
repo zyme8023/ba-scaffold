@@ -64,7 +64,7 @@ easy:
   security:
     authorize-enable: true
     auth-enable: true
-    request-data-enable: true
+    request-data-enable: false
     project-url:
       - /user/login
       - /webSocket

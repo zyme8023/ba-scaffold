@@ -55,7 +55,6 @@ logging:
 mybatis-plus:
   # 设置实体路径位置
   type-aliases-package: com.wt.admin3.domain.entity
-  mapper-locations: classpath*:/com/wt/admin3/mapper/**/xml/*Mapper.xml
   global-config:
     banner: false
 
@@ -63,14 +62,16 @@ easy:
   security:
     authorize-enable: true
     auth-enable: true
-    request-data-enable: true
+    request-data-enable: false
     project-url:
       - /user/login
       - /webSocket
     secret-key: scaffold20240524
     special-url:
       - /admin/**
+      - /mcp/messages
     decrypt-url:
+    stream-url: /sse
 
 setting:
   # 文件下载地址

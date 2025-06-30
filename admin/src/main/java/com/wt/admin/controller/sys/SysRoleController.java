@@ -1,12 +1,9 @@
 package com.wt.admin.controller.sys;
 
 import com.aizuda.easy.security.domain.Rep;
-import com.aizuda.easy.security.domain.Req;
 import com.wt.admin.config.aspect.annotation.LogAno;
 import com.wt.admin.domain.entity.sys.SysRoleEntity;
 import com.wt.admin.domain.vo.SysRoleListVO;
-import com.wt.admin.domain.vo.UserVO;
-
 import com.wt.admin.service.sys.SysRoleService;
 import com.wt.admin.util.PageUtil;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,19 +22,19 @@ public class SysRoleController {
 
     @LogAno(name = "角色列表")
     @PostMapping("find")
-    public Rep<SysRoleListVO> find(@RequestBody Req<PageUtil.PageDTO<SysRoleEntity>,UserVO> req){
-        return Rep.ok(sysRoleService.find(req.getData()));
+    public Rep<SysRoleListVO> find(@RequestBody PageUtil.PageDTO<SysRoleEntity> data){
+        return Rep.ok(sysRoleService.find(data));
     }
 
     @LogAno(name = "修改或添加角色")
     @PostMapping("edit")
-    public Rep<SysRoleEntity> edit(@RequestBody Req<SysRoleEntity,UserVO> req){
-        return Rep.ok(sysRoleService.edit(req.getData()));
+    public Rep<SysRoleEntity> edit(@RequestBody SysRoleEntity data){
+        return Rep.ok(sysRoleService.edit(data));
     }
 
     @LogAno(name = "删除角色")
     @PostMapping("del")
-    public Rep<SysRoleEntity> del(@RequestBody Req<SysRoleEntity,UserVO> req){
-        return Rep.ok(sysRoleService.del(req.getData()));
+    public Rep<SysRoleEntity> del(@RequestBody SysRoleEntity data){
+        return Rep.ok(sysRoleService.del(data));
     }
 }

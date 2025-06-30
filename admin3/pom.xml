@@ -180,7 +180,7 @@
                             <goal>repackage</goal>
                         </goals>
                         <configuration>
-                            <mainClass>com.wt.admin3.Admin3Application</mainClass>
+                            <mainClass>com.wt.admin3.Admin3_1Application</mainClass>
                         </configuration>
                     </execution>
                 </executions>
@@ -188,12 +188,6 @@
         </plugins>
 
         <resources>
-            <resource>
-                <directory>src/main/java</directory>
-                <includes>
-                    <include>**</include>
-                </includes>
-            </resource>
             <resource>
                 <directory>src/main/resources</directory>
                 <includes>
