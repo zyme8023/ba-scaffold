@@ -45,7 +45,7 @@ public class LogAspect {
      * @return
      * @throws Throwable
      */
-    @Around("execution(* com.wt.admin3.controller..*(..))")
+    @Around("execution(* com.wt.admin.controller..*(..))")
     public Object Around(ProceedingJoinPoint point) throws Throwable {
         // 获取request
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest();
