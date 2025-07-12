@@ -19,7 +19,7 @@
 
     <properties>
         <java.version>17</java.version>
-        <easy-security.version>3.1.0</easy-security.version>
+        <easy-security.version>3.1.1</easy-security.version>
         <mybatis-plus.version>3.5.10.1</mybatis-plus.version>
         <mysql.version>8.0.30</mysql.version>
         <transmittable-thread-local.version>2.14.3</transmittable-thread-local.version>

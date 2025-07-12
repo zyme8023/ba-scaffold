@@ -1,5 +1,6 @@
 package com.wt.admin3.config.security;
 
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.jwt.JWT;
 import com.aizuda.easy.security.code.BasicCode;
 import com.aizuda.easy.security.domain.LocalEntity;
@@ -19,6 +20,9 @@ public class RenewalHandler implements ReqFunctionHandler, RepFunctionHandler {
     @Override
     public String exec(HttpServletRequest request, String json) {
         String token = request.getHeader("token");
+        if(StrUtil.isBlank(token)){
+            return json;
+        }
         JWT jwt = JWT.of(token);
         // 判断token 是否过期
         long exp = Long.parseLong(jwt.getPayload("exp").toString());

@@ -37,6 +37,10 @@ INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag)
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (23,0,'框架权限','/framework',1001,1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (24,23,'个人信息修改','/user/updateInfo',1002,1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (25,23,'用户信息','/user/info',1003,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (26,23,'文件上传(本地)','/file/toLocal',1004,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (27,23,'文件上传(策略)','/file/uploadStrategy',1004,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (28,23,'文件上传(本地批量)','/file/uploadLocalBatch',1005,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (29,23,'文件上传(策略批量)','/file/uploadStrategyBatch',1005,1);
 
 -- sys_operation_log: table
 create table if not exists `sys_operation_log` (
@@ -64,7 +68,7 @@ create table if not exists `sys_role` (
                                           PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色';
 
-INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18,19,20,21,22,23,24,25]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
+INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[19, 1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18, 20, 22, 21, 23, 24, 25, 27, 26, 29, 28]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
 
 -- sys_user: table
 create table if not exists `sys_user` (

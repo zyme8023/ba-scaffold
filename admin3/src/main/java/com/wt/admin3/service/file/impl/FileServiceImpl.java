@@ -4,6 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.aizuda.easy.security.code.BasicCode;
 import com.aizuda.easy.security.exp.impl.BasicException;
 import com.aizuda.easy.security.server.EasySecurityServer;
+import com.aizuda.easy.security.util.LocalUtil;
 import com.wt.admin3.config.prop.IndexProp;
 import com.wt.admin3.domain.vo.UserVO;
 import com.wt.admin3.service.file.FileService;
@@ -30,8 +31,6 @@ public class FileServiceImpl implements FileService {
     private IndexProp indexProp;
     @Resource
     private UploadFileStrategy uploadFileStrategy;
-    @Resource
-    private EasySecurityServer easySecurityServer;
 
     @Override
     public String uploadLocal(MultipartFile file,String path, HttpServletRequest httpServletRequest) throws IOException {
@@ -48,13 +47,9 @@ public class FileServiceImpl implements FileService {
     @Override
     public String uploadStrategy(MultipartFile file, String path, HttpServletRequest httpServletRequest) throws IOException, BasicException {
         AssertUtil.objIsNull(file, BasicCode.BASIC_CODE_99999);
-        String token = httpServletRequest.getHeader("token");
         String s = uploadLocal(file, path, httpServletRequest);
         Map<String, String[]> parameterMap = httpServletRequest.getParameterMap();
-        UserVO userVO = null;
-        if(StrUtil.isNotEmpty(token)) {
-            userVO = (UserVO) easySecurityServer.getAuthUser(token);
-        }
+        UserVO userVO = LocalUtil.getUser();
         uploadFileStrategy.exec(s,file, parameterMap, userVO);
         return s;
     }
@@ -76,16 +71,12 @@ public class FileServiceImpl implements FileService {
     @Override
     public List<String> uploadStrategyBatch(MultipartFile[] file, String path, HttpServletRequest httpServletRequest) {
         AssertUtil.List.isEmpty(file, BasicCode.BASIC_CODE_99999);
-        String token = httpServletRequest.getHeader("token");
         List<String> list = new ArrayList<>(file.length);
         for (MultipartFile multipartFile : file) {
             list.add(uploadLocal(multipartFile, path, httpServletRequest));
         }
         Map<String, String[]> parameterMap = httpServletRequest.getParameterMap();
-        UserVO userVO = null;
-        if(StrUtil.isNotEmpty(token)) {
-            userVO = (UserVO) easySecurityServer.getAuthUser(token);
-        }
+        UserVO userVO = LocalUtil.getUser();
         uploadFileStrategy.batchExec(list,file, parameterMap, userVO);
         return list;
     }
