@@ -19,7 +19,7 @@ springboot项目 转MCP命令，需要执行2便
 ```shell
 mvn org.openrewrite.maven:rewrite-maven-plugin:6.4.0:run -Drewrite.activeRecipes=RewriteWebToMCP -Drewrite.recipeArtifactCoordinates=com.pig4cloud.plugin:rest2mcp:1.0.0 -Drewrite.exportDatatables=true
 ```
-#### 遗留问题
+#### MCP遗留问题
 1. 用户认证（为解决，sse直接绕过了认证授权...，理论sse连接的时候需要认证）
 2. 提示词，需要对输出内容进行格式化（表格数据，表单数据）
 
