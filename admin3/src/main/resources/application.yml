@@ -62,16 +62,14 @@ easy:
   security:
     authorize-enable: true
     auth-enable: true
-    request-data-enable: false
-    project-url:
-      - /user/login
-      - /webSocket
     secret-key: scaffold20240524
     special-url:
+      - /webSocket
+      - /user/login
       - /admin/**
       - /mcp/messages
+      - /sse
     decrypt-url:
-    stream-url: /sse
 
 setting:
   # 文件下载地址

@@ -64,13 +64,11 @@ easy:
   security:
     authorize-enable: true
     auth-enable: true
-    request-data-enable: false
-    project-url:
-      - /user/login
-      - /webSocket
     secret-key: scaffold20240524
     special-url:
+      - /user/login
       - /admin/**
+      - /webSocket
     decrypt-url:
 
 setting:

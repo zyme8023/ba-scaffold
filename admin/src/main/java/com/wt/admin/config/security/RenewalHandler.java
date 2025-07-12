@@ -25,10 +25,6 @@ public class RenewalHandler implements ReqFunctionHandler, RepFunctionHandler {
 
     @Override
     public String exec(HttpServletRequest request, String json) {
-        LocalEntity localEntity = LocalUtil.getLocalEntity();
-        if(localEntity.getProject()){
-            return json;
-        }
         String token = request.getHeader("token");
         JWT jwt = JWT.of(token);
         // 判断token 是否过期

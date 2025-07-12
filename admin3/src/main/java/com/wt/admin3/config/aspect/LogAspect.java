@@ -70,7 +70,7 @@ public class LogAspect {
     private void produce(long startTime,String name,String method,String url,Object[] args,Object result) {
         Object obj = analysisArgs(args);
         SysOperationLogEntity clone = logEntity.clone();
-        UserVO user = LocalUtil.getUser();
+        UserVO user = LocalUtil.getUserOrNull();
         clone.setUserId(ObjectUtil.isEmpty(user)? null: user.getId());
         clone.setLogName(name);
         clone.setLogMethod(method);
