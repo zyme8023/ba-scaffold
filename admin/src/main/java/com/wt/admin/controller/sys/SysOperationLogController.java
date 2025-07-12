@@ -20,7 +20,7 @@ public class SysOperationLogController {
     private SysOperationLogService sysOperationLogService;
 
     @PostMapping("find")
-    public Rep<PageUtil.PageVO<SysOperationLogEntity>> find(@RequestBody PageUtil.PageDTO<SysLogFindDTO> data){
+    public Rep<PageUtil.PageVO<SysOperationLogEntity>> findOperationLogs(@RequestBody PageUtil.PageDTO<SysLogFindDTO> data){
         return Rep.ok(sysOperationLogService.find(data));
     }
 

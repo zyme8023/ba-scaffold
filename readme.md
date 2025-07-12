@@ -26,8 +26,10 @@ mvn org.openrewrite.maven:rewrite-maven-plugin:6.4.0:run -Drewrite.activeRecipes
 2. 提示词，需要对输出内容进行格式化（表格数据，表单数据）
 
 ## 微服务项目开发
-微服务开发架构，用户获取最好是从 bff，拿到后传递到 service，这样用户获取的user信息，是经过bff过滤的，bff 也可以不需要 Req，
+微服务开发架构，用户获取最好是从 bff，拿到后传递到 service DTO，这样用户获取的user信息，是经过bff过滤的，bff 也可以不需要 Req，
 直接从 `UserVO user = LocalUtil.<UserVO>getUser();` 获取。
+
+网关建议做接口限流，黑白名单等，在bff做的主要原因是 bff能分应用取得对应应用的用户信息和权限。
 
 ```text
 --| application

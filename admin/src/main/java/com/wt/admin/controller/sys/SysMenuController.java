@@ -22,19 +22,19 @@ public class SysMenuController {
 
     @LogAno(name = "菜单列表")
     @PostMapping("find")
-    public Rep<List<SysMenuEntity>> find(@RequestBody SysMenuEntity data){
+    public Rep<List<SysMenuEntity>> findMenus(@RequestBody SysMenuEntity data){
         return Rep.ok(sysMenuService.find(data));
     }
 
     @LogAno(name = "修改或添加菜单")
     @PostMapping("edit")
-    public Rep<SysMenuEntity> edit(@RequestBody SysMenuEntity data){
+    public Rep<SysMenuEntity> editMenu(@RequestBody SysMenuEntity data){
         return Rep.ok(sysMenuService.edit(data));
     }
 
     @LogAno(name = "删除菜单")
     @PostMapping("del")
-    public Rep<SysMenuEntity> del(@RequestBody SysMenuEntity data){
+    public Rep<SysMenuEntity> delMenu(@RequestBody SysMenuEntity data){
         return Rep.ok(sysMenuService.del(data));
     }
 

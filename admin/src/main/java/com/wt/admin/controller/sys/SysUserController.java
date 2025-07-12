@@ -30,7 +30,7 @@ public class SysUserController {
 
     @LogAno(name = "登录")
     @PostMapping("login")
-    public Rep<UserVO> login(@RequestBody SysUserLoginDTO data, HttpServletRequest request){
+    public Rep<UserVO> userLogin(@RequestBody SysUserLoginDTO data, HttpServletRequest request){
         String clientIP = ServletUtil.getClientIP(request);
         data.setClientIP(clientIP);
         return Rep.ok(sysProxyService.login(data));
@@ -38,38 +38,38 @@ public class SysUserController {
 
     @LogAno(name = "用户列表")
     @PostMapping("find")
-    public Rep<SysUserListVO> find(@RequestBody PageUtil.PageDTO<SysUserEntity> data){
+    public Rep<SysUserListVO> findUsers(@RequestBody PageUtil.PageDTO<SysUserEntity> data){
         return Rep.ok(sysProxyService.getSysUserService().find(data));
     }
 
     @LogAno(name = "修改或添加用户")
     @PostMapping("edit")
-    public Rep<SysUserEntity> edit(@RequestBody SysUserEntity data){
+    public Rep<SysUserEntity> editUser(@RequestBody SysUserEntity data){
         return Rep.ok(sysProxyService.userEdit(data));
     }
 
     @LogAno(name = "删除用户")
     @PostMapping("del")
-    public Rep<SysUserEntity> del(@RequestBody SysUserEntity data){
+    public Rep<SysUserEntity> delUser(@RequestBody SysUserEntity data){
         return Rep.ok(sysProxyService.getSysUserService().del(data));
     }
 
     @LogAno(name = "初始化密码")
     @PostMapping("updatePassword")
-    public Rep<SysUserEntity> updatePassword(@RequestBody SysUserPasswordDTO data){
+    public Rep<SysUserEntity> updateUserPassword(@RequestBody SysUserPasswordDTO data){
         return Rep.ok(sysProxyService.userInitPassword(data));
     }
 
     @LogAno(name = "用户信息查询")
     @PostMapping("info")
-    public Rep<SysUserEntity> info(){
+    public Rep<SysUserEntity> userInfo(){
         UserVO user = LocalUtil.getUser();
         return Rep.ok(sysProxyService.getSysUserService().info(user));
     }
 
     @LogAno(name = "用户修改自己信息")
     @PostMapping("updateInfo")
-    public Rep<SysUserEntity> updateInfo(@RequestBody SysUserInfoUpdateDTO data){
+    public Rep<SysUserEntity> updateUserInfo(@RequestBody SysUserInfoUpdateDTO data){
         UserVO user = LocalUtil.getUser();
         return Rep.ok(sysProxyService.userUpdateInfo(data,user.getToken()));
     }

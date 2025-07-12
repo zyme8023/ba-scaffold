@@ -21,13 +21,13 @@ public class SysSettingController {
 
     @LogAno(name = "查询设置")
     @PostMapping("find")
-    public Rep<SysSettingEntity> find(){
+    public Rep<SysSettingEntity> findSetting(){
         return Rep.ok(sysSettingService.find(null));
     }
 
     @LogAno(name = "更新设置")
     @PostMapping("update")
-    public Rep<SysSettingEntity> update(@RequestBody SysSettingEntity data){
+    public Rep<SysSettingEntity> updateSetting(@RequestBody SysSettingEntity data){
         sysSettingService.edit(data);
         return Rep.ok();
     }
