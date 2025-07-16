@@ -20,7 +20,7 @@ public class RenewalHandler implements ReqFunctionHandler, RepFunctionHandler {
     @Override
     public String exec(HttpServletRequest request, String json) {
         String token = request.getHeader("token");
-        if(StrUtil.isBlank(token)){
+        if(StrUtil.isBlank(token) || LocalUtil.getLocalEntity().getSpecial()){
             return json;
         }
         JWT jwt = JWT.of(token);

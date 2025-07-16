@@ -33,6 +33,7 @@ spring:
 
   servlet:
     multipart:
+      enabled: true
       max-file-size: 10GB
       max-request-size: 10GB
 
@@ -69,12 +70,13 @@ easy:
       - /admin/**
       - /mcp/messages
       - /sse
+      - /file/**
     decrypt-url:
 
 setting:
   # 文件下载地址
   files:
-    save-path: /server/file/
+    save-path: D:\\download\\
     source: /file/**
     # 网络读取位置
     full-path: http://127.0.0.1:${server.port}/file/

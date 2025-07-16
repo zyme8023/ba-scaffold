@@ -3,17 +3,17 @@ import {t, api, message, bs} from "@/service/index.js"
 
 export default {
     url: {
-        toLocal: "/file/toLocal",
-        uploadStrategy: "/file/uploadStrategy",
+        toLocal: "/BigFile/toLocal",
+        uploadStrategy: "/BigFile/uploadStrategy",
 
-        uploadLocalBatch: "/file/uploadLocalBatch",
-        uploadStrategyBatch: "/file/uploadStrategyBatch"
+        uploadLocalBatch: "/BigFile/uploadLocalBatch",
+        uploadStrategyBatch: "/BigFile/uploadStrategyBatch"
     },
-    // data = {file: , ...}
+    // data = {BigFile: , ...}
     toLocal(data) {
         return api.upload(this.url.toLocal, data)
     },
-    // data = {file: , ...}
+    // data = {BigFile: , ...}
     uploadStrategy(data) {
         return api.upload(this.url.uploadStrategy, data)
     },
