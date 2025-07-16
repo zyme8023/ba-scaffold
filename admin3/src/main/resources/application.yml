@@ -70,7 +70,6 @@ easy:
       - /admin/**
       - /mcp/messages
       - /sse
-      - /file/**
     decrypt-url:
 
 setting:
