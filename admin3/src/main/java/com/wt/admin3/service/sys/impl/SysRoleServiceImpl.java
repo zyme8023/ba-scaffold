@@ -2,12 +2,14 @@ package com.wt.admin3.service.sys.impl;
 
 
 import com.aizuda.easy.security.code.BasicCode;
+import com.aizuda.easy.security.util.LocalUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wt.admin3.code.SysRoleCode;
 import com.wt.admin3.domain.entity.sys.SysMenuEntity;
 import com.wt.admin3.domain.entity.sys.SysRoleEntity;
 import com.wt.admin3.domain.vo.SysRoleListVO;
 import com.wt.admin3.domain.vo.SysRoleVO;
+import com.wt.admin3.domain.vo.UserVO;
 import com.wt.admin3.mapper.sys.SysRoleMapper;
 import com.wt.admin3.service.sys.SysMenuService;
 import com.wt.admin3.service.sys.SysRoleService;
@@ -44,7 +46,9 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRoleEntity
         AssertUtil.objIsNull(data.getData(), BasicCode.BASIC_CODE_99998);
         SysRoleListVO sysRoleListVO = new SysRoleListVO();
         // 查询角色列表
-        PageUtil.PageVO<SysRoleEntity> pag = PageUtil.findPage(data, (page) -> sysRoleMapper.find(page, data.getData()));
+        UserVO userVO = LocalUtil.getUser();
+        PageUtil.PageVO<SysRoleEntity> pag = PageUtil
+                .findPage(data, (page) -> sysRoleMapper.find(page, userVO.getId()));
         sysRoleListVO.setPage(pag);
         // 查询权限转tree
         List<SysMenuEntity> sysMenuEntities = sysMenuService.find(new SysMenuEntity());

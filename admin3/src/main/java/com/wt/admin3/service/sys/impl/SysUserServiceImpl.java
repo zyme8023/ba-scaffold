@@ -73,8 +73,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         data.setPassword(encryptionPassword(data.getPassword(), data.getAccount()));
         data.setAccount(CiphertextTypeHandler.encrypt(data.getAccount()));
         SysUserEntity sysUserEntity = sysUserMapper.findByAccountAndPassword(data);
-        AssertUtil.Boolean.isFalse(sysUserEntity.getEnableTag(), SysUserCode.USER_CODE_1012);
         AssertUtil.objIsNull(sysUserEntity, SysUserCode.USER_CODE_1003);
+        AssertUtil.Boolean.isFalse(sysUserEntity.getEnableTag(), SysUserCode.USER_CODE_1012);
         SysRoleVO role = sysRoleService.findRoleId(sysUserEntity.getRoleId());
         AssertUtil.objIsNull(role, BasicCode.BASIC_CODE_403);
         String token = JWT.create()

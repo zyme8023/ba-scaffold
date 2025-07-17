@@ -10,6 +10,9 @@
 
     <select id="find" resultType="com.wt.admin.domain.entity.sys.SysRoleEntity" resultMap="find">
         select * from sys_role WHERE 1=1
+        <if test="userId != 1">
+            and id > 1
+        </if>
     </select>
 
 
