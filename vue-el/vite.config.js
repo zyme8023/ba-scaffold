@@ -54,7 +54,8 @@ const viteConfig = defineConfig(({command, mode}) => {
         css: {
             preprocessorOptions: {
                 scss: {
-                    additionalData: '@import "@/assets/style/main.scss";'
+                    api: 'modern-compiler',
+                    additionalData: `@use "@/assets/style/main.scss" as *;`
                 }
             }
         },

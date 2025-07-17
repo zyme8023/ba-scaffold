@@ -8,7 +8,6 @@ import {ElMessage} from 'element-plus'
 import 'element-plus/dist/index.css'
 import 'virtual:svg-icons-register';
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
-import components from '@/components/index'
 import {log} from "@/util/Log.js"
 import socket from "@/util/WebSocket.js";
 import Bus from "@/util/Bus.js";
@@ -29,7 +28,7 @@ app.provide('socket',socket())
 app.provide('$t', i18n.global.t)
 app.provide('message', ElMessage)
 app.provide('bus', Bus)
-app.use(components)
+
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
     app.component(key, component)
 }
