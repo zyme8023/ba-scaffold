@@ -8,3 +8,5 @@
 *.sln
 *.sw?
 *.iml
+admin/target/
+admin3/target/
