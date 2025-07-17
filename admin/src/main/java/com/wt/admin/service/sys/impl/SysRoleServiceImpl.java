@@ -19,7 +19,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @Service
-public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRoleEntity> implements SysRoleService{
+public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRoleEntity> implements SysRoleService {
 
     @Resource
     private SysRoleMapper sysRoleMapper;
@@ -29,7 +29,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRoleEntity
     @Override
     public SysRoleVO findRoleId(Integer roleId) {
         SysRoleEntity sysRoleEntity = sysRoleMapper.selectById(roleId);
-        AssertUtil.objIsNull(sysRoleEntity,SysRoleCode.ROLE_CODE_1100);
+        AssertUtil.objIsNull(sysRoleEntity, SysRoleCode.ROLE_CODE_1100);
         AssertUtil.Boolean.isFalse(sysRoleEntity.getEnableTag(),SysRoleCode.ROLE_CODE_1100);
         List<SysMenuEntity> menus = sysMenuService.findMenu(sysRoleEntity.getMenuIds(),false);
         AssertUtil.objIsNull(sysRoleEntity,SysRoleCode.ROLE_CODE_1101);
@@ -63,7 +63,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRoleEntity
 
     @Override
     public SysRoleEntity del(SysRoleEntity data) {
-        AssertUtil.Str.isEmpty(data.getRoleName(), SysRoleCode.ROLE_CODE_1104);
+        AssertUtil.Str.isEmpty(data.getRoleName(), BasicCode.BASIC_CODE_99998);
         sysRoleMapper.deleteById(data.getId());
         return null;
     }

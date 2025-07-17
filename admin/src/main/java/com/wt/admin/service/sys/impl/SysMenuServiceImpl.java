@@ -1,6 +1,7 @@
 package com.wt.admin.service.sys.impl;
 
 import cn.hutool.core.util.ObjectUtil;
+import com.aizuda.easy.security.code.BasicCode;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wt.admin.code.SysMenuCode;
 import com.wt.admin.domain.entity.sys.SysMenuEntity;
@@ -51,7 +52,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenuEntity
 
     @Override
     public SysMenuEntity del(SysMenuEntity data) {
-        AssertUtil.objIsNull(data.getId(), SysMenuCode.MENU_CODE_1202);
+        AssertUtil.objIsNull(data.getId(), BasicCode.BASIC_CODE_99998);
         sysMenuMapper.deleteById(data.getId());
         return null;
     }

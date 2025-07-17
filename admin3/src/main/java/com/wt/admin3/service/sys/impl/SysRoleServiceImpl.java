@@ -63,7 +63,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRoleEntity
 
     @Override
     public SysRoleEntity del(SysRoleEntity data) {
-        AssertUtil.Str.isEmpty(data.getRoleName(), SysRoleCode.ROLE_CODE_1104);
+        AssertUtil.Str.isEmpty(data.getRoleName(), BasicCode.BASIC_CODE_99998);
         sysRoleMapper.deleteById(data.getId());
         return null;
     }

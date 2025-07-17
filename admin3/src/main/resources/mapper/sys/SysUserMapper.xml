@@ -23,7 +23,6 @@
         from sys_user
         WHERE account = #{data.account}
           and password = #{data.password}
-          and enable_tag = 1
     </select>
 
 </mapper>

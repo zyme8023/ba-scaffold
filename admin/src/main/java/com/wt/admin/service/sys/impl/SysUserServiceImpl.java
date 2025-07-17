@@ -13,14 +13,10 @@ import com.aizuda.easy.security.exp.impl.BasicException;
 import com.aizuda.easy.security.properties.SecurityProperties;
 import com.aizuda.easy.security.server.EasySecurityServer;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.wt.admin.code.SysSettingCode;
 import com.wt.admin.code.SysUserCode;
 import com.wt.admin.config.CiphertextTypeHandler;
 import com.wt.admin.config.cache.Cache;
-import com.wt.admin.config.prop.IndexProp;
 import com.wt.admin.config.socket.WebSocketSessionManager;
-import com.wt.admin.domain.dto.socket.SocketMessageDTO;
 import com.wt.admin.domain.dto.sys.SysUserInfoUpdateDTO;
 import com.wt.admin.domain.dto.sys.SysUserLoginDTO;
 import com.wt.admin.domain.dto.sys.SysUserPasswordDTO;
@@ -46,7 +42,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 @Service
@@ -60,7 +55,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
     SysRoleService sysRoleService;
     Map<String,String> codeMap = new ConcurrentHashMap<>();
     @Resource
-    Cache<String,UserVO> userCache;
+    Cache<String, UserVO> userCache;
     private final SocketVO<Object> socketVO = new SocketVO<>();
 
 
@@ -73,6 +68,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         data.setPassword(encryptionPassword(data.getPassword(), data.getAccount()));
         data.setAccount(CiphertextTypeHandler.encrypt(data.getAccount()));
         SysUserEntity sysUserEntity = sysUserMapper.findByAccountAndPassword(data);
+        AssertUtil.Boolean.isFalse(sysUserEntity.getEnableTag(), SysUserCode.USER_CODE_1012);
         AssertUtil.objIsNull(sysUserEntity, SysUserCode.USER_CODE_1003);
         SysRoleVO role = sysRoleService.findRoleId(sysUserEntity.getRoleId());
         AssertUtil.objIsNull(role, BasicCode.BASIC_CODE_403);
