@@ -20,11 +20,9 @@ export default function UserModel(id, nickName,account,password,email,enableTag,
         ],
         account: [
             {required: true, message: t('user.3'), trigger: 'blur'},
-            {min: 6, message: t('user.4'), trigger: 'blur'}
         ],
         password: [
             {required: true, message: t('user.5'), trigger: 'blur'},
-            {min: 6, message: t('user.9'), trigger: 'blur'}
         ],
         roleId: [
             {required: true, message: t('user.6'), trigger: 'blur'}

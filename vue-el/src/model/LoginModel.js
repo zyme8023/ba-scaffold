@@ -9,7 +9,6 @@ export default function LoginModel(account, password) {
     this.rules = {
         account: [
             {required: true, message: t('login.10001'), trigger: 'blur'},
-            {min: 6, message: t('login.10002'), trigger: 'blur'}
         ],
         password: [
             {required: true, message: t('login.10003'), trigger: 'blur'}

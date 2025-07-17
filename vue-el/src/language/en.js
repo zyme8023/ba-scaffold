@@ -43,7 +43,6 @@ export default {
         password: 'Password',
         login: 'Login',
         10001: 'Please enter your account information',
-        10002: 'The length is between 3 and 5 characters',
         10003: 'Please enter your password'
     },
     notFound: {
