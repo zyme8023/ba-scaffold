@@ -20,6 +20,7 @@ public class SysSettingEntity extends PublicEntity{
 
     @Data
     public static class User implements Serializable {
+        private Integer accountLength = 5;
         private Integer passwordLength = 6;
         private List<Integer> passwordLever = new ArrayList<>();
         private String passwordInit;

@@ -20,12 +20,10 @@ import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiFunction;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 @Service
-public class SysSettingServiceImpl extends ServiceImpl<SysSettingMapper, SysSettingEntity> implements SysSettingService{
+public class SysSettingServiceImpl extends ServiceImpl<SysSettingMapper, SysSettingEntity> implements SysSettingService {
 
     @Resource
     private SysSettingMapper sysSettingMapper;
@@ -55,6 +53,7 @@ public class SysSettingServiceImpl extends ServiceImpl<SysSettingMapper, SysSett
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getPasswordInit()) || user.getPasswordInit().length() < 6, SysSettingCode.SETTING_CODE_1301);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getPasswordExpired()) || user.getPasswordExpired() < 1, SysSettingCode.SETTING_CODE_1302);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getTokenExpired()) || user.getTokenExpired() < 1, SysSettingCode.SETTING_CODE_1303);
+        AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getAccountLength()) || user.getAccountLength() < 5, SysSettingCode.SETTING_CODE_1309);
         // 对初始化密码校验规则
         check(data.getUser().getPasswordInit(), data.getUser());
         AES aes = SecureUtil.aes(securityProperties.getSecretKey().getBytes());

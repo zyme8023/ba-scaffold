@@ -180,7 +180,6 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
 
     @Override
     public SysUserEntity edit(SysUserEntity data) {
-        AssertUtil.Str.isEmpty(data.getAccount(), SysUserCode.USER_CODE_1006);
         AssertUtil.Str.isEmpty(data.getPassword(), SysUserCode.USER_CODE_1004);
         AssertUtil.Str.isEmpty(data.getNickName(), SysUserCode.USER_CODE_1007);
         AssertUtil.Str.isEmpty(data.getEmail(), SysUserCode.USER_CODE_1008);

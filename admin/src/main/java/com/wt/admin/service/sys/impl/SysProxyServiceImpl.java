@@ -3,7 +3,6 @@ package com.wt.admin.service.sys.impl;
 import cn.hutool.core.date.DateField;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.aizuda.easy.security.exp.impl.BasicException;
 import com.wt.admin.code.SysSettingCode;
 import com.wt.admin.code.SysUserCode;
 import com.wt.admin.domain.dto.sys.SysUserInfoUpdateDTO;
@@ -41,6 +40,8 @@ public class SysProxyServiceImpl implements SysProxyService {
                 ObjectUtil.isEmpty(sysSettingEntity.getUser()) ||
                 ObjectUtil.isEmpty(sysSettingEntity.getUser().getPasswordInit())
         , SysSettingCode.SETTING_CODE_1305);
+        AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(data.getAccount()) || data.getAccount().length() < sysSettingEntity.getUser().getAccountLength()
+                , SysUserCode.USER_CODE_1006,sysSettingEntity.getUser().getAccountLength());
         data.setPassword(sysSettingEntity.getUser().getPasswordInit());
         data.setExpiredTime(DateUtil.offset(new Date(), DateField.DAY_OF_MONTH, sysSettingEntity.getUser().getPasswordExpired()));
         return sysUserService.edit(data);
@@ -84,7 +85,7 @@ public class SysProxyServiceImpl implements SysProxyService {
     }
 
     @Override
-    public SysUserEntity userUpdateInfo(SysUserInfoUpdateDTO data,String token) {
+    public SysUserEntity userUpdateInfo(SysUserInfoUpdateDTO data, String token) {
         SysSettingEntity sysSettingEntity = sysSettingService.find(null);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(sysSettingEntity) ||
                         ObjectUtil.isEmpty(sysSettingEntity.getUser()) ||

@@ -9,7 +9,7 @@ public enum SysUserCode implements IErrorCode {
     USER_CODE_1003(1003, "账号或密码错误"),
     USER_CODE_1004(1004, "密码不能为空"),
     USER_CODE_1005(1005, "id不能为空"),
-    USER_CODE_1006(1006, "账号不能为空"),
+    USER_CODE_1006(1006, "账号不能为空且不能小于{0}位"),
     USER_CODE_1007(1007, "名称不能为空"),
     USER_CODE_1008(1008, "邮箱不能为空"),
     USER_CODE_1009(1009, "两次密码不一致"),

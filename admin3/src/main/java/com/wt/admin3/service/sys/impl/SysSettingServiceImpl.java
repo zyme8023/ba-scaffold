@@ -55,6 +55,7 @@ public class SysSettingServiceImpl extends ServiceImpl<SysSettingMapper, SysSett
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getPasswordInit()) || user.getPasswordInit().length() < 6, SysSettingCode.SETTING_CODE_1301);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getPasswordExpired()) || user.getPasswordExpired() < 1, SysSettingCode.SETTING_CODE_1302);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getTokenExpired()) || user.getTokenExpired() < 1, SysSettingCode.SETTING_CODE_1303);
+        AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(user.getAccountLength()) || user.getAccountLength() < 5, SysSettingCode.SETTING_CODE_1309);
         // 对初始化密码校验规则
         check(data.getUser().getPasswordInit(), data.getUser());
         AES aes = SecureUtil.aes(securityProperties.getSecretKey().getBytes());

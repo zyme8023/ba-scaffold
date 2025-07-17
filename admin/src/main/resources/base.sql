@@ -41,6 +41,9 @@ INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag)
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (27,23,'文件上传(策略)','/file/uploadStrategy',1004,1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (28,23,'文件上传(本地批量)','/file/uploadLocalBatch',1005,1);
 INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (29,23,'文件上传(策略批量)','/file/uploadStrategyBatch',1005,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (30,23,'大文件上传(检查块)','/file/exists',1006,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (31,23,'大文件上传(合并块)','/file/merge',1006,1);
+INSERT ignore INTO sys_menu (id, parent, menu_name, path, order_num, enable_tag) VALUES (32,23,'大文件上传(上传块)','/file/chunk',1006,1);
 
 -- sys_operation_log: table
 create table if not exists `sys_operation_log` (
@@ -68,7 +71,7 @@ create table if not exists `sys_role` (
                                           PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色';
 
-INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[19, 1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18, 20, 22, 21, 23, 24, 25, 27, 26, 29, 28]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
+INSERT ignore INTO sys_role (id, role_name, menu_ids, enable_tag, create_time, update_time) VALUES (1, '超级管理员', '[19, 1, 2, 6, 7, 14, 15, 16, 17, 3, 8, 9, 10, 4, 11, 12, 13, 5, 18, 20, 21, 22, 23, 24, 25, 27, 26, 29, 28, 32, 31, 30]', 1, '2024-05-24 00:00:00', '2024-05-24 00:00:00');
 
 -- sys_user: table
 create table if not exists `sys_user` (
@@ -95,4 +98,4 @@ create table if not exists sys_setting
     create_time datetime DEFAULT (now()),
     update_time datetime DEFAULT (now())
 );
-INSERT ignore INTO sys_setting (user, create_time, update_time) VALUES ('{"closedTime": 30, "errorCount": 3, "passwordInit": "ba730fbeadb1cb249aa559b49eb66b3f", "tokenExpired": 1, "passwordLever": [0, 1, 2], "passwordLength": 6, "passwordExpired": 180, "forcedModification": true}', '2025-06-23 13:09:21', '2025-06-23 13:09:23');
+INSERT ignore INTO sys_setting (user, create_time, update_time) VALUES ('{"closedTime": 30, "errorCount": 3, "passwordInit": "ba730fbeadb1cb249aa559b49eb66b3f", "tokenExpired": 1, "accountLength": 5, "passwordLever": [0, 1, 2], "passwordLength": 6, "passwordExpired": 180, "forcedModification": true}', '2025-06-23 13:09:21', '2025-06-23 13:09:23');
