@@ -27,22 +27,30 @@ public class GlobalBeanConfig {
         return messageSource;
     }
 
+    /**
+     * 缓存配置
+     * @return
+     */
     @Bean
     public Cache<Long, UserVO> userCache(){
         return CacheManager.getCache("user");
     }
 
+    /**
+     * 异步线程池配置（用于系统内部）
+     * @return
+     */
     @Bean(name = "newAsyncExecutor")
     public Executor newAsync() {
         ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
         //设置核心线程数
-        taskExecutor.setCorePoolSize(50);
+        taskExecutor.setCorePoolSize(20);
         // 线程池维护线程的最大数量，只有在缓冲队列满了以后才会申请超过核心线程数的线程
-        taskExecutor.setMaxPoolSize(100);
+        taskExecutor.setMaxPoolSize(50);
         //缓存队列
         taskExecutor.setQueueCapacity(50);
         //允许的空闲时间，当超过了核心线程数之外的线程在空闲时间到达之后会被销毁
-        taskExecutor.setKeepAliveSeconds(100);
+        taskExecutor.setKeepAliveSeconds(120);
         //异步方法内部线程名称
         taskExecutor.setThreadNamePrefix("定时任务-");
         //拒绝策略
