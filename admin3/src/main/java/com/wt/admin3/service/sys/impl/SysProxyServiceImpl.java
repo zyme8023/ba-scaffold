@@ -6,6 +6,8 @@ import cn.hutool.core.util.ObjectUtil;
 import com.aizuda.easy.security.exp.impl.BasicException;
 import com.wt.admin3.code.SysSettingCode;
 import com.wt.admin3.code.SysUserCode;
+import com.wt.admin3.config.ConstVar;
+import com.wt.admin3.config.cache.Cache;
 import com.wt.admin3.domain.dto.sys.SysUserInfoUpdateDTO;
 import com.wt.admin3.domain.dto.sys.SysUserLoginDTO;
 import com.wt.admin3.domain.dto.sys.SysUserPasswordDTO;
@@ -32,11 +34,14 @@ public class SysProxyServiceImpl implements SysProxyService {
     private SysSettingService sysSettingService;
     @Resource
     private SysUserService sysUserService;
+    @Resource
+    private Cache<String, SysSettingEntity> settingCache;
     private final Map<String,ErrorMap> errorCount = new HashMap<>(10);
+
 
     @Override
     public SysUserEntity userEdit(SysUserEntity data) {
-        SysSettingEntity sysSettingEntity = sysSettingService.find(null);
+        SysSettingEntity sysSettingEntity = settingCache.get(ConstVar.SettingModel.SETTING);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(sysSettingEntity) ||
                 ObjectUtil.isEmpty(sysSettingEntity.getUser()) ||
                 ObjectUtil.isEmpty(sysSettingEntity.getUser().getPasswordInit())
@@ -50,7 +55,7 @@ public class SysProxyServiceImpl implements SysProxyService {
 
     @Override
     public SysUserEntity userInitPassword(SysUserPasswordDTO data) {
-        SysSettingEntity sysSettingEntity = sysSettingService.find(null);
+        SysSettingEntity sysSettingEntity = settingCache.get(ConstVar.SettingModel.SETTING);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(sysSettingEntity) ||
                         ObjectUtil.isEmpty(sysSettingEntity.getUser()) ||
                         ObjectUtil.isEmpty(sysSettingEntity.getUser().getPasswordInit())
@@ -64,7 +69,7 @@ public class SysProxyServiceImpl implements SysProxyService {
     @Override
     public UserVO login(SysUserLoginDTO data) {
         String password = data.getPassword();
-        SysSettingEntity sysSettingEntity = sysSettingService.find(null);
+        SysSettingEntity sysSettingEntity = settingCache.get(ConstVar.SettingModel.SETTING);
         UserVO login;
         Integer orDefault = errorCount.getOrDefault(data.getClientIP(), new ErrorMap(sysSettingEntity.getUser().getClosedTime())).getCount();
         AssertUtil.Boolean.isTrue(orDefault >= sysSettingEntity.getUser().getErrorCount(),SysUserCode.USER_CODE_1011,
@@ -87,7 +92,7 @@ public class SysProxyServiceImpl implements SysProxyService {
 
     @Override
     public SysUserEntity userUpdateInfo(SysUserInfoUpdateDTO data,String token) {
-        SysSettingEntity sysSettingEntity = sysSettingService.find(null);
+        SysSettingEntity sysSettingEntity = settingCache.get(ConstVar.SettingModel.SETTING);
         AssertUtil.Boolean.isTrue(ObjectUtil.isEmpty(sysSettingEntity) ||
                         ObjectUtil.isEmpty(sysSettingEntity.getUser()) ||
                         ObjectUtil.isEmpty(sysSettingEntity.getUser().getPasswordInit())

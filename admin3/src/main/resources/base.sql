@@ -95,7 +95,8 @@ INSERT ignore INTO sys_user (id, nick_name, account, password, email, enable_tag
 create table if not exists sys_setting
 (
     user        json     null,
+    application        json     null,
     create_time datetime DEFAULT (now()),
     update_time datetime DEFAULT (now())
 );
-INSERT ignore INTO sys_setting (user, create_time, update_time) VALUES ('{"closedTime": 30, "errorCount": 3, "passwordInit": "ba730fbeadb1cb249aa559b49eb66b3f", "tokenExpired": 1, "accountLength": 5, "passwordLever": [0, 1, 2], "passwordLength": 6, "passwordExpired": 180, "forcedModification": true}', '2025-06-23 13:09:21', '2025-06-23 13:09:23');
+INSERT ignore INTO  sys_setting (user, application, create_time, update_time) VALUES ('{"closedTime": 30, "errorCount": 3, "passwordInit": "ba730fbeadb1cb249aa559b49eb66b3f", "tokenExpired": 1, "accountLength": 6, "passwordLever": [0, 1, 2], "passwordLength": 6, "passwordExpired": 180, "forcedModification": true}', '{"operationLogStored": 180}', '2025-06-23 13:09:21', '2025-06-23 13:09:23');

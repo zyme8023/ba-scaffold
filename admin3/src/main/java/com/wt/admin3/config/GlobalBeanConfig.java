@@ -2,6 +2,7 @@ package com.wt.admin3.config;
 
 import com.wt.admin3.config.cache.Cache;
 import com.wt.admin3.config.cache.CacheManager;
+import com.wt.admin3.domain.entity.sys.SysSettingEntity;
 import com.wt.admin3.domain.vo.UserVO;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
@@ -36,6 +37,15 @@ public class GlobalBeanConfig {
     @Bean
     public Cache<Long, UserVO> userCache(){
         return CacheManager.getCache("user");
+    }
+
+    /**
+     * 缓存配置
+     * @return
+     */
+    @Bean
+    public Cache<String, SysSettingEntity> settingCache(){
+        return CacheManager.getCache("setting");
     }
 
     /**

@@ -11,4 +11,6 @@ public interface SysOperationLogService {
     PageUtil.PageVO<SysOperationLogEntity> find(PageUtil.PageDTO<SysLogFindDTO> data);
 
     void add(List<SysOperationLogEntity> logQueue);
+
+    void clear();
 }

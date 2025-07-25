@@ -14,6 +14,7 @@ import java.util.Map;
 
 public interface SysSettingService {
 
+    void init();
 
     SysSettingEntity find(SysSettingEntity data);
 

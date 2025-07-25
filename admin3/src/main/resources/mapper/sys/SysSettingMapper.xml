@@ -6,6 +6,7 @@
 
     <resultMap id="find" type="com.wt.admin3.domain.entity.sys.SysSettingEntity">
         <result property="user" column="user" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="application" column="application" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
     </resultMap>
 
     <select id="find" resultType="com.wt.admin3.domain.entity.sys.SysSettingEntity" resultMap="find">

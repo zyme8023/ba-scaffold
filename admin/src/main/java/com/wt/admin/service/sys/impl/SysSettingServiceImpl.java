@@ -38,6 +38,9 @@ public class SysSettingServiceImpl extends ServiceImpl<SysSettingMapper, SysSett
         if(ObjectUtil.isEmpty(sysSettingEntity.getUser())){
             sysSettingEntity.setUser(new SysSettingEntity.User());
         }
+        if(ObjectUtil.isEmpty(sysSettingEntity.getApplication())){
+            sysSettingEntity.setApplication(new SysSettingEntity.Application());
+        }
         AES aes = SecureUtil.aes(securityProperties.getSecretKey().getBytes());
         sysSettingEntity.getUser().setPasswordInit(
                 ObjectUtil.isEmpty(sysSettingEntity.getUser().getPasswordInit())? null: aes.decryptStr(sysSettingEntity.getUser().getPasswordInit())

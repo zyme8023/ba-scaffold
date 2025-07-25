@@ -17,6 +17,8 @@ public class SysSettingEntity extends PublicEntity{
 
     @TableField(value = "user",typeHandler = JacksonTypeHandler.class)
     private User user;
+    @TableField(value = "application",typeHandler = JacksonTypeHandler.class)
+    private Application application;
 
     @Data
     public static class User implements Serializable {
@@ -32,6 +34,13 @@ public class SysSettingEntity extends PublicEntity{
 
         private Integer errorCount = 5;
         private Integer closedTime = 30;
+    }
+
+    @Data
+    public static class Application implements Serializable {
+        // 操作日志保留时长（天）
+        private Integer operationLogStored = 180;
+
     }
 
 }

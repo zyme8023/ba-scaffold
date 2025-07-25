@@ -7,11 +7,14 @@ import SettingService from "@/service/impl/SettingService.js";
 import dataJson from "@/components/page/dataJson.js";
 import UserSetting from "@/components/setting/UserSetting.vue";
 import UserSettingModel from "@/model/UserSettingModel.js";
+import ApplicationSetting from "@/components/setting/ApplicationSetting.vue";
+import ApplicationSettingModel from "@/model/ApplicationSettingModel.js";
 
 const module = moduleJson()
 const data = dataJson()
 const form = ref({
-    user: new UserSettingModel()
+    user: new UserSettingModel(),
+    application: new ApplicationSettingModel ()
 })
 
 const init = () => {
@@ -58,8 +61,9 @@ onMounted(() => {
                     <el-tab-pane label="用户安全设置">
                         <user-setting :user="form.user" />
                     </el-tab-pane>
-<!--                    <el-tab-pane label="应用安全设置">-->
-<!--                    </el-tab-pane>-->
+                    <el-tab-pane label="应用安全设置">
+                        <application-setting :application="form.application" />
+                    </el-tab-pane>
                 </el-form>
             </el-tabs>
         </template>

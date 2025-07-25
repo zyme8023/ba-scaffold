@@ -15,6 +15,8 @@ public enum SysSettingCode implements IErrorCode {
     SETTING_CODE_1307(1307, "密码需要包含小写"),
     SETTING_CODE_1308(1308, "密码需要包含特殊字符"),
     SETTING_CODE_1309(1309, "账号长度不能为空或小于5位"),
+    SETTING_CODE_1310(1310, "应用安全设置不能为空"),
+    SETTING_CODE_1311(1311, "操作日志保留时长不能为空或小于90天"),
     ;
 
 

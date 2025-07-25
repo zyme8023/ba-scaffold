@@ -3,8 +3,10 @@
 import UserSettingModel from "@/model/UserSettingModel.js";
 
 defineProps({
-    user: UserSettingModel,
-    default: UserSettingModel
+    user: {
+        type: Object,
+        default:() => new UserSettingModel()
+    }
 })
 
 </script>

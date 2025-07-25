@@ -18,6 +18,6 @@ public interface SysSettingMapper extends BaseMapper<SysSettingEntity> {
 
     List<SysSettingEntity> find(SysSettingEntity data);
 
-    @Update("update sys_setting set user = #{user}")
-    void updates(@Param("user") String user);
+    @Update("update sys_setting set user = #{user},application = #{application}")
+    void updates(@Param("user") String user, @Param("application") String application);
 }
